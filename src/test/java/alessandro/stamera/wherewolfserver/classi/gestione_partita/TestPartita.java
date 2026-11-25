@@ -3631,6 +3631,25 @@ public final class TestPartita
         assertThat(partita.getEsitoPartitaGiocatore(nomeVittima)).isEqualTo(esito);
     }
 
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere",
+            "Cacciatore", "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino eroe",
+            "Contadino discendente dei lupi", "Contadino mostro", "Contadino normale", "Eremita", "Ghoul", "Giovane lupo", "Giulietta", "Giullare",
+            "Goblin", "Guardia", "Guardia corrotta", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto",
+            "Lupo solitario", "Mago", "Medium", "Megera", "Mercante", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo",
+            "Peccatore", "Posseduto", "Prete", "Sidhe", "Spia", "Sensitiva", "Templare", "Vampiro"
+        }
+    )
+    public void testVittoriaAngeloCustodePresente(String nomeRuolo)
+    {
+        String nome = "Ezio", nomeAngeloCustode = "Cesare";
+        inizializzaPartita(new String[][] { { nomeAngeloCustode, "Angelo custode" }, { nome, nomeRuolo } });
+        segnalazioneAngeloCustode(nome);
+        assertThat(partita.getEsitoPartitaGiocatore(nomeAngeloCustode)).isEqualTo(VITTORIA);
+    }
+
     private static Stream<Arguments> getCombinazioniPosseduto()
     {
         String[] tipiLupo = { "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" };

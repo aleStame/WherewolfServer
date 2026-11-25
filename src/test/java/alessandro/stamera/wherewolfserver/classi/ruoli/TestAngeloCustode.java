@@ -74,8 +74,6 @@ public final class TestAngeloCustode
         verificaStringa(ruolo.getConsigli(), messaggio);
     }
 
-
-
     private void verificaVero(boolean valore) { assertThat(valore).isTrue(); }
 
     private void verificaEsitoPartita(Partita partita, EsitoPartita esito)
