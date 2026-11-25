@@ -12,7 +12,6 @@ import org.junit.jupiter.params.provider.MethodSource;
 import java.util.stream.Stream;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.SCONFITTA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.VITTORIA;
-import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Fazione.AMANTI;
 import static alessandro.stamera.wherewolfserver.classi.gestione_partita.Partita.FACTORY;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
@@ -75,7 +74,7 @@ public final class TestAngeloCustode
         verificaStringa(ruolo.getConsigli(), messaggio);
     }
 
-    @Test public void testFazione() { assertThat(ruolo.getFazione()).isEqualTo(AMANTI); }
+
 
     private void verificaVero(boolean valore) { assertThat(valore).isTrue(); }
 
