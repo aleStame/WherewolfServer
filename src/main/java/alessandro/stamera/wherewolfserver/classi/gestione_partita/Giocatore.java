@@ -307,7 +307,7 @@ public final class Giocatore
     {
         EsitoPartita esito;
         if(partita.isRomeoPresente() && partita.isGiuliettaPresente()) esito = getEsitoPartitaRomeoGiulietta(partita);
-        else esito = SCONFITTA;
+        else esito = ruolo.getEsitoPartita(partita);
         return esito;
     }
 
