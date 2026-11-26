@@ -60,6 +60,29 @@ public final class TestAngeloCustode
         verificaEsitoPartita(partita, VITTORIA);
     }
 
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere",
+            "Cacciatore", "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino eroe",
+            "Contadino discendente dei lupi", "Contadino mostro", "Contadino normale", "Eremita", "Ghoul", "Giovane lupo", "Giulietta", "Giullare",
+            "Goblin", "Guardia", "Guardia corrotta", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto",
+            "Lupo solitario", "Mago", "Medium", "Megera", "Mercante", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo",
+            "Peccatore", "Posseduto", "Prete", "Sidhe", "Spia", "Sensitiva", "Templare", "Vampiro"
+        }
+    )
+    public void testVittoriaAngeloCustodeEliminato(String nomeRuolo)
+    {
+        String nome = "Ezio", nomeAngelo = "Cesare";
+        Partita partita = new Partita(new String[][] { { nomeAngelo, "Angelo custode" }, { nome, nomeRuolo } });
+        partita.segnalazioneAngeloCustode(nome);
+        partita.incrementaVoti(nomeAngelo, 2);
+        partita.terminaVotazioni();
+        partita.incrementaVoti(nomeAngelo, 2);
+        partita.terminaBallottaggio();
+        verificaEsitoPartita(partita, VITTORIA);
+    }
+
     @ParameterizedTest @MethodSource("getEsempiPartitaPersa")
     public void testSconfittaNienteAmato(Partita partita) { verificaEsitoPartita(partita, SCONFITTA); }
 
