@@ -3681,12 +3681,23 @@ public final class TestPartita
 
     @ParameterizedTest @CsvSource({ "Altra guardia" }) public void testMortePostGildata(String nomeRuolo)
     {
-        String nome = "Vittoria";
-        inizializzaPartita(new String[][] { { nome, nomeRuolo }, { "Sandra", "Capo gilda" } });
+        String nome = "Vittoria", nomeCapoGilda = "Sandra";
+        inizializzaPartita(new String[][] { { nome, nomeRuolo }, { nomeCapoGilda, "Capo gilda" } });
         String messaggio = "Impossibile criminalizzare Vittoria.\nIl Capo gilda (Sandra) muore.";
         assertThatIllegalArgumentException().isThrownBy(() -> gildata(nome)).withMessage(messaggio);
         terminaNotte();
-        verificaEliminati("Sandra");
+        verificaEliminati(nomeCapoGilda);
+    }
+
+    @ParameterizedTest @CsvSource({ "Altra guardia" }) public void testMorteCapoGildaAmatoPostGildata(String nomeRuolo)
+    {
+        String nome = "Vittoria", nomeCapoGilda = "Sandra";
+        inizializzaPartita(new String[][] { { nome, nomeRuolo }, { nomeCapoGilda, "Capo gilda" }, { "Elia", "Angelo custode" } });
+        segnalazioneAngeloCustode(nomeCapoGilda);
+        String messaggio = "Impossibile criminalizzare Vittoria.\nIl Capo gilda (Sandra) muore.";
+        assertThatIllegalArgumentException().isThrownBy(() -> gildata(nome)).withMessage(messaggio);
+        terminaNotte();
+        verificaEliminati(nomeCapoGilda);
     }
 
     private void verificaVittoriaGiocatore(String nomeAngelo) { verificaEsitoPartitaGiocatore(nomeAngelo, VITTORIA); }
