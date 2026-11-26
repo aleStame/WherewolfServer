@@ -20,11 +20,14 @@ public class Amanti extends Uomini
     @Override public EsitoPartita getEsitoPartita(Partita partita)
     {
         EsitoPartita esito = SCONFITTA;
-        if(partita.isAngeloCustodePresente() || partita.isGiuliettaPresente())
-        {
-            esito = NON_FINITO;
-            if(partita.getNumeroGiocatoriVivi() == 2) esito = VITTORIA;
-        }
+        if(partita.isAngeloCustodePresente() || partita.isGiuliettaPresente()) esito = getEsitoPartitaAmanti(partita);
+        return esito;
+    }
+
+    private static EsitoPartita getEsitoPartitaAmanti(Partita partita)
+    {
+        EsitoPartita esito = NON_FINITO;
+        if(partita.getNumeroGiocatoriVivi() == 2) esito = VITTORIA;
         return esito;
     }
 
