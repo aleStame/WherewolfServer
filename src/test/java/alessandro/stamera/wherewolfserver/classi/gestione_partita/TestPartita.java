@@ -835,7 +835,7 @@ public final class TestPartita
         incrementaVoti(nomeAssassino, 2);
         terminaBallottaggio();
         verificaFazioneNosferatu(nome);
-        verificaEsitoPartitaGiocatore(nome, VITTORIA);
+        verificaVittoriaGiocatore(nome);
     }
 
     @ParameterizedTest @CsvSource
@@ -860,7 +860,7 @@ public final class TestPartita
         incrementaVoti(nomeAssassino, 2);
         terminaBallottaggio();
         verificaFazioneNosferatu(nome);
-        verificaEsitoPartitaGiocatore(nome, VITTORIA);
+        verificaVittoriaGiocatore(nome);
     }
 
     @Test public void testSuicidioCapoBranco()
@@ -1658,7 +1658,7 @@ public final class TestPartita
         String nomeVittima = "Rino";
         inizializzaPartita(new String[][] { { nomeVittima, nomeRuolo }, { "Pino", "Vampiro" } });
         verificaAttaccoVampiroRiuscito(nomeVittima);
-        verificaEsitoPartitaGiocatore(nomeVittima, VITTORIA);
+        verificaVittoriaGiocatore(nomeVittima);
     }
 
     @ParameterizedTest @CsvSource
@@ -1675,7 +1675,7 @@ public final class TestPartita
         String nomeVittima = "Rino";
         inizializzaPartita(new String[][] { { nomeVittima, nomeRuolo }, { "Pino", "Vampiro" }, { "Larry", "Ghoul" } });
         verificaAttaccoVampiroRiuscito(nomeVittima);
-        verificaEsitoPartitaGiocatore(nomeVittima, VITTORIA);
+        verificaVittoriaGiocatore(nomeVittima);
     }
 
     @ParameterizedTest
@@ -3395,7 +3395,7 @@ public final class TestPartita
         String nomeRomeo = "Alice", nomeGiulietta = "Anna";
         inizializzaPartita(new String[][] { { nomeGiulietta, "Giulietta" }, { nomeRomeo, nomeRuolo } });
         romeizzazione(nomeRomeo);
-        for(String nome : new String[]{ nomeRomeo, nomeGiulietta }) verificaEsitoPartitaGiocatore(nome, VITTORIA);
+        for(String nome : new String[]{ nomeRomeo, nomeGiulietta }) verificaVittoriaGiocatore(nome);
     }
 
     @ParameterizedTest @CsvSource
@@ -3609,7 +3609,7 @@ public final class TestPartita
         incrementaVoti(nomeAltraGuardia, 2);
         terminaBallottaggio();
         terminaNotte();
-        verificaEsitoPartitaGiocatore(nomeAltraGuardia, VITTORIA);
+        verificaVittoriaGiocatore(nomeAltraGuardia);
     }
 
     @ParameterizedTest @MethodSource("getCombinazioniPosseduto")
@@ -3628,7 +3628,7 @@ public final class TestPartita
         terminaVotazioni();
         incrementaVoti(nomeLupo, 2);
         terminaBallottaggio();
-        assertThat(partita.getEsitoPartitaGiocatore(nomeVittima)).isEqualTo(esito);
+        verificaEsitoPartitaGiocatore(nomeVittima, esito);
     }
 
     @ParameterizedTest @CsvSource
@@ -3647,7 +3647,7 @@ public final class TestPartita
         String nome = "Ezio", nomeAngeloCustode = "Cesare";
         inizializzaPartita(new String[][] { { nomeAngeloCustode, "Angelo custode" }, { nome, nomeRuolo } });
         segnalazioneAngeloCustode(nome);
-        assertThat(partita.getEsitoPartitaGiocatore(nomeAngeloCustode)).isEqualTo(VITTORIA);
+        verificaVittoriaGiocatore(nomeAngeloCustode);
     }
 
     @ParameterizedTest @CsvSource({ "Angelo custode", "Giulietta" }) public void testPresenzaAmanti(String nomeRuolo)
@@ -3670,14 +3670,16 @@ public final class TestPartita
     public void testVittoriaAngeloCustodeEliminato(String nomeRuolo)
     {
         String nome = "Ezio", nomeAngelo = "Cesare";
-        Partita partita = new Partita(new String[][] { { nomeAngelo, "Angelo custode" }, { nome, nomeRuolo } });
-        partita.segnalazioneAngeloCustode(nome);
-        partita.incrementaVoti(nomeAngelo, 2);
-        partita.terminaVotazioni();
-        partita.incrementaVoti(nomeAngelo, 2);
-        partita.terminaBallottaggio();
-        assertThat(partita.getEsitoPartitaGiocatore(nomeAngelo)).isEqualTo(VITTORIA);
+        inizializzaPartita(new String[][] { { nomeAngelo, "Angelo custode" }, { nome, nomeRuolo } });
+        segnalazioneAngeloCustode(nome);
+        incrementaVoti(nomeAngelo, 2);
+        terminaVotazioni();
+        incrementaVoti(nomeAngelo, 2);
+        terminaBallottaggio();
+        verificaVittoriaGiocatore(nomeAngelo);
     }
+
+    private void verificaVittoriaGiocatore(String nomeAngelo) { verificaEsitoPartitaGiocatore(nomeAngelo, VITTORIA); }
 
     private static Stream<Arguments> getCombinazioniPosseduto()
     {
