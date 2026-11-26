@@ -142,14 +142,16 @@ public final class TestGiocatoriVivi
             "Leprecauno, RIUSCITO", "Lupo del branco, RIUSCITO", "Lupo reietto, RIUSCITO", "Lupo solitario, RIUSCITO", "Mago, RIUSCITO",
             "Medium, RIUSCITO", "Megera, RIUSCITO", "Mercante, RIUSCITO", "Monaco, RIUSCITO", "Negromante, RIUSCITO", "Nonna, RIUSCITO",
             "Nosferatu, RIUSCITO", "Oratore, RIUSCITO", "Oste, RIUSCITO", "Pazzo, RIUSCITO", "Posseduto, RIUSCITO", "Prete, RIUSCITO",
-            "Sensitiva, RIUSCITO", "Sidhe, RIUSCITO", "Spia, RIUSCITO", "Strega, RIUSCITO", "Templare, RIUSCITO", "Traditore, RIUSCITO",
-            "Vampiro, RIUSCITO", "Veggente, RIUSCITO", "Viaggiatore, RIUSCITO"
+            "Sensitiva, RIUSCITO", "Sidhe, RIUSCITO", "Spia, RIUSCITO", "Templare, RIUSCITO", "Traditore, RIUSCITO", "Vampiro, RIUSCITO",
+            "Veggente, RIUSCITO", "Viaggiatore, RIUSCITO"
         }
     )
     public void testAttaccoAssassinoStregato(String nomeRuolo, EsitoAttacco esito)
     {
-        String[][] giocatori = new String[][] { { "Cristian", nomeRuolo }, { "Carmine", "Assassino" } };
+        String nomeVittima = "Cristian";
+        String[][] giocatori = new String[][] { { nomeVittima, nomeRuolo }, { "Carmine", "Assassino" }, { "Agata", "Strega" } };
         inizializzaGiocatori(giocatori);
+        protezioneStrega(nomeVittima);
         verificaAttaccoAssassino(giocatori[0][0], esito);
     }
 
