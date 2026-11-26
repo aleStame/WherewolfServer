@@ -3679,6 +3679,16 @@ public final class TestPartita
         verificaVittoriaGiocatore(nomeAngelo);
     }
 
+    @ParameterizedTest @CsvSource({ "Altra guardia" }) public void testMortePostGildata(String nomeRuolo)
+    {
+        String nome = "Vittoria";
+        inizializzaPartita(new String[][] { { nome, nomeRuolo }, { "Sandra", "Capo gilda" } });
+        String messaggio = "Impossibile criminalizzare Vittoria.\nIl Capo gilda (Sandra) muore.";
+        assertThatIllegalArgumentException().isThrownBy(() -> gildata(nome)).withMessage(messaggio);
+        terminaNotte();
+        verificaEliminati("Sandra");
+    }
+
     private void verificaVittoriaGiocatore(String nomeAngelo) { verificaEsitoPartitaGiocatore(nomeAngelo, VITTORIA); }
 
     private static Stream<Arguments> getCombinazioniPosseduto()
