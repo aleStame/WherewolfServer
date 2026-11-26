@@ -3650,6 +3650,12 @@ public final class TestPartita
         assertThat(partita.getEsitoPartitaGiocatore(nomeAngeloCustode)).isEqualTo(VITTORIA);
     }
 
+    @ParameterizedTest @CsvSource({ "Angelo custode", "Giulietta" }) public void testPresenzaAmanti(String nomeRuolo)
+    {
+        inizializzaPartita(new String[][] { { "Alessandro", nomeRuolo } });
+        verificaVero(partita.isAmantiPresenti());
+    }
+
     private static Stream<Arguments> getCombinazioniPosseduto()
     {
         String[] tipiLupo = { "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" };

@@ -663,6 +663,8 @@ public final class Partita
 
     public boolean isGiullareVincitore() { return giullareEliminato; }
 
+    public boolean isAmantiPresenti() { return false; }
+
     private void vampirizzazioneGiulietta(String nomeRomeo)
     {
         if(vivi.isStregato(nomeRomeo)) vivi.aggiungiProtezioneCreatureOmbra(nomeRomeo);
