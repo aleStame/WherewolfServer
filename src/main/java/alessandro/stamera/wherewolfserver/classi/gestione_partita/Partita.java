@@ -663,7 +663,7 @@ public final class Partita
 
     public boolean isGiullareVincitore() { return giullareEliminato; }
 
-    public boolean isAmantiPresenti() { return false; }
+    public boolean isAmantiPresenti() { return isGiuliettaPresente() || isAngeloCustodePresente(); }
 
     private void vampirizzazioneGiulietta(String nomeRomeo)
     {

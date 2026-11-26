@@ -20,7 +20,7 @@ public class Amanti extends Uomini
     @Override public EsitoPartita getEsitoPartita(Partita partita)
     {
         EsitoPartita esito = SCONFITTA;
-        if(partita.isAngeloCustodePresente() || partita.isGiuliettaPresente()) esito = getEsitoPartitaAmanti(partita);
+        if(partita.isAmantiPresenti()) esito = getEsitoPartitaAmanti(partita);
         return esito;
     }
 
