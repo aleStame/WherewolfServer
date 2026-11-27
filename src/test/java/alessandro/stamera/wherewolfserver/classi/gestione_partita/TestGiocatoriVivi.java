@@ -2187,6 +2187,17 @@ public final class TestGiocatoriVivi
         assertThat(this.giocatori.getEsitoPartita("Marco", partita)).isEqualTo(SCONFITTA);
     }
 
+    @Test public void testMorteGhoulCacciatoreVampiro()
+    {
+        String nomeCacciatore = "Terzo", nomeGhoul = "Quarto";
+        String[][] giocatori = new String[][]
+        {
+            { "Primo", "Oste" }, { "Secondo", "Vampiro" }, { nomeCacciatore, "Cacciatore di vampiri" }, { nomeGhoul, "Ghoul" }
+        };
+        inizializzaGiocatori(giocatori);
+        verificaAttaccoVampiro(nomeCacciatore, GHOUL_MORTO);
+    }
+
     private void verificaMortePostGildata(String nome) { verificaEsitoGildata(nome, MORTO); }
 
     private boolean isStregaPresente() { return giocatori.isStregaPresente(); }
