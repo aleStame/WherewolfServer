@@ -5,7 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="ROSSO: testMorteVampiroAmato non riuscito">
-      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/GiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/GiocatoriVivi.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/eccezioni/EccezioneMorteProgenizzatoreConAngeloCustode.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/eccezioni/TestEccezioneMorteProgenizzatoreConAngeloCustode.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,8 +42,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Class" />
         <option value="Exception" />
+        <option value="Class" />
         <option value="JUnit5 Test Class" />
       </list>
     </option>
@@ -251,22 +253,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00634" summary="ROSSO: testVampirizzazioneFallita non riuscito">
-      <option name="closed" value="true" />
-      <created>1788346688761</created>
-      <option name="number" value="00634" />
-      <option name="presentableId" value="LOCAL-00634" />
-      <option name="project" value="LOCAL" />
-      <updated>1788346688762</updated>
-    </task>
-    <task id="LOCAL-00635" summary="VERDE: testVampirizzazioneFallita riuscito">
-      <option name="closed" value="true" />
-      <created>1788346975471</created>
-      <option name="number" value="00635" />
-      <option name="presentableId" value="LOCAL-00635" />
-      <option name="project" value="LOCAL" />
-      <updated>1788346975472</updated>
     </task>
     <task id="LOCAL-00636" summary="VERDE DIRETTO: testVampirizzazioneRiuscita riuscito">
       <option name="closed" value="true" />
@@ -644,7 +630,23 @@
       <option name="project" value="LOCAL" />
       <updated>1795799997049</updated>
     </task>
-    <option name="localTasksCounter" value="683" />
+    <task id="LOCAL-00683" summary="VERDE: testMorteVampiroAmato riuscito">
+      <option name="closed" value="true" />
+      <created>1795800522020</created>
+      <option name="number" value="00683" />
+      <option name="presentableId" value="LOCAL-00683" />
+      <option name="project" value="LOCAL" />
+      <updated>1795800522020</updated>
+    </task>
+    <task id="LOCAL-00684" summary="ROSSO: testMorteVampiroAmato non riuscito">
+      <option name="closed" value="true" />
+      <created>1795800842679</created>
+      <option name="number" value="00684" />
+      <option name="presentableId" value="LOCAL-00684" />
+      <option name="project" value="LOCAL" />
+      <updated>1795800842679</updated>
+    </task>
+    <option name="localTasksCounter" value="685" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -662,7 +664,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Commit finale dopo merge" />
     <MESSAGE value="VERDE DIRETTO: testFazione riuscito" />
     <MESSAGE value="VERDE DIRETTO: testSenzaFazione riuscito" />
     <MESSAGE value="VERDE DIRETTO: testNegromante riuscito" />
@@ -686,6 +687,7 @@
     <MESSAGE value="ROSSO: testPotereBoiaSuAmatoNonRiuscito non riuscito" />
     <MESSAGE value="VERDE DIRETTO: testMorteGhoulCacciatoreVampiro riuscito" />
     <MESSAGE value="VERDE DIRETTO: testMorteGhoulCacciatoreVampiroAmato riuscito" />
+    <MESSAGE value="VERDE: testMorteVampiroAmato riuscito" />
     <MESSAGE value="ROSSO: testMorteVampiroAmato non riuscito" />
     <option name="LAST_COMMIT_MESSAGE" value="ROSSO: testMorteVampiroAmato non riuscito" />
   </component>
