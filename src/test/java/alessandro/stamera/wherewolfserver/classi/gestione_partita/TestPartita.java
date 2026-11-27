@@ -434,17 +434,27 @@ public final class TestPartita
         verificaAccusati(nome, giocatori[1][0], giocatori[2][0]);
     }
 
-    @Test public void testSegnalazioneAzzeccagarbugliAmato()
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Bardo", "Becchino", "Boia", "Bracconiere", "Cacciatore", "Cacciatore di vampiri", "Capo branco",
+            "Cappuccetto rosso", "Contadino eroe", "Contadino mostro", "Contadino normale", "Eremita", "Ghoul", "Giulietta", "Giullare", "Goblin",
+            "Guardia", "Guaritore", "Giovane lupo", "Inquisitore", "Leprecauno", "Lupo del branco", "Lupo reietto", "Lupo solitario", "Mago",
+            "Medium", "Megera", "Monaco", "Negromante", "Nonna", "Nosferatu", "Pazzo", "Peccatore", "Posseduto", "Prete", "Sensitiva", "Sidhe",
+            "Templare"
+        }
+    )
+    public void testSegnalazioneAzzeccagarbugliAmato(String nomeRuolo)
     {
-        String nomeAmato = "Carmela", nomeVittima = "Virginio";
-        String[][] giocatori = new String[][]
-            { { "Carmine", "Angelo custode" }, { nomeAmato, "Contadino eroe" }, { nomeVittima, "Inquisitore" }, { "Giorgia", "Giullare" } };
+        String nomeAmato = "Carmela", nomeAzzeccagarbugli = "Matteo", nomeAngelo = "Carmine";
+        String[][] giocatori =
+            new String[][] { { nomeAngelo, "Angelo custode" }, { nomeAmato, nomeRuolo }, { nomeAzzeccagarbugli, "Azzeccagarbugli" } };
         inizializzaPartita(giocatori);
         partita.segnalazioneAzzeccagarbugli(nomeAmato);
         segnalazioneAngeloCustode(nomeAmato);
-        incrementaVoti(nomeVittima, 2);
+        incrementaVoti(nomeAzzeccagarbugli, 2);
         terminaVotazioni();
-        verificaAccusati(giocatori[0][0], nomeVittima);
+        verificaAccusati(nomeAngelo, nomeAzzeccagarbugli);
         verificaNonAccusato(nomeAmato);
     }
 
