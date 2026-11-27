@@ -185,7 +185,7 @@ public final class TestPartita
         inizializzaPartita(new String[][] { { "Giovanni", "Assassino" }, { nomeVittima, nomeRuolo }, { nomeGiulietta, "Giulietta" } });
         romeizzazione(nomeVittima);
         String messaggio = "Federico è Romeo.\nAvvisa anche Giulia (Giulietta) del fatto che deve morire.";
-        assertThatIllegalStateException().isThrownBy(() -> attaccoAssassino(nomeVittima)).withMessage(messaggio);
+        verificaEccezioneAttaccoAssassino(nomeVittima, messaggio);
         terminaNotte();
         verificaEliminati(nomeVittima, nomeGiulietta);
     }
@@ -233,7 +233,7 @@ public final class TestPartita
         String messaggio =
             "L'attacco dell'amato (Federico) da parte dell'Assassino (Giovanni) causa la morte del suo Angelo custode (Pino).\nAvvisa Pino " +
             "dell'attacco subito.";
-        assertThatIllegalStateException().isThrownBy(() -> attaccoAssassino(nomeVittima)).withMessage(messaggio);
+        verificaEccezioneAttaccoAssassino(nomeVittima, messaggio);
         terminaNotte();
         verificaEliminati(nomeAngelo);
     }
@@ -257,7 +257,7 @@ public final class TestPartita
         String messaggio =
             "L'attacco dell'amato (Federico) da parte dell'Assassino (Giovanni) causa la morte del suo Angelo custode (Giulia).\nAvvisa Giulia " +
             "dell'attacco subito.";
-        assertThatIllegalStateException().isThrownBy(() -> attaccoAssassino(nomeVittima)).withMessage(messaggio);
+        verificaEccezioneAttaccoAssassino(nomeVittima, messaggio);
         terminaNotte();
         verificaEliminati(nomeAngelo);
     }
@@ -299,7 +299,7 @@ public final class TestPartita
         String messaggio =
             "L'attacco dell'amato (Maddalena) da parte dell'Assassino (Barbara) causa la morte del suo Angelo custode (Enzo).\nAvvisa Enzo " +
             "dell'attacco subito.";
-        assertThatIllegalStateException().isThrownBy(() -> attaccoAssassino(nomeVittima)).withMessage(messaggio);
+        verificaEccezioneAttaccoAssassino(nomeVittima, messaggio);
         guarisci(nomeAngelo);
         terminaNotte();
         verificaNonEliminati(nomeAngelo, nomeVittima);
@@ -1206,7 +1206,7 @@ public final class TestPartita
     {
         String nomeAssassino = "Maria", nomeVittima = "Giuseppe";
         inizializzaPartita(new String[][] { { nomeAssassino, "Assassino" }, { nomeVittima, "Contadino mostro" } });
-        partita.attaccoAssassino(nomeVittima);
+        attaccoAssassino(nomeVittima);
         terminaNotte();
         verificaEliminazione(nomeVittima);
         verificaNonEliminati(nomeAssassino);
@@ -3347,7 +3347,7 @@ public final class TestPartita
         segnalazioneAngeloCustode(nomeAmato);
         verificaAmato(nomeAmato);
         String messaggio = "Giorgia è Romeo.\nAvvisa anche Duccio (Giulietta) del fatto che deve morire.";
-        assertThatIllegalStateException().isThrownBy(() -> attaccoAssassino(nomeAngelo)).withMessage(messaggio);
+        verificaEccezioneAttaccoAssassino(nomeAngelo, messaggio);
         terminaNotte();
         verificaEliminati(nomeAngelo, nomeGiulietta);
         verificaNonAmato(nomeAmato);
@@ -3749,9 +3749,14 @@ public final class TestPartita
         String messaggio =
             "L'attacco dell'amato (Cristian) da parte dell'Assassino (Carmine) causa la morte del suo Angelo custode (Gabriele).\nAvvisa " +
             "Gabriele dell'attacco subito.";
-        assertThatIllegalStateException().isThrownBy(() -> attaccoAssassino(nomeAmato)).withMessage(messaggio);
+        verificaEccezioneAttaccoAssassino(nomeAmato, messaggio);
         terminaNotte();
         verificaEliminati(nomeAngeloCustode);
+    }
+
+    private void verificaEccezioneAttaccoAssassino(String nomeAmato, String messaggio)
+    {
+        assertThatIllegalStateException().isThrownBy(() -> attaccoAssassino(nomeAmato)).withMessage(messaggio);
     }
 
     private void verificaVittoriaGiocatore(String nomeAngelo) { verificaEsitoPartitaGiocatore(nomeAngelo, VITTORIA); }
