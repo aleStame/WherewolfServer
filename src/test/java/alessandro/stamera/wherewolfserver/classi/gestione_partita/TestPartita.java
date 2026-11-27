@@ -1638,6 +1638,22 @@ public final class TestPartita
         verificaMortePostAttaccoVampiro(nomeCacciatore, messaggio, nomeGhoul);
     }
 
+    @Test public void testMorteGhoulCacciatoreVampiroAmato()
+    {
+        String nomeCacciatore = "Terzo", nomeGhoul = "Quarto", nomeVampiro = "Secondo";
+        String[][] giocatori = new String[][]
+        {
+            { "Primo", "Oste" }, { nomeVampiro, "Vampiro" }, { nomeCacciatore, "Cacciatore di vampiri" }, { nomeGhoul, "Ghoul" },
+            { "Mario", "Angelo custode" }
+        };
+        inizializzaPartita(giocatori);
+        segnalazioneAngeloCustode(nomeVampiro);
+        String messaggio =
+            "Il tentativo di vampirizzazione del Cacciatore di vampiri (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa Quarto della sua " +
+            "morte.";
+        verificaMortePostAttaccoVampiro(nomeCacciatore, messaggio, nomeGhoul);
+    }
+
     @Test public void testMorteGhoulAmatoCacciatoreVampiro()
     {
         String nomeCacciatore = "Terzo", nomeGhoul = "Quarto";
