@@ -2198,6 +2198,19 @@ public final class TestGiocatoriVivi
         verificaAttaccoVampiro(nomeCacciatore, GHOUL_MORTO);
     }
 
+    @Test public void testMorteGhoulCacciatoreVampiroAmato()
+    {
+        String nomeCacciatore = "Terzo", nomeGhoul = "Quarto", nomeVampiro = "Secondo";
+        String[][] giocatori = new String[][]
+        {
+            { "Primo", "Oste" }, { nomeVampiro, "Vampiro" }, { nomeCacciatore, "Cacciatore di vampiri" }, { nomeGhoul, "Ghoul" },
+            { "Barbara", "Angelo custode" }
+        };
+        inizializzaGiocatori(giocatori);
+        segnalazioneAngeloCustode(nomeVampiro);
+        verificaAttaccoVampiro(nomeCacciatore, GHOUL_MORTO);
+    }
+
     private void verificaMortePostGildata(String nome) { verificaEsitoGildata(nome, MORTO); }
 
     private boolean isStregaPresente() { return giocatori.isStregaPresente(); }
