@@ -3727,6 +3727,33 @@ public final class TestPartita
         verificaEliminati(nomeCapoGilda);
     }
 
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere", "Cacciatore",
+            "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino discendente dei lupi", "Contadino eroe",
+            "Contadino mostro", "Eremita", "Ghoul", "Giovane lupo", "Giulietta", "Giullare", "Goblin", "Guardia", "Guardia corrotta", "Guaritore",
+            "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto", "Lupo solitario", "Mago", "Medium", "Megera", "Mercante",
+            "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo", "Posseduto", "Prete", "Sensitiva", "Sidhe", "Spia", "Templare",
+            "Traditore", "Vampiro", "Veggente", "Viaggiatore"
+        }
+    )
+    public void testAttaccoAssassinoAmatoAngeloCustodeStregato(String nomeRuolo)
+    {
+        String nomeAmato = "Cristian", nomeAngeloCustode = "Gabriele";
+        String[][] giocatori =
+            new String[][] { { nomeAmato, nomeRuolo }, { "Carmine", "Assassino" }, { nomeAngeloCustode, "Angelo custode" }, { "Paola", "Strega" } };
+        inizializzaPartita(giocatori);
+        segnalazioneAngeloCustode(nomeAmato);
+        protezioneStrega(nomeAngeloCustode);
+        String messaggio =
+            "L'attacco dell'amato (Cristian) da parte dell'Assassino (Carmine) causa la morte del suo Angelo custode (Gabriele).\nAvvisa " +
+            "Gabriele dell'attacco subito.";
+        assertThatIllegalStateException().isThrownBy(() -> attaccoAssassino(nomeAmato)).withMessage(messaggio);
+        terminaNotte();
+        verificaEliminati(nomeAngeloCustode);
+    }
+
     private void verificaVittoriaGiocatore(String nomeAngelo) { verificaEsitoPartitaGiocatore(nomeAngelo, VITTORIA); }
 
     private static Stream<Arguments> getCombinazioniPosseduto()
