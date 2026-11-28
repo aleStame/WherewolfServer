@@ -583,6 +583,7 @@ public final class Partita
             case TROVATO_POSSEDUTO -> gestionePosseduto(nome, nomeVampiro);
             case GHOUL_MORTO -> gestioneMorteGhoul(nome, nomeVampiro);
             case GIULIETTA_BECCATA -> vampirizzazioneGiulietta(nomeRomeo);
+            case ANGELO_CUSTODE_MORTO -> morteAngeloCustodeDopoVampirizzazione(nome);
         }
     }
 
@@ -664,6 +665,16 @@ public final class Partita
     public boolean isGiullareVincitore() { return giullareEliminato; }
 
     public boolean isAmantiPresenti() { return isGiuliettaPresente() || isAngeloCustodePresente() || isAmatoVivo(); }
+
+    private void morteAngeloCustodeDopoVampirizzazione(String nome)
+    {
+        String nomeAngeloCustode = getNomeAngeloCustodeVivo();
+        eliminazioneAngeloCustode();
+        throw new EccezioneMorteProgenizzatoreConAngeloCustode
+        (
+            getNomeRuolo(nome), nome, nomeAngeloCustode, "Vampiro", getNomeVampiroVivo()
+        );
+    }
 
     private void vampirizzazioneGiulietta(String nomeRomeo)
     {

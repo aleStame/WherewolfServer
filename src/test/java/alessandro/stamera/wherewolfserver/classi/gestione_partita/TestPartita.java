@@ -1760,24 +1760,15 @@ public final class TestPartita
         verificaMortePostAttaccoVampiro(nomeVittima, messaggio, nomeVampiro);
     }
 
-    @ParameterizedTest @CsvSource
-    (
-        {
-            "'Capo branco', 'Impossibile vampirizzare il Capo branco (Giuliano).\nAvvisa il Vampiro (Michele) della sua morte.'",
-            "'Lupo del branco', 'Impossibile vampirizzare il Lupo del branco (Giuliano).\nAvvisa il Vampiro (Michele) della sua morte.'",
-            "'Lupo reietto', 'Impossibile vampirizzare il Lupo reietto (Giuliano).\nAvvisa il Vampiro (Michele) della sua morte.'",
-            "'Lupo solitario', 'Impossibile vampirizzare il Lupo solitario (Giuliano).\nAvvisa il Vampiro (Michele) della sua morte.'",
-            "'Cacciatore di vampiri', 'Impossibile vampirizzare il Cacciatore di vampiri (Giuliano).\nAvvisa il Vampiro (Michele) della sua " +
-            "morte.'",
-            "'Contadino mostro', 'Impossibile vampirizzare il Contadino mostro (Giuliano).\nAvvisa il Vampiro (Michele) della sua morte.'"
-        }
-    )
+    @ParameterizedTest @MethodSource("getMessaggiErroreVampirizzazione")
     public void testMorteVampiroAmato(String nomeRuolo, String messaggio)
     {
-        String nomeVittima = "Giuliano", nomeVampiro = "Michele";
-        inizializzaPartita(new String[][] { { nomeVittima, nomeRuolo }, { nomeVampiro, "Vampiro" }, { "Gabriele", "Angelo custode" } });
+        String nomeVittima = "Giuliano", nomeVampiro = "Michele", nomeAngeloCustode = "Gabriele";
+        inizializzaPartita(new String[][] { { nomeVittima, nomeRuolo }, { nomeVampiro, "Vampiro" }, { nomeAngeloCustode, "Angelo custode" } });
         segnalazioneAngeloCustode(nomeVampiro);
-        verificaMortePostAttaccoVampiro(nomeVittima, messaggio, nomeVampiro);
+        assertThatIllegalStateException().isThrownBy(() -> attaccoVampiro(nomeVittima)).withMessage(messaggio);
+        terminaNotte();
+        verificaEliminati(nomeAngeloCustode);
     }
 
     @ParameterizedTest @CsvSource
@@ -1984,6 +1975,46 @@ public final class TestPartita
         };
         inizializzaPartita(giocatori);
         attaccoPossedutoPreteAmato(tipoLupo, nomePosseduto, nomeAngelo, nomePrete);
+    }
+
+    private static Stream<Arguments> getMessaggiErroreVampirizzazione()
+    {
+        String[][] argomenti =
+        {
+            {
+                "Capo branco",
+                "Impossibile vampirizzare il Capo branco (Giuliano).\nAvvisa l'Angelo custode (Gabriele) del Vampiro Amato (Michele) della " +
+                "sua morte."
+            },
+            {
+                "Lupo del branco",
+                "Impossibile vampirizzare il Lupo del branco (Giuliano).\nAvvisa l'Angelo custode (Gabriele) del Vampiro Amato (Michele) della " +
+                "sua morte."
+            },
+            {
+                "Lupo reietto",
+                "Impossibile vampirizzare il Lupo reietto (Giuliano).\nAvvisa l'Angelo custode (Gabriele) del Vampiro Amato (Michele) della " +
+                "sua morte."
+            },
+            {
+                "Lupo solitario",
+                "Impossibile vampirizzare il Lupo solitario (Giuliano).\nAvvisa l'Angelo custode (Gabriele) del Vampiro Amato (Michele) della " +
+                "sua morte."
+            },
+            {
+                "Cacciatore di vampiri",
+                "Impossibile vampirizzare il Cacciatore di vampiri (Giuliano).\nAvvisa l'Angelo custode (Gabriele) del Vampiro Amato " +
+                "(Michele) della sua morte."
+            },
+            {
+                "Contadino mostro",
+                "Impossibile vampirizzare il Contadino mostro (Giuliano).\nAvvisa l'Angelo custode (Gabriele) del Vampiro Amato (Michele) " +
+                "della sua morte."
+            }
+        };
+        List<Arguments> lista = new ArrayList<>();
+        for(String[] coppia : argomenti) lista.add(Arguments.of(coppia[0], coppia[1]));
+        return lista.stream();
     }
 
     /*@ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
