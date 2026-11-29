@@ -75,7 +75,7 @@ public final class TestEccezioneMorteProgenizzatoreConAngeloCustode
             },
             {
                 "Lupo reietto", "Nosferatu",
-                "Impossibile progenizzare il Lupo reietto (Giuliano).\nAvvisa l'Angelo custode (Luca) del Vampiro Amato (Michele) della " +
+                "Impossibile progenizzare il Lupo reietto (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato (Michele) della " +
                 "sua morte."
             },
             {
@@ -84,7 +84,7 @@ public final class TestEccezioneMorteProgenizzatoreConAngeloCustode
                 "sua morte."
             },
             {
-                "Cacciatore di vampiri", "Vampiro",
+                "Cacciatore di vampiri", "Nosferatu",
                 "Impossibile progenizzare il Cacciatore di vampiri (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato " +
                 "(Michele) della sua morte."
             },
