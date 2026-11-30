@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.BIANCA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.NERA;
+import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoAttacco.MORTO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoControlloSensitiva.VILLAGGIO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.*;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Fazione.POSSEDUTO;
@@ -3813,6 +3814,20 @@ public final class TestPartita
         verificaEccezioneAttaccoAssassino(nomeAmato, messaggio);
         terminaNotte();
         verificaEliminati(nomeAngeloCustode);
+    }
+
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testAttaccoLupoAmatoContadinoEroe(String tipoLupo)
+    {
+        String nomeLupo = "Frank", nomeVittima = "John";
+        inizializzaPartita(new String[][] { { nomeLupo, tipoLupo }, { "Hal", "Angelo custode" }, { nomeVittima, "Contadino eroe" } });
+        segnalazioneAngeloCustode(nomeLupo);
+        String messaggioErrore =
+            "L'attacco al Contadino eroe (John) causa la morte anche del lupo attaccante (Frank).\nAvvisa entrambi i giocatori della loro " +
+            "morte.";
+        verificaEccezioneAttaccoContadino(messaggioErrore, tipoLupo, nomeVittima, nomeLupo);
+        terminaNotte();
+        verificaEliminati(nomeLupo, nomeVittima);
     }
 
     private static Stream<Arguments> getEsempioMessaggiErroreNosferatuAmato()
