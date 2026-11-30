@@ -1460,13 +1460,29 @@ public final class TestPartita
         verificaVero(isAmatoVivo());
     }
 
-    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Giovane lupo", "Lupo reietto", "Lupo solitario" })
     public void testMorteGhoulCacciatoreNosferatu(String tipoLupo)
     {
         String nomeVittima = "Terzo", nomeGhoul = "Quarto";
         String[][] giocatori = new String[][]
         {
             { "Primo", tipoLupo }, { "Secondo", "Nosferatu" }, { nomeVittima, "Cacciatore di vampiri" }, { nomeGhoul, "Ghoul" }
+        };
+        inizializzaPartita(giocatori);
+        String messaggio =
+            "Il tentativo di progenizzazione del Cacciatore di vampiri (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa Quarto della sua " +
+            "morte.";
+        verificaMorteGhoul(tipoLupo, nomeVittima, messaggio, nomeGhoul);
+    }
+
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Giovane lupo", "Lupo reietto", "Lupo solitario" })
+    public void testMorteGhoulCacciatoreNosferatuConAngeloCustode(String tipoLupo)
+    {
+        String nomeVittima = "Terzo", nomeGhoul = "Quarto";
+        String[][] giocatori = new String[][]
+        {
+            { "Primo", tipoLupo }, { "Secondo", "Nosferatu" }, { nomeVittima, "Cacciatore di vampiri" }, { nomeGhoul, "Ghoul" },
+            { "Salvatore", "Angelo custode" }
         };
         inizializzaPartita(giocatori);
         String messaggio =
