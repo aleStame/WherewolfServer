@@ -1,6 +1,6 @@
 package alessandro.stamera.wherewolfserver.classi.eccezioni;
 
-public final class EccezioneMorteProgenizzatoreConAngeloCustode extends IllegalStateException
+public final class EccezioneMorteProgenizzatoreConAngeloCustode extends IllegalArgumentException
 {
 
     private final String nomeRuoloVittima, nomeVittima, nomeAngeloCustode, nomeRuoloProgenizzatore, nomeProgenizzatore;

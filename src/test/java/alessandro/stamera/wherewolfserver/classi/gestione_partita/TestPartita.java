@@ -1774,21 +1774,42 @@ public final class TestPartita
     @ParameterizedTest @CsvSource
     (
         {
-            "'Capo branco', 'Impossibile progenizzare il Capo branco (Giuliano).\nAvvisa il Nosferatu (Michele) della sua morte.'",
-            "'Lupo del branco', 'Impossibile progenizzare il Lupo del branco (Giuliano).\nAvvisa il Nosferatu (Michele) della sua morte.'",
-            "'Lupo reietto', 'Impossibile progenizzare il Lupo reietto (Giuliano).\nAvvisa il Nosferatu (Michele) della sua morte.'",
-            "'Lupo solitario', 'Impossibile progenizzare il Lupo solitario (Giuliano).\nAvvisa il Nosferatu (Michele) della sua morte.'",
-            "'Cacciatore di vampiri', 'Impossibile progenizzare il Cacciatore di vampiri (Giuliano).\nAvvisa il Nosferatu (Michele) della sua " +
-            "morte.'"
+            "'Capo branco', " +
+            "'Impossibile progenizzare il Capo branco (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato (Michele) della " +
+            "sua morte.'",
+            "'Lupo del branco', " +
+            "'Impossibile progenizzare il Lupo del branco (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato (Michele) della " +
+            "sua morte.'",
+            "'Giovane lupo', " +
+            "'Impossibile progenizzare il Giovane lupo (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato (Michele) della sua " +
+            "morte.'",
+            "'Lupo reietto', " +
+            "'Impossibile progenizzare il Lupo reietto (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato (Michele) della " +
+            "sua morte.'",
+            "'Lupo solitario', " +
+            "'Impossibile progenizzare il Lupo solitario (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato (Michele) della " +
+            "sua morte.'",
+            "'Cacciatore di vampiri', " +
+            "'Impossibile progenizzare il Cacciatore di vampiri (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato (Michele)" +
+            " della sua morte.'",
+            "'Contadino mostro', " +
+            "'Impossibile progenizzare il Contadino mostro (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato (Michele) della " +
+            "sua morte.'"
         }
     )
-    public void testMorteNosferatuAmato(String nomeRuolo, String messaggio)
+    public void testMorteNosferatuAmato(String nomeRuolo, String messaggioErrore)
     {
-        String nomeVittima = "Giuliano", nomeNosferatu = "Michele";
-        inizializzaPartita(new String[][] { { nomeVittima, nomeRuolo }, { nomeNosferatu, "Nosferatu" }, { "Giampiero", "Assassino" } });
+        String nomeVittima = "Giuliano", nomeNosferatu = "Michele", nomeAngeloCustode = "Pino";
+        String[][] giocatori = new String[][]
+        {
+            { nomeVittima, nomeRuolo }, { nomeNosferatu, "Nosferatu" }, { "Giampiero", "Assassino" }, { nomeAngeloCustode, "Angelo custode" }
+        };
+        inizializzaPartita(giocatori);
         segnalazioneAngeloCustode(nomeNosferatu);
         attaccoAssassino(nomeVittima);
-        verificaMortePostAttaccoNosferatu(nomeVittima, messaggio, nomeNosferatu);
+        verificaMortePostAttaccoNosferatu(nomeVittima, messaggioErrore, nomeAngeloCustode);
+        verificaNonEliminati(nomeNosferatu);
+        verificaEliminati(nomeVittima);
     }
 
     @ParameterizedTest @CsvSource
@@ -3811,9 +3832,9 @@ public final class TestPartita
         verificaEliminati(nomeAngeloCustode);
     }
 
-    private void verificaEccezioneAttaccoAssassino(String nomeAmato, String messaggio)
+    private void verificaEccezioneAttaccoAssassino(String nomeVittima, String messaggio)
     {
-        assertThatIllegalStateException().isThrownBy(() -> attaccoAssassino(nomeAmato)).withMessage(messaggio);
+        assertThatIllegalStateException().isThrownBy(() -> attaccoAssassino(nomeVittima)).withMessage(messaggio);
     }
 
     private void verificaVittoriaGiocatore(String nomeAngelo) { verificaEsitoPartitaGiocatore(nomeAngelo, VITTORIA); }
