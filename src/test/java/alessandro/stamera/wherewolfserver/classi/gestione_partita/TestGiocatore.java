@@ -1164,6 +1164,14 @@ public final class TestGiocatore
         verificaFalso(isSegnalatoOratore());
     }
 
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testAttaccoLupiFallitoPerProtezione(String tipoLupo)
+    {
+        Ruolo ruolo = FACTORY.getRuolo(tipoLupo);
+        giocatore.aggiungiProtezione(ruolo);
+        verificaAttaccoLupi(tipoLupo, FALLITO);
+    }
+
     private boolean isSegnalatoOratore() { return giocatore.isSegnalatoOratore(); }
 
     private void verificaProgenizzazioneNosferatu(String nomeRuolo, EsitoAttacco esito)
