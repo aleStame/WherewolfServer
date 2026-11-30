@@ -2699,9 +2699,10 @@ public final class TestPartita
         verificaFallimentoAttaccoLupiGiocatoreStregato(nomeVittima, tipoLupo);
     }
 
-    @Test public void testAttaccoContadinoMostroStregatoCapoBranco()
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testAttaccoLupiContadinoMostroStregato(String tipoLupo)
     {
-        String tipoLupo = "Capo branco", nomeVittima = "Damiano";
+        String nomeVittima = "Damiano";
         String[][] giocatori = new String[][]
         {
             { "Antonio", tipoLupo }, { nomeVittima, "Contadino mostro" }, { "Carluccio", "Giovane lupo"}, { "Willow", "Strega" }
@@ -2777,7 +2778,7 @@ public final class TestPartita
     {
         String nomeVittima = "Damiano";
         String[][] giocatori =
-            new String[][] { { "Antonio", tipoLupo }, { nomeVittima, nomeRuolo }, { "Carluccio", "Giovane lupo"}, { "Monica", "Giulietta" } };
+            new String[][] { { "Antonio", tipoLupo }, { nomeVittima, nomeRuolo }, { "Carluccio", "Giovane lupo" }, { "Monica", "Giulietta" } };
         inizializzaPartita(giocatori);
         verificaAttaccoRomeoFallito(nomeVittima, tipoLupo);
     }
@@ -2800,20 +2801,6 @@ public final class TestPartita
             new String[][]{ { "Antonio", tipoLupo }, { nomeVittima, "Contadino eroe" }, { "Carluccio", "Giovane lupo" }, { "Maria", "Strega" } };
         inizializzaPartita(giocatori);
         protezioneStrega(nomeVittima);
-        verificaFallimentoAttaccoLupiGiocatoreStregato(nomeVittima, tipoLupo);
-    }
-
-    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
-    public void testAttaccoLupiContadinoMostroStregato(String tipoLupo)
-    {
-        String nomeVittima = "Damiano";
-        String[][] giocatori = new String[][]
-        {
-            { "Antonio", tipoLupo }, { nomeVittima, "Contadino mostro" }, { "Carluccio", "Giovane lupo" }, { "Maria", "Strega" }
-        };
-        inizializzaPartita(giocatori);
-        String messaggio = "La Strega (Maria) ha cercato di proteggere il Contadino Mostro (Damiano).\nAvvisa Maria della sua morte.";
-        assertThatIllegalArgumentException().isThrownBy(() -> protezioneStrega(nomeVittima)).withMessage(messaggio);
         verificaFallimentoAttaccoLupiGiocatoreStregato(nomeVittima, tipoLupo);
     }
 

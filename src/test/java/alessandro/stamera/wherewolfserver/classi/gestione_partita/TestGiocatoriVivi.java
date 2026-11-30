@@ -503,7 +503,7 @@ public final class TestGiocatoriVivi
     @Test public void testAttaccoAssassinoContadinoMostro()
     {
         String nome = "Matilde";
-        inizializzaGiocatori(new String[][] { { nome, "Contadino mostro"}, { "Pino", "Assassino" } });
+        inizializzaGiocatori(new String[][] { { nome, "Contadino mostro" }, { "Pino", "Assassino" } });
         verificaAttaccoAssassino(nome, MORTO);
     }
 
@@ -2210,6 +2210,15 @@ public final class TestGiocatoriVivi
         inizializzaGiocatori(giocatori);
         segnalazioneAngeloCustode(nomeVampiro);
         verificaAttaccoVampiro(nomeCacciatore, GHOUL_MORTO);
+    }
+
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testAttaccoLupoAmatoContadinoEroe(String tipoLupo)
+    {
+        String nomeLupo = "Frank", nomeVittima = "John";
+        inizializzaGiocatori(new String[][] { { nomeLupo, tipoLupo }, { "Hal", "Angelo custode" }, { nomeVittima, "Contadino eroe" } });
+        segnalazioneAngeloCustode(nomeLupo);
+        verificaAttaccoLupo(tipoLupo, nomeVittima, MORTO);
     }
 
     private void verificaMortePostGildata(String nome) { verificaEsitoGildata(nome, MORTO); }
