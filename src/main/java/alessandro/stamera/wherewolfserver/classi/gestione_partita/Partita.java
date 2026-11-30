@@ -219,6 +219,7 @@ public final class Partita
             case TROVATO_POSSEDUTO -> gestionePosseduto(nome, nomeNosferatu);
             case ROMEO_BECCATO -> throw new EccezioneProgenizzazioneGiocatoreProtetto(nome, "Giulietta", nomeNosferatu);
             case STREGATO_BECCATO -> throw new EccezioneProgenizzazioneGiocatoreProtetto(nome, "Strega", nomeNosferatu);
+            case ANGELO_CUSTODE_MORTO -> morteAngeloCustodeDopoProgenizzazione(nome, "Nosferatu", nomeNosferatu);
         }
     }
 
@@ -432,7 +433,11 @@ public final class Partita
     private EsitoAttacco attaccoNosferatu(String nomeVittima)
     {
         EsitoAttacco esito = mortiNotte.progenizzazioneNosferatu(nomeVittima);
-        if(esito == MORTO && isGhoulPresente()) esito = GHOUL_MORTO;
+        if(esito == MORTO)
+        {
+            if(isGhoulPresente()) esito = GHOUL_MORTO;
+            else if(isAmato(getNomeNosferatu()) && isAngeloCustodePresente()) esito = ANGELO_CUSTODE_MORTO;
+        }
         return esito;
     }
 
@@ -583,7 +588,7 @@ public final class Partita
             case TROVATO_POSSEDUTO -> gestionePosseduto(nome, nomeVampiro);
             case GHOUL_MORTO -> gestioneMorteGhoul(nome, nomeVampiro);
             case GIULIETTA_BECCATA -> vampirizzazioneGiulietta(nomeRomeo);
-            case ANGELO_CUSTODE_MORTO -> morteAngeloCustodeDopoVampirizzazione(nome);
+            case ANGELO_CUSTODE_MORTO -> morteAngeloCustodeDopoProgenizzazione(nome, "Vampiro", nomeVampiro);
         }
     }
 
@@ -666,13 +671,13 @@ public final class Partita
 
     public boolean isAmantiPresenti() { return isGiuliettaPresente() || isAngeloCustodePresente() || isAmatoVivo(); }
 
-    private void morteAngeloCustodeDopoVampirizzazione(String nome)
+    private void morteAngeloCustodeDopoProgenizzazione(String nome, String nomeRuoloProgenizzatore, String nomeProgenizzatore)
     {
         String nomeAngeloCustode = getNomeAngeloCustodeVivo();
         eliminazioneAngeloCustode();
         throw new EccezioneMorteProgenizzatoreConAngeloCustode
         (
-            getNomeRuolo(nome), nome, nomeAngeloCustode, "Vampiro", getNomeVampiroVivo()
+            getNomeRuolo(nome), nome, nomeAngeloCustode, nomeRuoloProgenizzatore, nomeProgenizzatore
         );
     }
 
