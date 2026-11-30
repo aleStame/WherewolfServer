@@ -2649,7 +2649,7 @@ public final class TestPartita
         verificaEliminati(nome);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia", "Assassino", "Cacciatore", "Lupo del branco" })
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Assassino", "Angelo custode", "Cacciatore", "Lupo del branco" })
     public void testAttaccoCapoBranco(String nomeRuolo)
     {
         String tipoLupo = "Capo branco", nomeVittima = "Damiano";
