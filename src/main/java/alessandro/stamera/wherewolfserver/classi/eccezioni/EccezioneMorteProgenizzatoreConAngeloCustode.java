@@ -19,15 +19,20 @@ public final class EccezioneMorteProgenizzatoreConAngeloCustode extends IllegalA
 
     @Override public String getMessage()
     {
+        return
+            "Impossibile " + getVerboProgenizzatore() + " il " + nomeRuoloVittima + " (" + nomeVittima + ").\nAvvisa l'Angelo custode (" +
+            nomeAngeloCustode + ") del " + nomeRuoloProgenizzatore + " Amato (" + nomeProgenizzatore + ") della sua morte.";
+    }
+
+    private String getVerboProgenizzatore()
+    {
         String verbo = "";
         switch(nomeRuoloProgenizzatore)
         {
             case "Vampiro" -> verbo = "vampirizzare";
             case "Nosferatu" -> verbo = "progenizzare";
         }
-        return
-            "Impossibile " + verbo + " il " + nomeRuoloVittima + " (" + nomeVittima + ").\nAvvisa l'Angelo custode (" + nomeAngeloCustode +
-            ") del " + nomeRuoloProgenizzatore + " Amato (" + nomeProgenizzatore + ") della sua morte.";
+        return verbo;
     }
 
 }
