@@ -427,7 +427,7 @@ public final class TestGiocatore
     @Test public void testAttaccoLupoSolitarioCappuccettoRossoProtetto()
     {
         utilizzaCappuccettoRosso();
-        giocatore.aggiungiProtezione(FACTORY.getRuolo("Lupo solitario"));
+        giocatore.aggiungiProtezione(getRuolo("Lupo solitario"));
         verificaLupoSolitarioSvegliaCappuccettoRosso();
     }
 
@@ -828,7 +828,7 @@ public final class TestGiocatore
     public void testPerditaProtezioniCacciatore(String tipoLupo)
     {
         cambiaRuolo("Cacciatore");
-        Ruolo lupo = FACTORY.getRuolo(tipoLupo);
+        Ruolo lupo = getRuolo(tipoLupo);
         giocatore.aggiungiProtezione(lupo);
         giocatore.perdiProtezione(lupo);
         verificaFalso(giocatore.isProtezionePresente(lupo));
@@ -1167,7 +1167,7 @@ public final class TestGiocatore
     @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
     public void testAttaccoLupiFallitoPerProtezione(String tipoLupo)
     {
-        Ruolo ruolo = FACTORY.getRuolo(tipoLupo);
+        Ruolo ruolo = getRuolo(tipoLupo);
         giocatore.aggiungiProtezione(ruolo);
         verificaAttaccoLupi(tipoLupo, FALLITO);
     }
@@ -1323,7 +1323,7 @@ public final class TestGiocatore
 
     private void verificaAttaccoLupi(String tipoLupo, EsitoAttacco esito)
     {
-        assertThat(giocatore.attaccoLupi(FACTORY.getRuolo(tipoLupo))).isEqualTo(esito);
+        assertThat(giocatore.attaccoLupi(getRuolo(tipoLupo))).isEqualTo(esito);
     }
 
     private boolean isCappuccettoRosso() { return giocatore.isCappuccettoRosso(); }
@@ -1367,7 +1367,9 @@ public final class TestGiocatore
 
     private void verificaNonAmato() { assertThat(isAmato()).isFalse(); }
 
-    private void cambiaRuolo(String nomeRuolo) { giocatore.cambiaRuolo(FACTORY.getRuolo(nomeRuolo)); }
+    private void cambiaRuolo(String nomeRuolo) { giocatore.cambiaRuolo(getRuolo(nomeRuolo)); }
+
+    private Ruolo getRuolo(String nomeRuolo) { return FACTORY.getRuolo(nomeRuolo); }
 
     private void verificaVero(boolean valore) { assertThat(valore).isTrue(); }
 
