@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testMorteGhoulCacciatoreNosferatuConAngeloCustode riuscito">
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo getVerboProgenizzatore">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/eccezioni/EccezioneMorteProgenizzatoreConAngeloCustode.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/eccezioni/EccezioneMorteProgenizzatoreConAngeloCustode.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -252,14 +252,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00645" summary="VERDE: testVampirizzazioneRomeoFallita riuscito">
-      <option name="closed" value="true" />
-      <created>1788426097806</created>
-      <option name="number" value="00645" />
-      <option name="presentableId" value="LOCAL-00645" />
-      <option name="project" value="LOCAL" />
-      <updated>1788426097808</updated>
     </task>
     <task id="LOCAL-00646" summary="ROSSO: testVampirizzazioneStregatoFallita non riuscito">
       <option name="closed" value="true" />
@@ -645,7 +637,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796035486873</updated>
     </task>
-    <option name="localTasksCounter" value="694" />
+    <task id="LOCAL-00694" summary="REFACTORING: definizione del metodo getVerboProgenizzatore">
+      <option name="closed" value="true" />
+      <created>1796036770324</created>
+      <option name="number" value="00694" />
+      <option name="presentableId" value="LOCAL-00694" />
+      <option name="project" value="LOCAL" />
+      <updated>1796036770324</updated>
+    </task>
+    <option name="localTasksCounter" value="695" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -663,7 +663,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="REFACTORING: definizione del metodo getEsitoPartitaAmanti" />
     <MESSAGE value="ROSSO: testPresenzaAmanti non riuscito" />
     <MESSAGE value="VERDE: testPresenzaAmanti riuscito" />
     <MESSAGE value="ROSSO: testVittoriaAngeloCustodeEliminato non riuscito" />
@@ -688,6 +687,7 @@
     <MESSAGE value="ROSSO: testMorteNosferatuAmato non riuscito" />
     <MESSAGE value="VERDE: testMorteNosferatuAmato riuscito" />
     <MESSAGE value="VERDE DIRETTO: testMorteGhoulCacciatoreNosferatuConAngeloCustode riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testMorteGhoulCacciatoreNosferatuConAngeloCustode riuscito" />
+    <MESSAGE value="REFACTORING: definizione del metodo getVerboProgenizzatore" />
+    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo getVerboProgenizzatore" />
   </component>
 </project>
