@@ -3843,6 +3843,19 @@ public final class TestPartita
     }
 
     @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testAttaccoLupoAmatoContadinoEroeStregato(String tipoLupo)
+    {
+        String nomeLupo = "Frank", nomeVittima = "John";
+        inizializzaPartita(new String[][] { { nomeLupo, tipoLupo }, { "Hal", "Strega" }, { nomeVittima, "Contadino eroe" } });
+        segnalazioneAngeloCustode(nomeLupo);
+        protezioneStrega(nomeVittima);
+        String messaggio = "John non muore perché protetto dalla Strega.\nAvvisa i lupi della sua mancata morte.";
+        verificaFallimentoAttaccoGiocatoreProtetto(nomeVittima, tipoLupo, messaggio);
+        terminaNotte();
+        verificaNonEliminati(nomeLupo, nomeVittima);
+    }
+
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
     public void testAttaccoLupoAmatoContadinoMostroStregato(String tipoLupo)
     {
         String nomeLupo = "Frank", nomeVittima = "John";

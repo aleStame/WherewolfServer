@@ -4,8 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo verificaAttaccoGiocatoreStregato">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testAttaccoLupoAmatoContadinoMostroStregato riuscito">
       <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -310,14 +309,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00662" summary="ROSSO: testPresenzaAmanti non riuscito">
-      <option name="closed" value="true" />
-      <created>1795652549738</created>
-      <option name="number" value="00662" />
-      <option name="presentableId" value="LOCAL-00662" />
-      <option name="project" value="LOCAL" />
-      <updated>1795652549739</updated>
     </task>
     <task id="LOCAL-00663" summary="VERDE: testPresenzaAmanti riuscito">
       <option name="closed" value="true" />
@@ -703,7 +694,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796124812540</updated>
     </task>
-    <option name="localTasksCounter" value="711" />
+    <task id="LOCAL-00711" summary="VERDE DIRETTO: testAttaccoLupoAmatoContadinoMostroStregato riuscito">
+      <option name="closed" value="true" />
+      <created>1796135043734</created>
+      <option name="number" value="00711" />
+      <option name="presentableId" value="LOCAL-00711" />
+      <option name="project" value="LOCAL" />
+      <updated>1796135043735</updated>
+    </task>
+    <option name="localTasksCounter" value="712" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -721,7 +720,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE DIRETTO: testMorteGhoulCacciatoreVampiroAmato riuscito" />
     <MESSAGE value="VERDE: testMorteVampiroAmato riuscito" />
     <MESSAGE value="ROSSO: testMessaggioErrore non riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo morteAngeloCustodeDopoVampirizzazione" />
@@ -746,6 +744,7 @@
     <MESSAGE value="VERDE DIRETTO: testAttaccoLupoAmatoContadinoRomeo riuscito" />
     <MESSAGE value="VERDE DIRETTO: testAttaccoLupoAmatoContadinoStregato riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo verificaAttaccoGiocatoreStregato" />
-    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo verificaAttaccoGiocatoreStregato" />
+    <MESSAGE value="VERDE DIRETTO: testAttaccoLupoAmatoContadinoMostroStregato riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testAttaccoLupoAmatoContadinoMostroStregato riuscito" />
   </component>
 </project>
