@@ -1822,6 +1822,21 @@ public final class TestPartita
         verificaEliminati(nomeVittima);
     }
 
+    @ParameterizedTest @MethodSource("getEsempioMessaggiErroreNosferatuAmato")
+    public void testMorteNosferatuAmato(String nomeRuolo, String messaggioErrore)
+    {
+        String nomeVittima = "Giuliano", nomeNosferatu = "Michele", nomeAngeloCustode = "Luca";
+        String[][] giocatori = new String[][]
+        {
+            { nomeVittima, nomeRuolo }, { nomeNosferatu, "Nosferatu" }, { "Giampiero", "Assassino" }, { nomeAngeloCustode, "Angelo custode" }
+        };
+        inizializzaPartita(giocatori);
+        segnalazioneAngeloCustode(nomeNosferatu);
+        attaccoAssassino(nomeVittima);
+        verificaMortePostAttaccoNosferatu(nomeVittima, messaggioErrore, nomeNosferatu);
+        verificaEliminati(nomeVittima, nomeNosferatu);
+    }
+
     @ParameterizedTest @CsvSource
     (
         {
