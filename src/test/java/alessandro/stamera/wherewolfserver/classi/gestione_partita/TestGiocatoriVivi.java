@@ -1226,119 +1226,6 @@ public final class TestGiocatoriVivi
         verificaNonAmato("Andrea");
     }
 
-    @ParameterizedTest @CsvSource({ "Contadino eroe", "Contadino mostro" })
-    public void testAttaccoCapoBrancoContadino(String tipoContadino)
-    {
-        String tipoLupo = "Capo branco", nomeVittima = "Filippo";
-        inizializzaGiocatori(new String[][]{ { "Iris", tipoLupo }, { nomeVittima, tipoContadino } });
-        verificaMortePostAttacco(tipoLupo, nomeVittima);
-    }
-
-    @ParameterizedTest @CsvSource({ "Contadino eroe", "Contadino mostro" })
-    public void testAttaccoLupoBrancoContadino(String tipoContadino)
-    {
-        String tipoLupo = "Lupo del branco", nomeVittima = "Filippo";
-        inizializzaGiocatori(new String[][]{ { "Iris", tipoLupo }, { nomeVittima, tipoContadino } });
-        verificaMortePostAttacco(tipoLupo, nomeVittima);
-    }
-
-    @ParameterizedTest @CsvSource({ "Contadino eroe", "Contadino mostro" })
-    public void testAttaccoLupoReiettoContadino(String tipoContadino)
-    {
-        String tipoLupo = "Lupo reietto", nomeVittima = "Filippo";
-        inizializzaGiocatori(new String[][]{ { "Iris", tipoLupo }, { nomeVittima, tipoContadino } });
-        verificaMortePostAttacco(tipoLupo, nomeVittima);
-    }
-
-    @ParameterizedTest @CsvSource({ "Contadino eroe", "Contadino mostro" })
-    public void testAttaccoLupoSolitarioContadino(String tipoContadino)
-    {
-        String tipoLupo = "Lupo solitario", nomeVittima = "Filippo";
-        inizializzaGiocatori(new String[][]{ { "Iris", tipoLupo }, { nomeVittima, tipoContadino } });
-        verificaMortePostAttacco(tipoLupo, nomeVittima);
-    }
-
-    @ParameterizedTest @CsvSource({ "Contadino eroe", "Contadino mostro" })
-    public void testAttaccoCapoBrancoAmatoContadino(String tipoContadino)
-    {
-        String nomeLupo = "Iris", tipoLupo = "Capo branco", nomeVittima = "Filippo";
-        inizializzaGiocatori(new String[][]{ { nomeLupo, tipoLupo }, { nomeVittima, tipoContadino }, { "Gabriele", "Angelo custode" } });
-        segnalazioneAngeloCustode(nomeLupo);
-        verificaMortePostAttacco(tipoLupo, nomeVittima);
-    }
-
-    @ParameterizedTest @CsvSource({ "Contadino eroe", "Contadino mostro" })
-    public void testAttaccoLupoBrancoAmatoContadino(String tipoContadino)
-    {
-        String nomeLupo = "Iris", tipoLupo = "Lupo del branco", nomeVittima = "Filippo";
-        inizializzaGiocatori(new String[][]{ { nomeLupo, tipoLupo }, { nomeVittima, tipoContadino }, { "Gabriele", "Angelo custode" } });
-        segnalazioneAngeloCustode(nomeLupo);
-        verificaMortePostAttacco(tipoLupo, nomeVittima);
-    }
-
-    @ParameterizedTest @CsvSource({ "Contadino eroe", "Contadino mostro" })
-    public void testAttaccoLupoReiettoAmatoContadino(String tipoContadino)
-    {
-        String nomeLupo = "Iris", tipoLupo = "Lupo reietto", nomeVittima = "Filippo";
-        inizializzaGiocatori(new String[][]{ { nomeLupo, tipoLupo }, { nomeVittima, tipoContadino }, { "Gabriele", "Angelo custode" } });
-        segnalazioneAngeloCustode(nomeLupo);
-        verificaMortePostAttacco(tipoLupo, nomeVittima);
-    }
-
-    @ParameterizedTest @CsvSource({ "Contadino eroe", "Contadino mostro" })
-    public void testAttaccoLupoSolitarioAmatoContadino(String tipoContadino)
-    {
-        String nomeLupo = "Iris", tipoLupo = "Lupo solitario", nomeVittima = "Filippo";
-        inizializzaGiocatori(new String[][]{ { nomeLupo, tipoLupo }, { nomeVittima, tipoContadino }, { "Gabriele", "Angelo custode" } });
-        segnalazioneAngeloCustode(nomeLupo);
-        verificaMortePostAttacco(tipoLupo, nomeVittima);
-    }
-
-    @ParameterizedTest @CsvSource({ "Contadino eroe", "Contadino mostro" })
-    public void testAttaccoCapoBrancoStregatoContadino(String tipoContadino)
-    {
-        String nomeLupo = "Iris", tipoLupo = "Capo branco", nomeVittima = "Filippo";
-        inizializzaGiocatori(new String[][]{ { nomeLupo, tipoLupo }, { nomeVittima, tipoContadino }, { "Gabriele", "Strega" } });
-        protezioneStrega(nomeLupo);
-        verificaMortePostAttacco(tipoLupo, nomeVittima);
-    }
-
-    @ParameterizedTest @CsvSource({ "Contadino eroe", "Contadino mostro" })
-    public void testAttaccoCapoBrancoRomeizzatoContadino(String tipoContadino)
-    {
-        String nomeLupo = "Iris", tipoLupo = "Capo branco", nomeVittima = "Filippo";
-        inizializzaGiocatori(new String[][]{ { nomeLupo, tipoLupo }, { nomeVittima, tipoContadino }, { "Gabriele", "Giulietta" } });
-        romeizzazione(nomeLupo);
-        verificaMortePostAttacco(tipoLupo, nomeVittima);
-    }
-
-    @ParameterizedTest @CsvSource({ "Contadino eroe", "Contadino mostro" })
-    public void testAttaccoLupoBrancoRomeizzatoContadino(String tipoContadino)
-    {
-        String nomeLupo = "Iris", tipoLupo = "Lupo del branco", nomeVittima = "Filippo";
-        inizializzaGiocatori(new String[][]{ { nomeLupo, tipoLupo }, { nomeVittima, tipoContadino }, { "Gabriele", "Giulietta" } });
-        romeizzazione(nomeLupo);
-        verificaMortePostAttacco(tipoLupo, nomeVittima);
-    }
-
-    @ParameterizedTest @CsvSource({ "Contadino eroe", "Contadino mostro" })
-    public void testAttaccoLupoReiettoRomeizzatoContadino(String tipoContadino)
-    {
-        String nomeLupo = "Iris", tipoLupo = "Lupo reietto", nomeVittima = "Filippo";
-        inizializzaGiocatori(new String[][]{ { nomeLupo, tipoLupo }, { nomeVittima, tipoContadino }, { "Gabriele", "Giulietta" } });
-        romeizzazione(nomeLupo);
-        verificaMortePostAttacco(tipoLupo, nomeVittima);
-    }
-
-    @ParameterizedTest @CsvSource({ "Contadino eroe", "Contadino mostro" })
-    public void testAttaccoLupoSolitarioRomeizzatoContadino(String tipoContadino)
-    {
-        String nomeLupo = "Iris", tipoLupo = "Lupo solitario", nomeVittima = "Filippo";
-        inizializzaGiocatori(new String[][]{ { nomeLupo, tipoLupo }, { nomeVittima, tipoContadino }, { "Gabriele", "Giulietta" } });
-        romeizzazione(nomeLupo);
-        verificaMortePostAttacco(tipoLupo, nomeVittima);
-    }
-
     @Test public void testAttaccoCapoBrancoNonna()
     {
         String tipoLupo = "Capo branco", nomeVittima = "Federica";
@@ -2380,7 +2267,10 @@ public final class TestGiocatoriVivi
 
     private static Stream<Arguments> getEsempioCombinazioniAmato()
     {
-        return getEsempioCombinazioni().filter(argomenti -> !argomenti.get()[1].toString().equals("Angelo custode"));
+        List<Arguments> abbinamenti = new ArrayList<>(getEsempioCombinazioni().toList());
+        for(String tipoLupo : new String[] { "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+            abbinamenti.add(Arguments.of(tipoLupo, "Contadino eroe"));
+        return abbinamenti.stream().filter(argomenti -> !argomenti.get()[1].toString().equals("Angelo custode"));
     }
 
     private static Stream<Arguments> getEsempioCombinazioni()
