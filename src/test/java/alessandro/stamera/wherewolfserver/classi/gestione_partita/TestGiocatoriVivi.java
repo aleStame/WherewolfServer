@@ -422,7 +422,7 @@ public final class TestGiocatoriVivi
         inizializzaGiocatori(new String[][] { { nome, "Angelo custode" }, { "Giuliano", tipoLupo } });
         giocatori.protezioneStrega(nome);
         verificaVero(giocatori.isStregato(nome));
-        verificaAttaccoLupo(tipoLupo, nome, STREGATO_BECCATO);
+        verificaAttaccoGiocatoreStregato(tipoLupo, nome);
     }
 
     @ParameterizedTest @CsvSource
@@ -1813,7 +1813,7 @@ public final class TestGiocatoriVivi
         String nomeVittima = "Damiano";
         inizializzaGiocatori(new String[][] { { "Antonio", tipoLupo }, { nomeVittima, nomeRuolo }, { "Carluccio", "Strega"} });
         protezioneStrega(nomeVittima);
-        verificaAttaccoLupo(tipoLupo, nomeVittima, STREGATO_BECCATO);
+        verificaAttaccoGiocatoreStregato(tipoLupo, nomeVittima);
     }
 
     @ParameterizedTest @MethodSource("getEsempioCombinazioni")
@@ -1830,7 +1830,7 @@ public final class TestGiocatoriVivi
         String tipoLupo = "Capo branco", nomeVittima = "Damiano";
         inizializzaGiocatori(new String[][] { { "Antonio", tipoLupo }, { nomeVittima, "Giovane lupo" } });
         protezioneStrega(nomeVittima);
-        verificaAttaccoLupo(tipoLupo, nomeVittima, STREGATO_BECCATO);
+        verificaAttaccoGiocatoreStregato(tipoLupo, nomeVittima);
     }
 
     @Test public void testSuicidioCapoBrancoStregato()
@@ -1838,7 +1838,7 @@ public final class TestGiocatoriVivi
         String tipoLupo = "Capo branco", nomeVittima = "Antonio";
         inizializzaGiocatori(new String[][] { { nomeVittima, tipoLupo }, { "Damiano", "Cacciatore" }, { "Carluccio", "Strega"} });
         protezioneStrega(nomeVittima);
-        verificaAttaccoLupo(tipoLupo, nomeVittima, STREGATO_BECCATO);
+        verificaAttaccoGiocatoreStregato(tipoLupo, nomeVittima);
     }
 
     @ParameterizedTest @CsvSource
@@ -2225,6 +2225,11 @@ public final class TestGiocatoriVivi
         inizializzaGiocatori(giocatori);
         segnalazioneAngeloCustode(nomeLupo);
         protezioneStrega(nomeVittima);
+        verificaAttaccoGiocatoreStregato(tipoLupo, nomeVittima);
+    }
+
+    private void verificaAttaccoGiocatoreStregato(String tipoLupo, String nomeVittima)
+    {
         verificaAttaccoLupo(tipoLupo, nomeVittima, STREGATO_BECCATO);
     }
 
