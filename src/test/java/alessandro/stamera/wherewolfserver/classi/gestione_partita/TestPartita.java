@@ -2340,9 +2340,7 @@ public final class TestPartita
         String nomeContadino = "Mario";
         String[][] giocatori = new String[][] { { nomeContadino, "Contadino discendente dei lupi" }, { "Piera", tipoLupo } };
         inizializzaPartita(giocatori);
-        verificaVittimaSbagliata(tipoLupo, nomeContadino, messaggio);
-        assertThat(partita.getAura(nomeContadino)).isEqualTo(NERA);
-        assertThat(partita.getFazione(nomeContadino)).isEqualTo(fazione);
+        verificaLupizzazioneContadino(tipoLupo, fazione, messaggio, nomeContadino);
     }
 
     @ParameterizedTest @CsvSource
@@ -2365,9 +2363,7 @@ public final class TestPartita
             new String[][] { { nomeContadino, "Contadino discendente dei lupi" }, { "Piera", tipoLupo }, { "Sofia", "Angelo custode" } };
         inizializzaPartita(giocatori);
         segnalazioneAngeloCustode(nomeContadino);
-        verificaVittimaSbagliata(tipoLupo, nomeContadino, messaggio);
-        assertThat(partita.getAura(nomeContadino)).isEqualTo(NERA);
-        assertThat(partita.getFazione(nomeContadino)).isEqualTo(fazione);
+        verificaLupizzazioneContadino(tipoLupo, fazione, messaggio, nomeContadino);
     }
 
     @Test public void testRomeizzazioneAngeloCustode()
@@ -3904,6 +3900,13 @@ public final class TestPartita
         verificaFallimentoAttaccoGiocatoreProtetto(nomeVittima, tipoLupo, messaggio);
         terminaNotte();
         verificaNonEliminati(nomeLupo, nomeVittima);
+    }
+
+    private void verificaLupizzazioneContadino(String tipoLupo, Fazione fazione, String messaggio, String nomeContadino)
+    {
+        verificaVittimaSbagliata(tipoLupo, nomeContadino, messaggio);
+        assertThat(partita.getAura(nomeContadino)).isEqualTo(NERA);
+        assertThat(partita.getFazione(nomeContadino)).isEqualTo(fazione);
     }
 
     private static Stream<Arguments> getAbbinamentiLupoContadino()
