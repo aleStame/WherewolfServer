@@ -3829,11 +3829,11 @@ public final class TestPartita
         verificaEliminati(nomeLupo, nomeVittima);
     }
 
-    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
-    public void testAttaccoLupoAmatoContadinoEroeRomeo(String tipoLupo)
+    @ParameterizedTest @MethodSource("getAbbinamentiLupoContadino")
+    public void testAttaccoLupoAmatoContadinoRomeo(String tipoLupo, String tipoContadino)
     {
         String nomeLupo = "Frank", nomeVittima = "John";
-        inizializzaPartita(new String[][] { { nomeLupo, tipoLupo }, { "Hal", "Angelo custode" }, { nomeVittima, "Contadino eroe" } });
+        inizializzaPartita(new String[][] { { nomeLupo, tipoLupo }, { "Hal", "Angelo custode" }, { nomeVittima, tipoContadino } });
         segnalazioneAngeloCustode(nomeLupo);
         romeizzazione(nomeVittima);
         String messaggio = "John non muore perché Romeo.\nAvvisa i lupi della sua mancata morte.";
