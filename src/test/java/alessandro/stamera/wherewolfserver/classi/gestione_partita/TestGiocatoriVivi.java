@@ -11,6 +11,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.BIANCA;
@@ -20,6 +21,7 @@ import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPar
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.VITTORIA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Fazione.*;
 import static alessandro.stamera.wherewolfserver.classi.gestione_partita.Partita.FACTORY;
+import static java.util.Arrays.stream;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public final class TestGiocatoriVivi
@@ -2193,11 +2195,11 @@ public final class TestGiocatoriVivi
         verificaAttaccoVampiro(nomeCacciatore, GHOUL_MORTO);
     }
 
-    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
-    public void testAttaccoLupoAmatoContadinoEroe(String tipoLupo)
+    @ParameterizedTest @MethodSource("getAbbinamentiLupoContadino")
+    public void testAttaccoLupoAmatoContadino(String tipoLupo, String tipoContadino)
     {
         String nomeLupo = "Frank", nomeVittima = "John";
-        inizializzaGiocatori(new String[][] { { nomeLupo, tipoLupo }, { "Hal", "Angelo custode" }, { nomeVittima, "Contadino eroe" } });
+        inizializzaGiocatori(new String[][] { { nomeLupo, tipoLupo }, { "Hal", "Angelo custode" }, { nomeVittima, tipoContadino } });
         segnalazioneAngeloCustode(nomeLupo);
         verificaAttaccoLupo(tipoLupo, nomeVittima, MORTO);
     }
@@ -2224,6 +2226,20 @@ public final class TestGiocatoriVivi
         segnalazioneAngeloCustode(nomeLupo);
         protezioneStrega(nomeVittima);
         verificaAttaccoLupo(tipoLupo, nomeVittima, STREGATO_BECCATO);
+    }
+
+    private static Stream<Arguments> getAbbinamentiLupoContadino()
+    {
+        String[] tipiLupo = { "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" };
+        String[] tipiContadino = { "Contadino eroe", "Contadino mostro" };
+        Arguments[] argomenti = new Arguments[tipiLupo.length * tipiContadino.length];
+        int i = 0;
+        for(String tipoLupo : tipiLupo) for(String tipoContadino : tipiContadino)
+        {
+            argomenti[i] = Arguments.of(tipoLupo, tipoContadino);
+            i++;
+        }
+        return stream(argomenti);
     }
 
     private void verificaMortePostGildata(String nome) { verificaEsitoGildata(nome, MORTO); }
