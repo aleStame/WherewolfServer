@@ -1410,6 +1410,18 @@ public final class TestGiocatoriVivi
     public void testAttaccoLupiContadinoDiscendente(String tipoLupo, Fazione fazione)
     {
         String nomeContadino = "Mariangela";
+        String[][] giocatori = new String[][] { { nomeContadino, "Contadino discendente dei lupi" }, { "Piera", tipoLupo } };
+        inizializzaGiocatori(giocatori);
+        verificaAttaccoLupo(tipoLupo, nomeContadino, CONTADINO_LUPO_BECCATO);
+        verificaAuraNeraControlloVeggente(nomeContadino);
+        verificaFazione(nomeContadino, fazione);
+    }
+
+    @ParameterizedTest
+    @CsvSource({ "Capo branco, LUPO_BRANCO", "Lupo del branco, LUPO_BRANCO", "Lupo reietto, LUPO_BRANCO", "Lupo solitario, LUPO_SOLITARIO" })
+    public void testAttaccoLupiContadinoDiscendenteAmato(String tipoLupo, Fazione fazione)
+    {
+        String nomeContadino = "Mariangela";
         String[][] giocatori =
             new String[][] { { nomeContadino, "Contadino discendente dei lupi" }, { "Piera", tipoLupo }, { "Sofia", "Angelo custode" } };
         inizializzaGiocatori(giocatori);
