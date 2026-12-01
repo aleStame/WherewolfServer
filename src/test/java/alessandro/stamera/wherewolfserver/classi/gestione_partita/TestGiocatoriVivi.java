@@ -964,6 +964,24 @@ public final class TestGiocatoriVivi
     @ParameterizedTest @CsvSource
     (
         {
+            "Cacciatore di vampiri, MORTO", "Capo branco, MORTO", "Contadino mostro, MORTO", "Eremita, EREMITA_BECCATO", "Giovane lupo, MORTO",
+            "Goblin, FALLITO", "Guaritore, FALLITO", "Leprecauno, FALLITO", "Lupo del branco, MORTO", "Lupo reietto, MORTO",
+            "Lupo solitario, MORTO", "Mago, FALLITO", "Medium, FALLITO", "Megera, FALLITO", "Negromante, FALLITO", "Nosferatu, FALLITO",
+            "Posseduto, TROVATO_POSSEDUTO", "Sidhe, FALLITO", "Strega, FALLITO", "Sensitiva, FALLITO"
+        }
+    )
+    public void testVampirizzazioneconVampiroAmatoFallita(String nomeRuolo, EsitoAttacco esito)
+    {
+        String nomeVampiro = "Paolo", nome = "Luca";
+        inizializzaGiocatori(new String[][] { { nomeVampiro, "Vampiro" }, { nome, nomeRuolo }, { "Biagio", "Angelo custode" } });
+        segnalazioneAngeloCustode(nomeVampiro);
+        verificaAttaccoVampiro(nome, esito);
+        verificaFalso(isProgenieVampiro(nome));
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
             "Altra guardia, RIUSCITO", "Angelo custode, RIUSCITO", "Assassino, RIUSCITO", "Azzeccagarbugli, RIUSCITO", "Bardo, RIUSCITO",
             "Becchino, RIUSCITO", "Bocca di rosa, RIUSCITO", "Boia, RIUSCITO", "Borgomastro, RIUSCITO", "Bracconiere, RIUSCITO",
             "Cacciatore, RIUSCITO", "Capo gilda, RIUSCITO", "Cappuccetto rosso, RIUSCITO", "Contadino eroe, RIUSCITO",
