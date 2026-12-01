@@ -3843,16 +3843,31 @@ public final class TestPartita
     }
 
     @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
-    public void testAttaccoLupoAmatoContadinoEroeStregato(String tipoLupo)
+    public void testAttaccoLupoAmatoContadinoMostroStregato(String tipoLupo)
     {
         String nomeLupo = "Frank", nomeVittima = "John";
-        inizializzaPartita(new String[][] { { nomeLupo, tipoLupo }, { "Hal", "Strega" }, { nomeVittima, "Contadino eroe" } });
+        inizializzaPartita(new String[][] { { nomeLupo, tipoLupo }, { "Hal", "Strega" }, { nomeVittima, "Contadino mostro" } });
         segnalazioneAngeloCustode(nomeLupo);
-        protezioneStrega(nomeVittima);
+        String messaggioStrega = "La Strega (Hal) ha cercato di proteggere il Contadino Mostro (John).\nAvvisa Hal della sua morte.";
+        assertThatIllegalArgumentException().isThrownBy(() -> protezioneStrega(nomeVittima)).withMessage(messaggioStrega);
         String messaggio = "John non muore perché protetto dalla Strega.\nAvvisa i lupi della sua mancata morte.";
         verificaFallimentoAttaccoGiocatoreProtetto(nomeVittima, tipoLupo, messaggio);
         terminaNotte();
         verificaNonEliminati(nomeLupo, nomeVittima);
+    }
+
+    private static Stream<Arguments> getAbbinamentiLupoContadino()
+    {
+        String[] tipiLupo = { "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" };
+        String[] tipiContadino = { "Contadino eroe", "Contadino mostro" };
+        Arguments[] argomenti = new Arguments[tipiLupo.length * tipiContadino.length];
+        int i = 0;
+        for(String tipoLupo : tipiLupo) for(String tipoContadino : tipiContadino)
+        {
+            argomenti[i] = Arguments.of(tipoLupo, tipoContadino);
+            i++;
+        }
+        return stream(argomenti);
     }
 
     private static Stream<Arguments> getEsempioMessaggiErroreNosferatuAmato()
