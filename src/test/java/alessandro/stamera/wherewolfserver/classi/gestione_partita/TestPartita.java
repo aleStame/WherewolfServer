@@ -3773,7 +3773,11 @@ public final class TestPartita
         verificaVittoriaGiocatore(nomeAngelo);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia" }) public void testMortePostGildata(String nomeRuolo)
+    @ParameterizedTest @CsvSource
+    (
+        { "Altra guardia", "Capo branco", "Giovane lupo", "Guardia", "Lupo del branco", "Lupo reietto", "Lupo solitario" }
+    )
+    public void testMortePostGildata(String nomeRuolo)
     {
         String nome = "Vittoria", nomeCapoGilda = "Sandra";
         inizializzaPartita(new String[][] { { nome, nomeRuolo }, { nomeCapoGilda, "Capo gilda" } });
