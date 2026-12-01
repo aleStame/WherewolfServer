@@ -3777,7 +3777,8 @@ public final class TestPartita
         verificaEliminati(nomeCapoGilda);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia" }) public void testMorteCapoGildaAmatoPostGildata(String nomeRuolo)
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Capo branco" })
+    public void testMorteCapoGildaAmatoPostGildata(String nomeRuolo)
     {
         String nome = "Vittoria", nomeCapoGilda = "Sandra";
         inizializzaPartita(new String[][] { { nome, nomeRuolo }, { nomeCapoGilda, "Capo gilda" }, { "Elia", "Angelo custode" } });
