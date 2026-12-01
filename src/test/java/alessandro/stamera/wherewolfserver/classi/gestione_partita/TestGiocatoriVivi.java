@@ -2233,6 +2233,18 @@ public final class TestGiocatoriVivi
         verificaAttaccoLupo(tipoLupo, nomeVittima, ROMEO_BECCATO);
     }
 
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testAttaccoLupoAmatoContadinoStregato(String tipoLupo)
+    {
+        String nomeLupo = "Frank", nomeVittima = "John";
+        String[][] giocatori =
+                new String[][] { { nomeLupo, tipoLupo }, { "Hal", "Strega" }, { nomeVittima, "Contadino eroe" }, { "Piera", "Giulietta" } };
+        inizializzaGiocatori(giocatori);
+        segnalazioneAngeloCustode(nomeLupo);
+        protezioneStrega(nomeVittima);
+        verificaAttaccoLupo(tipoLupo, nomeVittima, STREGATO_BECCATO);
+    }
+
     private void verificaMortePostGildata(String nome) { verificaEsitoGildata(nome, MORTO); }
 
     private boolean isStregaPresente() { return giocatori.isStregaPresente(); }
