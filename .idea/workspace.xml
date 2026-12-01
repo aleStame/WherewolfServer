@@ -4,12 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="ROSSO: testMorteNosferatuAmato non riuscito">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Giocatori.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Giocatori.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/GiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/GiocatoriVivi.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Partita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Partita.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" afterDir="false" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE: testMorteNosferatuAmato riuscito">
+      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -313,14 +309,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00671" summary="VERDE DIRETTO: testAttaccoAssassinoAmatoStregato riuscito">
-      <option name="closed" value="true" />
-      <created>1795771654085</created>
-      <option name="number" value="00671" />
-      <option name="presentableId" value="LOCAL-00671" />
-      <option name="project" value="LOCAL" />
-      <updated>1795771654085</updated>
     </task>
     <task id="LOCAL-00672" summary="VERDE DIRETTO: testAttaccoAssassinoStregatoAmato riuscito">
       <option name="closed" value="true" />
@@ -706,7 +694,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796141920025</updated>
     </task>
-    <option name="localTasksCounter" value="720" />
+    <task id="LOCAL-00720" summary="VERDE: testMorteNosferatuAmato riuscito">
+      <option name="closed" value="true" />
+      <created>1796144022425</created>
+      <option name="number" value="00720" />
+      <option name="presentableId" value="LOCAL-00720" />
+      <option name="project" value="LOCAL" />
+      <updated>1796144022425</updated>
+    </task>
+    <option name="localTasksCounter" value="721" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -725,7 +721,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="VERDE: testMessaggioErrore riuscito" />
-    <MESSAGE value="VERDE: testMorteNosferatuAmato riuscito" />
     <MESSAGE value="VERDE DIRETTO: testMorteGhoulCacciatoreNosferatuConAngeloCustode riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo getVerboProgenizzatore" />
     <MESSAGE value="VERDE DIRETTO: testAttaccoCapoBranco riuscito" />
@@ -749,6 +744,7 @@
     <MESSAGE value="VERDE: testVampirizzazioneconVampiroAmatoFallita riuscito" />
     <MESSAGE value="VERDE DIRETTO: testMorteAngeloCustodeConNosferatuAmato riuscito" />
     <MESSAGE value="ROSSO: testMorteNosferatuAmato non riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="ROSSO: testMorteNosferatuAmato non riuscito" />
+    <MESSAGE value="VERDE: testMorteNosferatuAmato riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="VERDE: testMorteNosferatuAmato riuscito" />
   </component>
 </project>

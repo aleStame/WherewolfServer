@@ -2124,7 +2124,11 @@ public final class TestGiocatoriVivi
         verificaEsitoGildata(nomeVittima, FALLITO);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia" }) public void testMortePostGildata(String nomeRuolo)
+    @ParameterizedTest @CsvSource
+    (
+        { "Altra guardia", "Capo branco", "Giovane lupo", "Guardia", "Lupo del branco", "Lupo reietto", "Lupo solitario" }
+    )
+    public void testMortePostGildata(String nomeRuolo)
     {
         String nome = "Vittoria";
         inizializzaGiocatori(new String[][] { { nome, nomeRuolo }, { "Sandra", "Capo gilda" } });
