@@ -11,7 +11,6 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.BIANCA;
@@ -2134,11 +2133,20 @@ public final class TestGiocatoriVivi
     {
         String nomeLupo = "Frank", nomeVittima = "John";
         String[][] giocatori =
-                new String[][] { { nomeLupo, tipoLupo }, { "Hal", "Strega" }, { nomeVittima, tipoContadino }, { "Piera", "Giulietta" } };
+            new String[][] { { nomeLupo, tipoLupo }, { "Hal", "Strega" }, { nomeVittima, tipoContadino }, { "Piera", "Giulietta" } };
         inizializzaGiocatori(giocatori);
         segnalazioneAngeloCustode(nomeLupo);
         protezioneStrega(nomeVittima);
         verificaAttaccoGiocatoreStregato(tipoLupo, nomeVittima);
+    }
+
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testAttaccoFallitoEremita(String tipoLupo)
+    {
+        String nomeAmato = "Maddalena";
+        inizializzaGiocatori(new String[][] { { "Mario", tipoLupo }, { "Salvatore", "Eremita" }, { nomeAmato, "Angelo custode" } });
+        segnalazioneAngeloCustode(nomeAmato);
+        verificaAttaccoLupiFallito(tipoLupo, nomeAmato);
     }
 
     private void verificaLupizzazioneContadino(String tipoLupo, Fazione fazione, String nomeContadino)
@@ -2270,7 +2278,11 @@ public final class TestGiocatoriVivi
         List<Arguments> abbinamenti = new ArrayList<>(getEsempioCombinazioni().toList());
         for(String tipoLupo : new String[] { "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
             abbinamenti.add(Arguments.of(tipoLupo, "Contadino eroe"));
-        return abbinamenti.stream().filter(argomenti -> !argomenti.get()[1].toString().equals("Angelo custode"));
+        return
+            abbinamenti.stream().filter
+            (
+    argomenti -> !argomenti.get()[1].toString().equals("Angelo custode") && !argomenti.get()[1].toString().equals("Eremita")
+            );
     }
 
     private static Stream<Arguments> getEsempioCombinazioni()
@@ -2290,11 +2302,6 @@ public final class TestGiocatoriVivi
     }
 
     private void verificaMorteGhoul(String nomeVittima) { verificaAttaccoVampiro(nomeVittima, GHOUL_MORTO); }
-
-    private void verificaMortePostAttacco(String tipoLupo, String nomeVittima)
-    {
-        verificaAttaccoLupo(tipoLupo, nomeVittima, MORTO);
-    }
 
     private void romeizzazione(String nome) { giocatori.romeizzazione(nome); }
 
