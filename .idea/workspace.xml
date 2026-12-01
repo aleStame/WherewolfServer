@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE: testMorteNosferatuAmato riuscito">
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testMortePostGildata riuscito">
       <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -309,14 +309,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00672" summary="VERDE DIRETTO: testAttaccoAssassinoStregatoAmato riuscito">
-      <option name="closed" value="true" />
-      <created>1795772614110</created>
-      <option name="number" value="00672" />
-      <option name="presentableId" value="LOCAL-00672" />
-      <option name="project" value="LOCAL" />
-      <updated>1795772614110</updated>
     </task>
     <task id="LOCAL-00673" summary="VERDE DIRETTO: testAttaccoAssassinoAmatoAngeloCustodeStregato riuscito">
       <option name="closed" value="true" />
@@ -702,7 +694,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796144022425</updated>
     </task>
-    <option name="localTasksCounter" value="721" />
+    <task id="LOCAL-00721" summary="VERDE DIRETTO: testMortePostGildata riuscito">
+      <option name="closed" value="true" />
+      <created>1796144362288</created>
+      <option name="number" value="00721" />
+      <option name="presentableId" value="LOCAL-00721" />
+      <option name="project" value="LOCAL" />
+      <updated>1796144362288</updated>
+    </task>
+    <option name="localTasksCounter" value="722" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -720,7 +720,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE: testMessaggioErrore riuscito" />
     <MESSAGE value="VERDE DIRETTO: testMorteGhoulCacciatoreNosferatuConAngeloCustode riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo getVerboProgenizzatore" />
     <MESSAGE value="VERDE DIRETTO: testAttaccoCapoBranco riuscito" />
@@ -745,6 +744,7 @@
     <MESSAGE value="VERDE DIRETTO: testMorteAngeloCustodeConNosferatuAmato riuscito" />
     <MESSAGE value="ROSSO: testMorteNosferatuAmato non riuscito" />
     <MESSAGE value="VERDE: testMorteNosferatuAmato riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="VERDE: testMorteNosferatuAmato riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testMortePostGildata riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testMortePostGildata riuscito" />
   </component>
 </project>
