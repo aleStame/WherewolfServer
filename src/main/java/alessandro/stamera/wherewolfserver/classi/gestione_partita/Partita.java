@@ -137,7 +137,7 @@ public final class Partita
         {
             case RIUSCITO, TROVATO_POSSEDUTO -> uccisioneGiocatore(nome);
             case MORTO -> doppiaEliminazione(nomeLupo, nome);
-            case FALLITO -> nessunaEliminazione(nomeLupo, nome);
+            case FALLITO, STREGATO_BECCATO -> nessunaEliminazione(nomeLupo, nome);
             case NONNA_BECCATA -> lupizzazioneNonna(nome, nomeLupo, tipoLupo);
             case CONTADINO_LUPO_BECCATO -> throw new EccezioneContadinoLupo(nome, getFazione(nomeLupo).toString());
             case ANGELO_CUSTODE_MORTO -> eccezioneMorteAngeloCustode(tipoLupo, nome, nomeLupo);
