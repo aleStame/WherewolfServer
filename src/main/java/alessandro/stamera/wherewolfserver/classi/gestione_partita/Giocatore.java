@@ -159,7 +159,7 @@ public final class Giocatore
     public EsitoAttacco attaccoLupi(Ruolo lupo)
     {
         EsitoAttacco esito = ruolo.attaccoLupi(lupo);
-        if(isProtezioneAngeloCustodeNonBucata() || isGiocatoreProtetto(lupo)) esito = gestioneAttaccoVittimaProtetta();
+        if(esito != ULTIMO_LUPO_UCCIDE_CAPPUCCETTO_ROSSO && isGiocatoreProtetto(lupo)) esito = gestioneAttaccoVittimaProtetta();
         esito = verificaEsitoAttaccoLupi(lupo, esito);
         return esito;
     }
@@ -171,7 +171,9 @@ public final class Giocatore
     private EsitoAttacco gestioneAttaccoVittimaProtetta()
     {
         EsitoAttacco esito = FALLITO;
-        if(isAmato()) esito = ANGELO_CUSTODE_MORTO;
+        if(isRomeo()) esito = ROMEO_BECCATO;
+        else if(isContadinoLupo()) esito = CONTADINO_LUPO_BECCATO;
+        else if(isAmato()) esito = ANGELO_CUSTODE_MORTO;
         return esito;
     }
 
@@ -408,11 +410,6 @@ public final class Giocatore
     private boolean isGiocatoreAuraNera() { return isMaledetto() || isGiocatoreLupizzato(); }
 
     private void setRomeo(boolean romeo) { this.romeo = romeo; }
-
-    private boolean isProtezioneAngeloCustodeNonBucata()
-    {
-        return !ruolo.isContadinoLupo() && !isCappuccettoRosso() && isAmato();
-    }
 
     private boolean isGiocatoreLupizzato() { return isFazione(LUPO_BRANCO) || isFazione(LUPO_SOLITARIO); }
 

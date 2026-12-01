@@ -2228,8 +2228,9 @@ public final class TestGiocatoriVivi
         String[][] giocatori =
             new String[][] { { nomeLupo, tipoLupo }, { "Hal", "Angelo custode" }, { nomeVittima, "Contadino eroe" }, { "Piera", "Giulietta" } };
         inizializzaGiocatori(giocatori);
-        romeizzazione(nomeLupo);
-        verificaAttaccoLupiFallito(tipoLupo, nomeVittima);
+        segnalazioneAngeloCustode(nomeLupo);
+        romeizzazione(nomeVittima);
+        verificaAttaccoLupo(tipoLupo, nomeVittima, ROMEO_BECCATO);
     }
 
     private void verificaMortePostGildata(String nome) { verificaEsitoGildata(nome, MORTO); }

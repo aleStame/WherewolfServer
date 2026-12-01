@@ -26,7 +26,11 @@ public final class GiocatoriVivi extends Giocatori
         return ballottaggio;
     }
 
-    public void segnalazioneAngeloCustode(String nome) { getGiocatore(nome).protezioneAngeloCustode(); }
+    public void segnalazioneAngeloCustode(String nome)
+    {
+        getGiocatore(nome).protezioneAngeloCustode();
+        aggiungiProtezioneCreatureOmbra(nome);
+    }
 
     public EsitoAttacco attaccoAssassino(String nome)
     {

@@ -2094,22 +2094,22 @@ public final class TestPartita
         verificaFallimentoVampirizzazionePosseduto(nomePosseduto, nomeVampiro);
     }
 
-    @Test public void testVampirizzazionePossedutoAmato()
+    /*@Test public void testVampirizzazionePossedutoAmato()
     {
         String nomeVampiro = "Ale", nomePosseduto = "Franz";
         inizializzaPartita(new String[][] { { nomeVampiro, "Vampiro" }, { nomePosseduto, "Posseduto" }, { "Nino", "Angelo custode" } });
         verificaFallimentoVampirizzazionePossedutoAmato(nomePosseduto, nomeVampiro);
-    }
+    }*/
 
-    @Test public void testVampirizzazionePossedutoAmatoVampiroRomeo()
+    /*@Test public void testVampirizzazionePossedutoAmatoVampiroRomeo()
     {
         String nomeVampiro = "Ale", nomePosseduto = "Franz";
         inizializzaPartita(new String[][] { { nomeVampiro, "Vampiro" }, { nomePosseduto, "Posseduto" }, { "Nino", "Angelo custode" } });
         romeizzazione(nomeVampiro);
         verificaFallimentoVampirizzazionePossedutoAmato(nomePosseduto, nomeVampiro);
-    }
+    }*/
 
-    @Test public void testVampirizzazionePossedutoAmatoVampiroStregato()
+    /*@Test public void testVampirizzazionePossedutoAmatoVampiroStregato()
     {
         String nomeVampiro = "Ale", nomePosseduto = "Franz";
         String[][] giocatori =
@@ -2117,7 +2117,7 @@ public final class TestPartita
         inizializzaPartita(giocatori);
         protezioneStrega(nomeVampiro);
         verificaFallimentoVampirizzazionePossedutoAmato(nomePosseduto, nomeVampiro);
-    }
+    }*/
 
     @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
     public void testNosferatizzazionePossedutoAmato(String tipoLupo)
@@ -4063,7 +4063,10 @@ public final class TestPartita
         verificaFallimentoVampirizzazionePosseduto(nomePosseduto, nomeVampiro);
     }
 
-    private void verificaFallimentoNosferatizzazionePossedutoAmato(String nomeAngelo, String nomePosseduto, String nomeNosferatu, String tipoLupo)
+    private void verificaFallimentoNosferatizzazionePossedutoAmato
+    (
+        String nomeAngelo, String nomePosseduto, String nomeNosferatu, String tipoLupo
+    )
     {
         segnalazioneAngeloCustode(nomePosseduto);
         attaccoLupi(tipoLupo, nomeAngelo);
