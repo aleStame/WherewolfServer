@@ -1685,7 +1685,7 @@ public final class TestPartita
         verificaMortePostAttaccoVampiro(nomeCacciatore, messaggio, nomeGhoul);
     }
 
-    @Test public void testMorteGhoulContadinoMostroVampiro()
+    /*@Test public void testMorteGhoulContadinoMostroVampiro()
     {
         String nomeContadinoMostro = "Edd", nomeGhoul = "Eddy";
         String[][] giocatori = new String[][] { { "Ed", "Vampiro" }, { nomeContadinoMostro, "Contadino mostro" }, { nomeGhoul, "Ghoul" } };
@@ -1693,7 +1693,7 @@ public final class TestPartita
         String messaggio =
             "Il tentativo di vampirizzazione del Contadino mostro (Edd) causa la morte del Ghoul (Eddy).\nAvvisa Eddy della sua morte.";
         verificaMortePostAttaccoVampiro(nomeContadinoMostro, messaggio, nomeGhoul);
-    }
+    }*/
 
     @ParameterizedTest @CsvSource
     (
@@ -1776,15 +1776,31 @@ public final class TestPartita
         verificaMortePostAttaccoVampiro(nomeVittima, messaggio, nomeVampiro);
     }
 
-    @ParameterizedTest @MethodSource("getMessaggiErroreVampirizzazione")
-    public void testMorteVampiroAmato(String nomeRuolo, String messaggio)
+    @Test public void testMorteAngeloCustodeVampiroAmatoControCacciatore()
     {
         String nomeVittima = "Giuliano", nomeVampiro = "Michele", nomeAngeloCustode = "Gabriele";
-        inizializzaPartita(new String[][] { { nomeVittima, nomeRuolo }, { nomeVampiro, "Vampiro" }, { nomeAngeloCustode, "Angelo custode" } });
+        String[][] giocatori =
+            new String[][] { { nomeVittima, "Cacciatore di vampiri" }, { nomeVampiro, "Vampiro" }, { nomeAngeloCustode, "Angelo custode" } };
+        inizializzaPartita(giocatori);
         segnalazioneAngeloCustode(nomeVampiro);
+        String messaggio =
+            "Impossibile vampirizzare il Cacciatore di vampiri (Giuliano).\nAvvisa l'Angelo custode (Gabriele) del Vampiro Amato (Michele) " +
+            "della sua morte.";
         verificaMortePostAttaccoVampiro(nomeVittima, messaggio, nomeAngeloCustode);
         terminaNotte();
         verificaEliminati(nomeAngeloCustode);
+    }
+
+    @ParameterizedTest @MethodSource("getMessaggiErroreVampirizzazione")
+    public void testMorteVampiroAmato(String nomeRuolo, String messaggioErrore)
+    {
+        String nomeVittima = "Giuliano", nomeVampiro = "Michele", nomeAngeloCustode = "Gabriele";
+        String[][] giocatori = new String[][] { { nomeVittima, nomeRuolo }, { nomeVampiro, "Vampiro" }, { nomeAngeloCustode, "Angelo custode" } };
+        inizializzaPartita(giocatori);
+        segnalazioneAngeloCustode(nomeVampiro);
+        verificaMortePostAttaccoVampiro(nomeVittima, messaggioErrore, nomeVampiro);
+        terminaNotte();
+        verificaEliminati(nomeVampiro);
     }
 
     @ParameterizedTest @MethodSource("getEsempioMessaggiErroreNosferatuAmato")
@@ -1993,41 +2009,12 @@ public final class TestPartita
     {
         String[][] argomenti =
         {
-            {
-                "Capo branco",
-                "Impossibile vampirizzare il Capo branco (Giuliano).\nAvvisa l'Angelo custode (Gabriele) del Vampiro Amato (Michele) della " +
-                "sua morte."
-            },
-            {
-                "Lupo del branco",
-                "Impossibile vampirizzare il Lupo del branco (Giuliano).\nAvvisa l'Angelo custode (Gabriele) del Vampiro Amato (Michele) della " +
-                "sua morte."
-            },
-            {
-                "Giovane lupo",
-                "Impossibile vampirizzare il Giovane lupo (Giuliano).\nAvvisa l'Angelo custode (Gabriele) del Vampiro Amato (Michele) della " +
-                "sua morte."
-            },
-            {
-                "Lupo reietto",
-                "Impossibile vampirizzare il Lupo reietto (Giuliano).\nAvvisa l'Angelo custode (Gabriele) del Vampiro Amato (Michele) della " +
-                "sua morte."
-            },
-            {
-                "Lupo solitario",
-                "Impossibile vampirizzare il Lupo solitario (Giuliano).\nAvvisa l'Angelo custode (Gabriele) del Vampiro Amato (Michele) della " +
-                "sua morte."
-            },
-            {
-                "Cacciatore di vampiri",
-                "Impossibile vampirizzare il Cacciatore di vampiri (Giuliano).\nAvvisa l'Angelo custode (Gabriele) del Vampiro Amato " +
-                "(Michele) della sua morte."
-            },
-            {
-                "Contadino mostro",
-                "Impossibile vampirizzare il Contadino mostro (Giuliano).\nAvvisa l'Angelo custode (Gabriele) del Vampiro Amato (Michele) " +
-                "della sua morte."
-            }
+            { "Capo branco", "Impossibile vampirizzare il Capo branco (Giuliano).\nAvvisa il Vampiro (Michele) della sua morte." },
+            { "Lupo del branco", "Impossibile vampirizzare il Lupo del branco (Giuliano).\nAvvisa il Vampiro (Michele) della sua morte." },
+            { "Giovane lupo", "Impossibile vampirizzare il Giovane lupo (Giuliano).\nAvvisa il Vampiro (Michele) della sua morte." },
+            { "Lupo reietto", "Impossibile vampirizzare il Lupo reietto (Giuliano).\nAvvisa il Vampiro (Michele) della sua morte." },
+            { "Lupo solitario", "Impossibile vampirizzare il Lupo solitario (Giuliano).\nAvvisa il Vampiro (Michele) della sua morte." },
+            { "Contadino mostro", "Impossibile vampirizzare il Contadino mostro (Giuliano).\nAvvisa il Vampiro (Michele) della sua morte." }
         };
         List<Arguments> lista = new ArrayList<>();
         for(String[] coppia : argomenti) lista.add(Arguments.of(coppia[0], coppia[1]));

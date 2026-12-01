@@ -67,17 +67,20 @@ public final class GiocatoriVivi extends Giocatori
     public EsitoAttacco attaccoVampiro(String nome)
     {
         EsitoAttacco esito = vampirizzazioneRuolo(nome);
-        if(esito == MORTO) esito = getEsitoAttaccoControCacciatoreVampiri();
+        if(esito == MORTO) esito = getEsitoAttaccoControCacciatoreVampiri(nome);
         gestisciResetAmato(nome, esito);
         if(esito == GIULIETTA_BECCATA) getGiocatore(getNomeRomeo()).annullaRomeizzazione();
         return esito;
     }
 
-    private EsitoAttacco getEsitoAttaccoControCacciatoreVampiri()
+    private EsitoAttacco getEsitoAttaccoControCacciatoreVampiri(String nomeVittima)
     {
         EsitoAttacco esito = MORTO;
-        if(isGhoulPresente()) esito = GHOUL_MORTO;
-        else if(isAngeloCustodePresente() && isAmato(getNomeVampiro())) esito = ANGELO_CUSTODE_MORTO;
+        if(isCacciatoreDiVampiri(nomeVittima))
+        {
+            if(isGhoulPresente()) esito = GHOUL_MORTO;
+            else if(isAngeloCustodePresente() && isAmato(getNomeVampiro())) esito = ANGELO_CUSTODE_MORTO;
+        }
         return esito;
     }
 

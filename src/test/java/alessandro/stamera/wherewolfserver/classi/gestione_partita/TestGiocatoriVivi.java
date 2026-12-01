@@ -964,13 +964,13 @@ public final class TestGiocatoriVivi
     @ParameterizedTest @CsvSource
     (
         {
-            "Cacciatore di vampiri, MORTO", "Capo branco, MORTO", "Contadino mostro, MORTO", "Eremita, EREMITA_BECCATO", "Giovane lupo, MORTO",
+            "Capo branco, MORTO", "Contadino mostro, MORTO", "Eremita, EREMITA_BECCATO", "Giovane lupo, MORTO",
             "Goblin, FALLITO", "Guaritore, FALLITO", "Leprecauno, FALLITO", "Lupo del branco, MORTO", "Lupo reietto, MORTO",
             "Lupo solitario, MORTO", "Mago, FALLITO", "Medium, FALLITO", "Megera, FALLITO", "Negromante, FALLITO", "Nosferatu, FALLITO",
             "Posseduto, TROVATO_POSSEDUTO", "Sidhe, FALLITO", "Strega, FALLITO", "Sensitiva, FALLITO"
         }
     )
-    public void testVampirizzazioneconVampiroAmatoFallita(String nomeRuolo, EsitoAttacco esito)
+    public void testVampirizzazioneConVampiroAmatoFallita(String nomeRuolo, EsitoAttacco esito)
     {
         String nomeVampiro = "Paolo", nome = "Luca";
         inizializzaGiocatori(new String[][] { { nomeVampiro, "Vampiro" }, { nome, nomeRuolo }, { "Biagio", "Angelo custode" } });
@@ -1390,25 +1390,17 @@ public final class TestGiocatoriVivi
         verificaFalso(giocatori.isNosferatu(nome));
     }
 
-    @ParameterizedTest @CsvSource
-    (
-        { "Cacciatore di vampiri", "Capo branco", "Contadino mostro", "Giovane lupo", "Lupo del branco", "Lupo reietto", "Lupo solitario" }
-    )
-    public void testAttaccoVampiroConGhoul(String nomeRuolo)
+    @Test public void testAttaccoVampiroCacciatoreConGhoul()
     {
         String nomeVittima = "Baggio";
-        inizializzaGiocatori(new String[][] { { "Schillaci", "Vampiro" }, { "Ferrara", "Ghoul" }, { nomeVittima, nomeRuolo } });
+        inizializzaGiocatori(new String[][] { { "Schillaci", "Vampiro" }, { "Ferrara", "Ghoul" }, { nomeVittima, "Cacciatore di vampiri" } });
         verificaMorteGhoul(nomeVittima);
     }
 
-    @ParameterizedTest @CsvSource
-    (
-        { "Cacciatore di vampiri", "Capo branco", "Contadino mostro", "Giovane lupo", "Lupo del branco", "Lupo reietto", "Lupo solitario" }
-    )
-    public void testAttaccoVampiroConGhoulAmato(String nomeRuolo)
+    @Test public void testAttaccoVampiroControCacciatoreConGhoulAmato()
     {
         String nomeGhoul = "Ferrara", nomeVittima = "Baggio";
-        inizializzaGiocatori(new String[][] { { "Schillaci", "Vampiro" }, { nomeGhoul, "Ghoul" }, { nomeVittima, nomeRuolo } });
+        inizializzaGiocatori(new String[][] { { "Schillaci", "Vampiro" }, { nomeGhoul, "Ghoul" }, { nomeVittima, "Cacciatore di vampiri" } });
         segnalazioneAngeloCustode(nomeGhoul);
         verificaMorteGhoul(nomeVittima);
     }
