@@ -2216,12 +2216,12 @@ public final class TestGiocatoriVivi
         verificaAttaccoLupo(tipoLupo, nomeVittima, ROMEO_BECCATO);
     }
 
-    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
-    public void testAttaccoLupoAmatoContadinoStregato(String tipoLupo)
+    @ParameterizedTest @MethodSource("getAbbinamentiLupoContadino")
+    public void testAttaccoLupoAmatoContadinoStregato(String tipoLupo, String tipoContadino)
     {
         String nomeLupo = "Frank", nomeVittima = "John";
         String[][] giocatori =
-                new String[][] { { nomeLupo, tipoLupo }, { "Hal", "Strega" }, { nomeVittima, "Contadino eroe" }, { "Piera", "Giulietta" } };
+                new String[][] { { nomeLupo, tipoLupo }, { "Hal", "Strega" }, { nomeVittima, tipoContadino }, { "Piera", "Giulietta" } };
         inizializzaGiocatori(giocatori);
         segnalazioneAngeloCustode(nomeLupo);
         protezioneStrega(nomeVittima);
