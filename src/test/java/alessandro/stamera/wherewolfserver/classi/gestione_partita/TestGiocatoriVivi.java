@@ -1412,9 +1412,7 @@ public final class TestGiocatoriVivi
         String nomeContadino = "Mariangela";
         String[][] giocatori = new String[][] { { nomeContadino, "Contadino discendente dei lupi" }, { "Piera", tipoLupo } };
         inizializzaGiocatori(giocatori);
-        verificaAttaccoLupo(tipoLupo, nomeContadino, CONTADINO_LUPO_BECCATO);
-        verificaAuraNeraControlloVeggente(nomeContadino);
-        verificaFazione(nomeContadino, fazione);
+        verificaLupizzazioneContadino(tipoLupo, fazione, nomeContadino);
     }
 
     @ParameterizedTest
@@ -1426,9 +1424,7 @@ public final class TestGiocatoriVivi
             new String[][] { { nomeContadino, "Contadino discendente dei lupi" }, { "Piera", tipoLupo }, { "Sofia", "Angelo custode" } };
         inizializzaGiocatori(giocatori);
         segnalazioneAngeloCustode(nomeContadino);
-        verificaAttaccoLupo(tipoLupo, nomeContadino, CONTADINO_LUPO_BECCATO);
-        verificaAuraNeraControlloVeggente(nomeContadino);
-        verificaFazione(nomeContadino, fazione);
+        verificaLupizzazioneContadino(tipoLupo, fazione, nomeContadino);
     }
 
     @ParameterizedTest @MethodSource("getEsempioCombinazioniAmato")
@@ -2256,6 +2252,13 @@ public final class TestGiocatoriVivi
         segnalazioneAngeloCustode(nomeLupo);
         protezioneStrega(nomeVittima);
         verificaAttaccoGiocatoreStregato(tipoLupo, nomeVittima);
+    }
+
+    private void verificaLupizzazioneContadino(String tipoLupo, Fazione fazione, String nomeContadino)
+    {
+        verificaAttaccoLupo(tipoLupo, nomeContadino, CONTADINO_LUPO_BECCATO);
+        verificaAuraNeraControlloVeggente(nomeContadino);
+        verificaFazione(nomeContadino, fazione);
     }
 
     private void verificaAttaccoGiocatoreStregato(String tipoLupo, String nomeVittima)
