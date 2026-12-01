@@ -3829,6 +3829,19 @@ public final class TestPartita
         verificaEliminati(nomeLupo, nomeVittima);
     }
 
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testAttaccoLupoAmatoContadinoEroeRomeo(String tipoLupo)
+    {
+        String nomeLupo = "Frank", nomeVittima = "John";
+        inizializzaPartita(new String[][] { { nomeLupo, tipoLupo }, { "Hal", "Angelo custode" }, { nomeVittima, "Contadino eroe" } });
+        segnalazioneAngeloCustode(nomeLupo);
+        romeizzazione(nomeVittima);
+        String messaggio = "John non muore perché Romeo.\nAvvisa i lupi della sua mancata morte.";
+        verificaFallimentoAttaccoGiocatoreProtetto(nomeVittima, tipoLupo, messaggio);
+        terminaNotte();
+        verificaNonEliminati(nomeLupo, nomeVittima);
+    }
+
     private static Stream<Arguments> getEsempioMessaggiErroreNosferatuAmato()
     {
         String[][] argomenti =
