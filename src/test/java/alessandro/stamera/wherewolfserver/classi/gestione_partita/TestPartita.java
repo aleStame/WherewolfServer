@@ -1803,17 +1803,20 @@ public final class TestPartita
         verificaEliminati(nomeVampiro);
     }
 
-    @ParameterizedTest @MethodSource("getEsempioMessaggiErroreNosferatuAmato")
-    public void testMorteNosferatuAmato(String nomeRuolo, String messaggioErrore)
+    @Test public void testMorteAngeloCustodeConNosferatuAmato()
     {
         String nomeVittima = "Giuliano", nomeNosferatu = "Michele", nomeAngeloCustode = "Luca";
         String[][] giocatori = new String[][]
         {
-            { nomeVittima, nomeRuolo }, { nomeNosferatu, "Nosferatu" }, { "Giampiero", "Assassino" }, { nomeAngeloCustode, "Angelo custode" }
+            { nomeVittima, "Cacciatore di vampiri" }, { nomeNosferatu, "Nosferatu" }, { "Giampiero", "Assassino" },
+            { nomeAngeloCustode, "Angelo custode" }
         };
         inizializzaPartita(giocatori);
         segnalazioneAngeloCustode(nomeNosferatu);
         attaccoAssassino(nomeVittima);
+        String messaggioErrore =
+            "Impossibile progenizzare il Cacciatore di vampiri (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato (Michele) " +
+            "della sua morte.";
         verificaMortePostAttaccoNosferatu(nomeVittima, messaggioErrore, nomeAngeloCustode);
         verificaNonEliminati(nomeNosferatu);
         verificaEliminati(nomeVittima);
