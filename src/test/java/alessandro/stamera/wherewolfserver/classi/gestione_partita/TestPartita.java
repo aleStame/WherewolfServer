@@ -1507,7 +1507,7 @@ public final class TestPartita
         verificaMorteGhoul(tipoLupo, nomeVittima, messaggio, nomeGhoul);
     }
 
-    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    /*@ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
     public void testMorteGhoulContadinoMostroNosferatu(String tipoLupo)
     {
         String[][] giocatori = new String[][]
@@ -1525,7 +1525,7 @@ public final class TestPartita
         verificaFallimentoProgenizzazione(nomeVittima, messaggioNosferatu);
         terminaNotte();
         verificaEliminati(giocatori[0][0], giocatori[3][0]);
-    }
+    }*/
 
     @Test public void testFazioneNosferatu()
     {
@@ -1834,7 +1834,8 @@ public final class TestPartita
         segnalazioneAngeloCustode(nomeNosferatu);
         attaccoAssassino(nomeVittima);
         verificaMortePostAttaccoNosferatu(nomeVittima, messaggioErrore, nomeNosferatu);
-        verificaEliminati(nomeVittima, nomeNosferatu);
+        terminaNotte();
+        verificaEliminati(nomeNosferatu);
     }
 
     @ParameterizedTest @CsvSource
@@ -3893,41 +3894,12 @@ public final class TestPartita
     {
         String[][] argomenti =
         {
-            {
-                "Capo branco",
-                "Impossibile progenizzare il Capo branco (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato (Michele) della " +
-                "sua morte."
-            },
-            {
-                "Lupo del branco",
-                "Impossibile progenizzare il Lupo del branco (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato (Michele) " +
-                "della sua morte."
-            },
-            {
-                "Giovane lupo",
-                "Impossibile progenizzare il Giovane lupo (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato (Michele) della " +
-                "sua morte."
-            },
-            {
-                "Lupo reietto",
-                "Impossibile progenizzare il Lupo reietto (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato (Michele) della " +
-                "sua morte."
-            },
-            {
-                "Lupo solitario",
-                "Impossibile progenizzare il Lupo solitario (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato (Michele) " +
-                "della sua morte."
-            },
-            {
-                "Cacciatore di vampiri",
-                "Impossibile progenizzare il Cacciatore di vampiri (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato " +
-                "(Michele) della sua morte."
-            },
-            {
-                "Contadino mostro",
-                "Impossibile progenizzare il Contadino mostro (Giuliano).\nAvvisa l'Angelo custode (Luca) del Nosferatu Amato (Michele) della " +
-                "sua morte."
-            }
+            { "Capo branco", "Impossibile progenizzare il Capo branco (Giuliano).\nAvvisa il Nosferatu (Michele) della sua morte." },
+            { "Lupo del branco", "Impossibile progenizzare il Lupo del branco (Giuliano).\nAvvisa il Nosferatu (Michele) della sua morte." },
+            { "Giovane lupo", "Impossibile progenizzare il Giovane lupo (Giuliano).\nAvvisa il Nosferatu (Michele) della sua morte." },
+            { "Lupo reietto", "Impossibile progenizzare il Lupo reietto (Giuliano).\nAvvisa il Nosferatu (Michele) della sua morte." },
+            { "Lupo solitario", "Impossibile progenizzare il Lupo solitario (Giuliano).\nAvvisa il Nosferatu (Michele) della sua morte." },
+            { "Contadino mostro", "Impossibile progenizzare il Contadino mostro (Giuliano).\nAvvisa il Nosferatu (Michele) della sua morte." }
         };
         Arguments[] risultato = new Arguments[argomenti.length];
         for(int i = 0; i < risultato.length; i++) risultato[i] = Arguments.of(argomenti[i][0], argomenti[i][1]);

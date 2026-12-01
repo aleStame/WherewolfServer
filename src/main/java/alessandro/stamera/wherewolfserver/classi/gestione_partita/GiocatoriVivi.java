@@ -708,8 +708,6 @@ public final class GiocatoriVivi extends Giocatori
 
     private boolean isCacciatoreDiVampiri(int posizione) { return isCacciatoreDiVampiri(getNomeGiocatore(posizione)); }
 
-    private boolean isCacciatoreDiVampiri(String nome) { return getGiocatore(nome).isCacciatoreDiVampiri(); }
-
     private int getPosizioneVampiro()
     {
         int posizione = NON_TROVATO;
