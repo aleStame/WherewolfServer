@@ -312,7 +312,8 @@ public final class Giocatore
     private EsitoPartita getEsitoPartitaAmanti(Partita partita)
     {
         EsitoPartita esito;
-        if(partita.isRomeoPresente() && partita.isGiuliettaPresente()) esito = getEsitoPartitaRomeoGiulietta(partita);
+        if(partita.isAngeloCustodePresente() && partita.isAmatoVivo()) esito = VITTORIA;
+        else if(partita.isRomeoPresente() && partita.isGiuliettaPresente()) esito = getEsitoPartitaRomeoGiulietta(partita);
         else esito = ruolo.getEsitoPartita(partita);
         return esito;
     }
@@ -369,7 +370,8 @@ public final class Giocatore
     private EsitoPartita getPartitaRomeo(Partita partita)
     {
         EsitoPartita esito = SCONFITTA;
-        if(partita.isGiuliettaPresente()) esito = VITTORIA;
+        if(isAngeloCustode()) esito = getEsitoPartitaFazioniRimaste(partita);
+        else if(partita.isGiuliettaPresente()) esito = VITTORIA;
         return esito;
     }
 
