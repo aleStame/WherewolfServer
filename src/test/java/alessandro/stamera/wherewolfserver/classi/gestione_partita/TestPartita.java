@@ -3785,29 +3785,6 @@ public final class TestPartita
 
     @ParameterizedTest @CsvSource
     (
-        {
-            "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere",
-            "Cacciatore", "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino eroe",
-            "Contadino discendente dei lupi", "Contadino mostro", "Contadino normale", "Eremita", "Ghoul", "Giovane lupo", "Giulietta", "Giullare",
-            "Goblin", "Guardia", "Guardia corrotta", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto",
-            "Lupo solitario", "Mago", "Medium", "Megera", "Mercante", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo",
-            "Peccatore", "Posseduto", "Prete", "Sidhe", "Spia", "Sensitiva", "Templare", "Vampiro"
-        }
-    )
-    public void testVittoriaAngeloCustodeEliminato(String nomeRuolo)
-    {
-        String nome = "Ezio", nomeAngelo = "Cesare";
-        inizializzaPartita(new String[][] { { nomeAngelo, "Angelo custode" }, { nome, nomeRuolo } });
-        segnalazioneAngeloCustode(nome);
-        incrementaVoti(nomeAngelo, 2);
-        terminaVotazioni();
-        incrementaVoti(nomeAngelo, 2);
-        terminaBallottaggio();
-        verificaVittoriaGiocatore(nomeAngelo);
-    }
-
-    @ParameterizedTest @CsvSource
-    (
         { "Altra guardia", "Capo branco", "Giovane lupo", "Guardia", "Lupo del branco", "Lupo reietto", "Lupo solitario" }
     )
     public void testMortePostGildata(String nomeRuolo)
@@ -3976,6 +3953,30 @@ public final class TestPartita
         segnalazioneAngeloCustode(nome);
         romeizzazione(nomeAngeloCustode);
         verificaEsitoPartitaGiocatore(nomeAngeloCustode, VITTORIA);
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere",
+            "Cacciatore", "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino eroe",
+            "Contadino discendente dei lupi", "Contadino mostro", "Contadino normale", "Eremita", "Ghoul", "Giovane lupo", "Giullare",
+            "Goblin", "Guardia", "Guardia corrotta", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto",
+            "Lupo solitario", "Mago", "Medium", "Megera", "Mercante", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo",
+            "Peccatore", "Posseduto", "Prete", "Sidhe", "Spia", "Sensitiva", "Templare", "Vampiro"
+        }
+    )
+    public void testVittoriaAngeloCustodeEliminato(String nomeRuolo)
+    {
+        String nome = "Ezio", nomeAngelo = "Cesare";
+        inizializzaPartita(new String[][] { { nomeAngelo, "Angelo custode" }, { nome, nomeRuolo }, { "Steven", "Giulietta" } });
+        segnalazioneAngeloCustode(nome);
+        romeizzazione(nomeAngelo);
+        incrementaVoti(nomeAngelo, 2);
+        terminaVotazioni();
+        incrementaVoti(nomeAngelo, 2);
+        terminaBallottaggio();
+        verificaEsitoPartitaGiocatore(nomeAngelo, VITTORIA);
     }
 
     private void verificaLupizzazioneContadino(String tipoLupo, Fazione fazione, String messaggio, String nomeContadino)
