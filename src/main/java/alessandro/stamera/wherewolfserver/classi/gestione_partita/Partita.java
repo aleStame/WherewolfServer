@@ -433,10 +433,11 @@ public final class Partita
     private EsitoAttacco attaccoNosferatu(String nomeVittima)
     {
         EsitoAttacco esito = mortiNotte.progenizzazioneNosferatu(nomeVittima);
-        if(esito == MORTO && mortiNotte.isCacciatoreDiVampiri(nomeVittima))
+        if(esito == MORTO)
         {
             if(isGhoulPresente()) esito = GHOUL_MORTO;
-            else if(isAmato(getNomeNosferatu()) && isAngeloCustodePresente()) esito = ANGELO_CUSTODE_MORTO;
+            else if(mortiNotte.isCacciatoreDiVampiri(nomeVittima) && isAngeloCustodePresente() && isAmato(getNomeNosferatu()))
+                esito = ANGELO_CUSTODE_MORTO;
         }
         return esito;
     }

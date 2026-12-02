@@ -1469,7 +1469,7 @@ public final class TestPartita
             "sua morte.'",
             "'Lupo del branco', 'Il tentativo di progenizzazione del Lupo del branco (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa " +
             "Quarto della sua morte.'",
-            "'Giovane lupo' 'Il tentativo di progenizzazione del Giovane lupo (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa Quarto della " +
+            "'Giovane lupo', 'Il tentativo di progenizzazione del Giovane lupo (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa Quarto della " +
             "sua morte.'",
             "'Lupo reietto', 'Il tentativo di progenizzazione del Lupo reietto (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa Quarto " +
             "della sua morte.'",
