@@ -35,8 +35,6 @@ public final class CapoBranco extends Lupo
         return esito;
     }
 
-    @Override public EsitoAttacco attaccoLupi(Ruolo attaccante) { return RIUSCITO; }
-
     public static Ruolo getInstance() { return new CapoBranco(); }
 
 }
