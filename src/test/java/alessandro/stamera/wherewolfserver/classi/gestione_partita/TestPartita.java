@@ -3994,7 +3994,7 @@ public final class TestPartita
             { "Capo branco", "Il Capo branco amato (Alice) non può suicidarsi.\nAvvisa l'Angelo custode (Elia) della sua morte." },
             { "Lupo del branco", "Il Lupo del branco amato (Alice) non può suicidarsi.\nAvvisa l'Angelo custode (Elia) della sua morte." },
             { "Lupo reietto", "Il Lupo reietto amato (Alice) non può suicidarsi.\nAvvisa l'Angelo custode (Elia) della sua morte." },
-            { "Lupo solitario", "Il Lupo reietto amato (Alice) non può suicidarsi.\nAvvisa l'Angelo custode (Elia) della sua morte." }
+            { "Lupo solitario", "Il Lupo solitario amato (Alice) non può suicidarsi.\nAvvisa l'Angelo custode (Elia) della sua morte." }
         };
         Arguments[] risultato = new Arguments[argomenti.length];
         for(int i = 0; i < risultato.length; i++) risultato[i] = Arguments.of(argomenti[i][0], argomenti[i][1]);

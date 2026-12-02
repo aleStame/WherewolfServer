@@ -24,7 +24,7 @@ public final class TestEccezioneAttaccoAmato
     @Test public void testMessaggioSuicidioCapoBranco()
     {
         String soluzione = "Il Capo branco amato (Salvatore) non può suicidarsi.\nAvvisa l'Angelo custode (Martina) della sua morte.";
-        eccezione = new EccezioneAttaccoAmato("Salvatore", "Martina");
+        eccezione = new EccezioneAttaccoAmato("Capo branco", "Salvatore", "Martina");
         verificaMessaggioErrore(soluzione);
     }
 

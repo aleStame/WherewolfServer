@@ -414,7 +414,7 @@ public final class Partita
     {
         eliminazioneAngeloCustode();
         String nomeRuolo = getNomeRuolo(nome), nomeAngelo = mortiNotte.getNomeAngeloCustode();
-        if(nomeRuolo.equals(tipoLupo)) throw new EccezioneAttaccoAmato(nomeLupo, nomeAngelo);
+        if(nomeRuolo.equals(tipoLupo)) throw new EccezioneAttaccoAmato(tipoLupo, nomeLupo, nomeAngelo);
         else throw new EccezioneAttaccoAmato(tipoLupo, nomeLupo, nomeRuolo, nome, nomeAngelo);
     }
 
