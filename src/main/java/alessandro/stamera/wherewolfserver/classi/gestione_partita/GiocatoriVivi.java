@@ -76,11 +76,8 @@ public final class GiocatoriVivi extends Giocatori
     private EsitoAttacco getEsitoAttaccoControCacciatoreVampiri(String nomeVittima)
     {
         EsitoAttacco esito = MORTO;
-        if(isCacciatoreDiVampiri(nomeVittima))
-        {
-            if(isGhoulPresente()) esito = GHOUL_MORTO;
-            else if(isAngeloCustodePresente() && isAmato(getNomeVampiro())) esito = ANGELO_CUSTODE_MORTO;
-        }
+        if(isGhoulPresente()) esito = GHOUL_MORTO;
+        if(isCacciatoreDiVampiri(nomeVittima) && isAngeloCustodePresente() && isAmato(getNomeVampiro())) esito = ANGELO_CUSTODE_MORTO;
         return esito;
     }
 

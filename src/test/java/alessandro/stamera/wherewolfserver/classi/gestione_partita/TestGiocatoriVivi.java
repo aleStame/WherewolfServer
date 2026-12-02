@@ -1283,18 +1283,6 @@ public final class TestGiocatoriVivi
         verificaMorteGhoul(nomeVittima);
     }
 
-    @Test public void testAttaccoVampiroCacciatoreConGhoulAmato()
-    {
-        String nomeVittima = "Baggio", nomeGhoul = "Ferrara";
-        String[][] giocatori = new String[][]
-        {
-            { "Schillaci", "Vampiro" }, { nomeGhoul, "Ghoul" }, { nomeVittima, "Cacciatore di vampiri" }, { "Federica", "Angelo custode" }
-        };
-        inizializzaGiocatori(giocatori);
-        segnalazioneAngeloCustode(nomeGhoul);
-        verificaMorteGhoul(nomeVittima);
-    }
-
     @Test public void testAttaccoVampiroControCacciatoreConGhoulAmato()
     {
         String nomeGhoul = "Ferrara", nomeVittima = "Baggio";
@@ -2095,13 +2083,13 @@ public final class TestGiocatoriVivi
         assertThat(this.giocatori.getEsitoPartita("Marco", partita)).isEqualTo(SCONFITTA);
     }
 
-    @Test public void testMorteGhoulCacciatoreVampiro()
+    @ParameterizedTest
+    @CsvSource({ "Cacciatore di vampiri", "Capo branco", "Giovane lupo", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testMorteGhoulPostVampirizzazione(String nomeRuoloVittima)
     {
         String nomeCacciatore = "Terzo", nomeGhoul = "Quarto";
-        String[][] giocatori = new String[][]
-        {
-            { "Primo", "Oste" }, { "Secondo", "Vampiro" }, { nomeCacciatore, "Cacciatore di vampiri" }, { nomeGhoul, "Ghoul" }
-        };
+        String[][] giocatori =
+            new String[][] { { "Primo", "Oste" }, { "Secondo", "Vampiro" }, { nomeCacciatore, nomeRuoloVittima }, { nomeGhoul, "Ghoul" } };
         inizializzaGiocatori(giocatori);
         verificaAttaccoVampiro(nomeCacciatore, GHOUL_MORTO);
     }

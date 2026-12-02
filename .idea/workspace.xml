@@ -4,8 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testAttaccoFallitoEremita riuscito">
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testAttaccoVampiroCacciatoreConGhoulAmato riuscito">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/GiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/GiocatoriVivi.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -310,14 +311,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00684" summary="ROSSO: testMorteVampiroAmato non riuscito">
-      <option name="closed" value="true" />
-      <created>1795800842679</created>
-      <option name="number" value="00684" />
-      <option name="presentableId" value="LOCAL-00684" />
-      <option name="project" value="LOCAL" />
-      <updated>1795800842679</updated>
     </task>
     <task id="LOCAL-00685" summary="ROSSO: testMorteVampiroAmato non riuscito">
       <option name="closed" value="true" />
@@ -703,7 +696,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796204027220</updated>
     </task>
-    <option name="localTasksCounter" value="733" />
+    <task id="LOCAL-00733" summary="VERDE DIRETTO: testAttaccoVampiroCacciatoreConGhoulAmato riuscito">
+      <option name="closed" value="true" />
+      <created>1796205367676</created>
+      <option name="number" value="00733" />
+      <option name="presentableId" value="LOCAL-00733" />
+      <option name="project" value="LOCAL" />
+      <updated>1796205367676</updated>
+    </task>
+    <option name="localTasksCounter" value="734" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -721,7 +722,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="ROSSO: testAttaccoLupoAmatoContadinoRomeo non riuscito" />
     <MESSAGE value="VERDE: testAttaccoLupoAmatoContadinoRomeo riuscito" />
     <MESSAGE value="VERDE DIRETTO: testAttaccoLupoAmatoContadinoEroeRomeo riuscito" />
     <MESSAGE value="ROSSO: testAttaccoLupoAmatoContadinoStregato non riuscito" />
@@ -746,6 +746,7 @@
     <MESSAGE value="ROSSO: testAttaccoFallitoEremita non riuscito" />
     <MESSAGE value="VERDE: testAttaccoFallitoEremita riuscito" />
     <MESSAGE value="VERDE DIRETTO: testAttaccoFallitoEremita riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testAttaccoFallitoEremita riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testAttaccoVampiroCacciatoreConGhoulAmato riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testAttaccoVampiroCacciatoreConGhoulAmato riuscito" />
   </component>
 </project>
