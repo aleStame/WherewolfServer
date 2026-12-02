@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.stream.Stream;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.BIANCA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.NERA;
-import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoAttacco.GHOUL_MORTO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoControlloSensitiva.VILLAGGIO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.*;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Fazione.POSSEDUTO;
@@ -1461,19 +1460,31 @@ public final class TestPartita
         verificaVero(isAmatoVivo());
     }
 
-    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Giovane lupo", "Lupo reietto", "Lupo solitario" })
-    public void testMorteGhoulCacciatoreNosferatu(String tipoLupo)
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "'Cacciatore di vampiri', 'Il tentativo di progenizzazione del Cacciatore di vampiri (Terzo) causa la morte del Ghoul (Quarto)." +
+            "\nAvvisa Quarto della sua morte.'",
+            "'Capo branco', 'Il tentativo di progenizzazione del Capo branco (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa Quarto della " +
+            "sua morte.'",
+            "'Lupo del branco', 'Il tentativo di progenizzazione del Lupo del branco (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa " +
+            "Quarto della sua morte.'",
+            "'Giovane lupo' 'Il tentativo di progenizzazione del Giovane lupo (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa Quarto della " +
+            "sua morte.'",
+            "'Lupo reietto', 'Il tentativo di progenizzazione del Lupo reietto (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa Quarto " +
+            "della sua morte.'",
+            "'Lupo solitario', 'Il tentativo di progenizzazione del Lupo solitario (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa Quarto " +
+            "della sua morte.'"
+        }
+    )
+    public void testMorteGhoulDopoAttaccoNosferatu(String nomeRuolo, String messaggioErrore)
     {
         String nomeVittima = "Terzo", nomeGhoul = "Quarto";
-        String[][] giocatori = new String[][]
-        {
-            { "Primo", tipoLupo }, { "Secondo", "Nosferatu" }, { nomeVittima, "Cacciatore di vampiri" }, { nomeGhoul, "Ghoul" }
-        };
+        String[][] giocatori =
+            new String[][] { { "Primo", "Assassino" }, { "Secondo", "Nosferatu" }, { nomeVittima, nomeRuolo }, { nomeGhoul, "Ghoul" } };
         inizializzaPartita(giocatori);
-        String messaggio =
-            "Il tentativo di progenizzazione del Cacciatore di vampiri (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa Quarto della sua " +
-            "morte.";
-        verificaMorteGhoul(tipoLupo, nomeVittima, messaggio, nomeGhoul);
+        attaccoAssassino(nomeVittima);
+        assertThatIllegalArgumentException().isThrownBy(() -> progenizzazioneNosferatu(nomeVittima)).withMessage(messaggioErrore);
     }
 
     @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Giovane lupo", "Lupo reietto", "Lupo solitario" })
