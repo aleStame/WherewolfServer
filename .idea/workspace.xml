@@ -4,7 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testSuicidioLupoStregato riuscito">
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testSuicidioLupo riuscito">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -314,14 +315,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00698" summary="VERDE DIRETTO: testAttaccoLupoAmatoContadinoEroe riuscito">
-      <option name="closed" value="true" />
-      <created>1796060174076</created>
-      <option name="number" value="00698" />
-      <option name="presentableId" value="LOCAL-00698" />
-      <option name="project" value="LOCAL" />
-      <updated>1796060174076</updated>
     </task>
     <task id="LOCAL-00699" summary="VERDE DIRETTO: testAttaccoLupiFallitoPerProtezione riuscito">
       <option name="closed" value="true" />
@@ -707,7 +700,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796246143863</updated>
     </task>
-    <option name="localTasksCounter" value="747" />
+    <task id="LOCAL-00747" summary="VERDE DIRETTO: testSuicidioLupo riuscito">
+      <option name="closed" value="true" />
+      <created>1796246785539</created>
+      <option name="number" value="00747" />
+      <option name="presentableId" value="LOCAL-00747" />
+      <option name="project" value="LOCAL" />
+      <updated>1796246785539</updated>
+    </task>
+    <option name="localTasksCounter" value="748" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -725,7 +726,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE DIRETTO: testMorteAngeloCustodeConNosferatuAmato riuscito" />
     <MESSAGE value="ROSSO: testMorteNosferatuAmato non riuscito" />
     <MESSAGE value="VERDE: testMorteNosferatuAmato riuscito" />
     <MESSAGE value="VERDE DIRETTO: testMortePostGildata riuscito" />
@@ -750,17 +750,7 @@
     <MESSAGE value="VERDE DIRETTO: testSuicidioLupoAmato riuscito" />
     <MESSAGE value="VERDE DIRETTO: testSuicidioLupoRomeo riuscito" />
     <MESSAGE value="VERDE DIRETTO: testSuicidioLupoStregato riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testSuicidioLupoStregato riuscito" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java</url>
-          <line>3978</line>
-          <option name="timeStamp" value="6" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
+    <MESSAGE value="VERDE DIRETTO: testSuicidioLupo riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testSuicidioLupo riuscito" />
   </component>
 </project>

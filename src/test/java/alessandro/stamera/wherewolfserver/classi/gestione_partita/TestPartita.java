@@ -2992,13 +2992,13 @@ public final class TestPartita
         verificaNonEliminati(nomeVittima);
     }
 
-    @Test public void testSuicidioCapoBrancoAmato()
+    @ParameterizedTest @MethodSource("getMessaggiErroreSuicidioLupi")
+    public void testSuicidioLupoAmato(String tipoLupo, String messaggioErrore)
     {
-        String nomeAngelo = "Elia", nomeAmato = "Alice", tipoLupo = "Capo branco";
+        String nomeAngelo = "Elia", nomeAmato = "Alice";
         inizializzaPartita(new String[][] { { nomeAngelo, "Angelo custode" }, { nomeAmato, tipoLupo } });
         segnalazioneAngeloCustode(nomeAmato);
-        String messaggio = "Il Capo branco amato (Alice) non può suicidarsi.\nAvvisa l'Angelo custode (Elia) della sua morte.";
-        assertThatIllegalStateException().isThrownBy(() -> attaccoLupi(tipoLupo, nomeAmato)).withMessage(messaggio);
+        assertThatIllegalStateException().isThrownBy(() -> attaccoLupi(tipoLupo, nomeAmato)).withMessage(messaggioErrore);
         terminaNotte();
         verificaEliminati(nomeAngelo);
     }
@@ -3985,6 +3985,20 @@ public final class TestPartita
         incrementaVoti(nomeAngelo, 2);
         terminaBallottaggio();
         verificaEsitoPartitaGiocatore(nomeAngelo, VITTORIA);
+    }
+
+    private static Stream<Arguments> getMessaggiErroreSuicidioLupi()
+    {
+        String[][] argomenti =
+        {
+            { "Capo branco", "Il Capo branco amato (Alice) non può suicidarsi.\nAvvisa l'Angelo custode (Elia) della sua morte." },
+            { "Lupo del branco", "Il Lupo del branco amato (Alice) non può suicidarsi.\nAvvisa l'Angelo custode (Elia) della sua morte." },
+            { "Lupo reietto", "Il Lupo reietto amato (Alice) non può suicidarsi.\nAvvisa l'Angelo custode (Elia) della sua morte." },
+            { "Lupo solitario", "Il Lupo reietto amato (Alice) non può suicidarsi.\nAvvisa l'Angelo custode (Elia) della sua morte." }
+        };
+        Arguments[] risultato = new Arguments[argomenti.length];
+        for(int i = 0; i < risultato.length; i++) risultato[i] = Arguments.of(argomenti[i][0], argomenti[i][1]);
+        return stream(risultato);
     }
 
     private void verificaLupizzazioneContadino(String tipoLupo, Fazione fazione, String messaggio, String nomeContadino)
