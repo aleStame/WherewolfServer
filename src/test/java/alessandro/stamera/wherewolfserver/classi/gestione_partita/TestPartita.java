@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.BIANCA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.NERA;
+import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoAttacco.GHOUL_MORTO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoControlloSensitiva.VILLAGGIO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.*;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Fazione.POSSEDUTO;
@@ -3911,6 +3912,37 @@ public final class TestPartita
         attaccoLupi(tipoLupo, nomeAmato);
         terminaNotte();
         verificaNonEliminati(nomeAmato, nomeAngelo);
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "'Cacciatore di vampiri', 'Il tentativo di vampirizzazione del Cacciatore di vampiri (Terzo) causa la morte del Ghoul (Quarto).\n" +
+            "Avvisa Quarto della sua morte.'",
+            "'Capo branco', 'Il tentativo di vampirizzazione del Capo branco (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa Quarto della " +
+            "sua morte.'",
+            "'Giovane lupo', 'Il tentativo di vampirizzazione del Giovane lupo (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa Quarto " +
+            "della sua morte.'",
+            "'Lupo del branco', 'Il tentativo di vampirizzazione del Lupo del branco (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa " +
+            "Quarto della sua morte.'",
+            "'Lupo reietto', 'Il tentativo di vampirizzazione del Lupo reietto (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa Quarto " +
+            "della sua morte.'",
+            "'Lupo solitario', 'Il tentativo di vampirizzazione del Lupo solitario (Terzo) causa la morte del Ghoul (Quarto).\nAvvisa Quarto " +
+            "della sua morte.'"
+        }
+    )
+    public void testMorteGhoulAmatoPostVampirizzazione(String nomeRuoloVittima, String messaggioErrore)
+    {
+        String nomeVittima = "Terzo", nomeGhoul = "Quarto";
+        String[][] giocatori = new String[][]
+        {
+            { "Primo", "Angelo custode" }, { "Secondo", "Vampiro" }, { nomeVittima, nomeRuoloVittima }, { nomeGhoul, "Ghoul" }
+        };
+        inizializzaPartita(giocatori);
+        segnalazioneAngeloCustode(nomeGhoul);
+        verificaMortePostAttaccoVampiro(nomeVittima, messaggioErrore, nomeGhoul);
+        terminaNotte();
+        verificaEliminati(nomeGhoul);
     }
 
     private void verificaLupizzazioneContadino(String tipoLupo, Fazione fazione, String messaggio, String nomeContadino)
