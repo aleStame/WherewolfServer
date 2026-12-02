@@ -1714,6 +1714,16 @@ public final class TestGiocatoriVivi
         verificaRomeoBeccato(tipoLupo, nomeVittima);
     }
 
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testSuicidioLupoAmatoRomeo(String tipoLupo)
+    {
+        String nomeVittima = "Antonio";
+        inizializzaGiocatori(new String[][] { { nomeVittima, tipoLupo }, { "Damiano", "Angelo custode" }, { "Carluccio", "Giulietta"} });
+        segnalazioneAngeloCustode(nomeVittima);
+        romeizzazione(nomeVittima);
+        verificaRomeoBeccato(tipoLupo, nomeVittima);
+    }
+
     @ParameterizedTest @MethodSource("getEsempioCombinazioni")
     public void testAttaccoLupiStregato(String tipoLupo, String nomeRuolo)
     {
