@@ -1283,6 +1283,18 @@ public final class TestGiocatoriVivi
         verificaMorteGhoul(nomeVittima);
     }
 
+    @Test public void testAttaccoVampiroCacciatoreConGhoulAmato()
+    {
+        String nomeVittima = "Baggio", nomeGhoul = "Ferrara";
+        String[][] giocatori = new String[][]
+        {
+            { "Schillaci", "Vampiro" }, { nomeGhoul, "Ghoul" }, { nomeVittima, "Cacciatore di vampiri" }, { "Federica", "Angelo custode" }
+        };
+        inizializzaGiocatori(giocatori);
+        segnalazioneAngeloCustode(nomeGhoul);
+        verificaMorteGhoul(nomeVittima);
+    }
+
     @Test public void testAttaccoVampiroControCacciatoreConGhoulAmato()
     {
         String nomeGhoul = "Ferrara", nomeVittima = "Baggio";
