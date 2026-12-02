@@ -900,12 +900,20 @@ public final class TestPartita
         verificaVittoriaGiocatore(nome);
     }
 
-    @Test public void testSuicidioCapoBranco()
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "'Capo branco', 'Impossibile progenizzare il Capo branco (Marco).\nAvvisa il Nosferatu (Luca) della sua morte.'",
+            "'Lupo del branco', 'Impossibile progenizzare il Lupo del branco (Marco).\nAvvisa il Nosferatu (Luca) della sua morte.'",
+            "'Lupo reietto', 'Impossibile progenizzare il Lupo reietto (Marco).\nAvvisa il Nosferatu (Luca) della sua morte.'",
+            "'Lupo solitario', 'Impossibile progenizzare il Lupo solitario (Marco).\nAvvisa il Nosferatu (Luca) della sua morte.'"
+        }
+    )
+    public void testSuicidioLupo(String tipoLupo, String messaggioErrore)
     {
-        String nomeVittima = "Marco", tipoLupo = "Capo branco", nomeNosferatu = "Luca";
+        String nomeVittima = "Marco", nomeNosferatu = "Luca";
         inizializzaPartita(new String[][] { { nomeVittima, tipoLupo }, { nomeNosferatu, "Nosferatu" } });
-        String messaggio = "Impossibile progenizzare il Capo branco (Marco).\nAvvisa il Nosferatu (Luca) della sua morte.";
-        verificaMorteGhoul(tipoLupo, nomeVittima, messaggio, nomeNosferatu);
+        verificaMorteGhoul(tipoLupo, nomeVittima, messaggioErrore, nomeNosferatu);
         verificaNonEliminati(nomeVittima);
     }
 
