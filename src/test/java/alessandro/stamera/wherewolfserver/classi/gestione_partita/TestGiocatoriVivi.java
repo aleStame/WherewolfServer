@@ -1688,9 +1688,10 @@ public final class TestGiocatoriVivi
         verificaAttaccoLupoRiuscito(tipoLupo, nomeVittima);
     }
 
-    @Test public void testSuicidioCapoBranco()
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testSuicidioLupo(String tipoLupo)
     {
-        String tipoLupo = "Capo branco", nomeVittima = "Antonio";
+        String nomeVittima = "Antonio";
         inizializzaGiocatori(new String[][] { { nomeVittima, tipoLupo }, { "Damiano", "Cacciatore" }, { "Carluccio", "Giovane lupo"} });
         verificaAttaccoLupoRiuscito(tipoLupo, nomeVittima);
     }
