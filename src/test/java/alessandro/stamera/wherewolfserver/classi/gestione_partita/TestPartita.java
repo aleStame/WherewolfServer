@@ -3902,6 +3902,17 @@ public final class TestPartita
         verificaNonEliminati(nomeLupo, nomeVittima);
     }
 
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testAttaccoFallitoEremita(String tipoLupo)
+    {
+        String nomeAmato = "Salvatore", nomeAngelo = "Maddalena";
+        inizializzaPartita(new String[][] { { "Mario", tipoLupo }, { nomeAmato, "Eremita" }, { "Maddalena", "Angelo custode" } });
+        segnalazioneAngeloCustode(nomeAmato);
+        attaccoLupi(tipoLupo, nomeAmato);
+        terminaNotte();
+        verificaNonEliminati(nomeAmato, nomeAngelo);
+    }
+
     private void verificaLupizzazioneContadino(String tipoLupo, Fazione fazione, String messaggio, String nomeContadino)
     {
         verificaVittimaSbagliata(tipoLupo, nomeContadino, messaggio);
