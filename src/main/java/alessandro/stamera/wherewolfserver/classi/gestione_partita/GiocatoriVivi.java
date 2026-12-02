@@ -77,7 +77,7 @@ public final class GiocatoriVivi extends Giocatori
     {
         EsitoAttacco esito = MORTO;
         if(isGhoulPresente()) esito = GHOUL_MORTO;
-        if(isCacciatoreDiVampiri(nomeVittima) && isAngeloCustodePresente() && isAmato(getNomeVampiro())) esito = ANGELO_CUSTODE_MORTO;
+        else if(isCacciatoreDiVampiri(nomeVittima) && isAngeloCustodePresente() && isAmato(getNomeVampiro())) esito = ANGELO_CUSTODE_MORTO;
         return esito;
     }
 
