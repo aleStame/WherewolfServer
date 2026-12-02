@@ -1740,9 +1740,10 @@ public final class TestGiocatoriVivi
         verificaAttaccoGiocatoreStregato(tipoLupo, nomeVittima);
     }
 
-    @Test public void testSuicidioCapoBrancoStregato()
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testSuicidioLupoStregato(String tipoLupo)
     {
-        String tipoLupo = "Capo branco", nomeVittima = "Antonio";
+        String nomeVittima = "Antonio";
         inizializzaGiocatori(new String[][] { { nomeVittima, tipoLupo }, { "Damiano", "Cacciatore" }, { "Carluccio", "Strega"} });
         protezioneStrega(nomeVittima);
         verificaAttaccoGiocatoreStregato(tipoLupo, nomeVittima);
