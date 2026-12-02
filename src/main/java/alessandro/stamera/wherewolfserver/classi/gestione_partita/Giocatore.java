@@ -171,10 +171,13 @@ public final class Giocatore
     private EsitoAttacco gestioneAttaccoVittimaProtetta()
     {
         EsitoAttacco esito = FALLITO;
-        if(isRomeo()) esito = ROMEO_BECCATO;
-        else if(isContadinoLupo()) esito = CONTADINO_LUPO_BECCATO;
-        else if(isStregato()) esito = STREGATO_BECCATO;
-        else if(isAmato()) esito = ANGELO_CUSTODE_MORTO;
+        if(!isEremita())
+        {
+            if(isRomeo()) esito = ROMEO_BECCATO;
+            else if(isContadinoLupo()) esito = CONTADINO_LUPO_BECCATO;
+            else if(isStregato()) esito = STREGATO_BECCATO;
+            else if(isAmato()) esito = ANGELO_CUSTODE_MORTO;
+        }
         return esito;
     }
 
