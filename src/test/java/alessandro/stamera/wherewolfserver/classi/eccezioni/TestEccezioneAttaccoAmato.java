@@ -1,12 +1,12 @@
 package alessandro.stamera.wherewolfserver.classi.eccezioni;
 
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
+import static java.util.Arrays.stream;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public final class TestEccezioneAttaccoAmato
@@ -21,11 +21,25 @@ public final class TestEccezioneAttaccoAmato
         verificaMessaggioErrore(messaggio);
     }
 
-    @Test public void testMessaggioSuicidioCapoBranco()
+    @ParameterizedTest @MethodSource("getMessaggiErroreSuicidioLupi")
+    public void testMessaggioSuicidioCapoBranco(String tipoLupo, String messaggioErrore)
     {
-        String soluzione = "Il Capo branco amato (Salvatore) non può suicidarsi.\nAvvisa l'Angelo custode (Martina) della sua morte.";
-        eccezione = new EccezioneAttaccoAmato("Capo branco", "Salvatore", "Martina");
-        verificaMessaggioErrore(soluzione);
+        eccezione = new EccezioneAttaccoAmato(tipoLupo, "Alice", "Elia");
+        verificaMessaggioErrore(messaggioErrore);
+    }
+
+    private static Stream<Arguments> getMessaggiErroreSuicidioLupi()
+    {
+        String[][] argomenti =
+        {
+            { "Capo branco", "Il Capo branco amato (Alice) non può suicidarsi.\nAvvisa l'Angelo custode (Elia) della sua morte." },
+            { "Lupo del branco", "Il Lupo del branco amato (Alice) non può suicidarsi.\nAvvisa l'Angelo custode (Elia) della sua morte." },
+            { "Lupo reietto", "Il Lupo reietto amato (Alice) non può suicidarsi.\nAvvisa l'Angelo custode (Elia) della sua morte." },
+            { "Lupo solitario", "Il Lupo solitario amato (Alice) non può suicidarsi.\nAvvisa l'Angelo custode (Elia) della sua morte." }
+        };
+        Arguments[] risultato = new Arguments[argomenti.length];
+        for(int i = 0; i < risultato.length; i++) risultato[i] = Arguments.of(argomenti[i][0], argomenti[i][1]);
+        return stream(risultato);
     }
 
     private void verificaMessaggioErrore(String soluzione) { assertThat(eccezione.getMessage()).isEqualTo(soluzione); }
