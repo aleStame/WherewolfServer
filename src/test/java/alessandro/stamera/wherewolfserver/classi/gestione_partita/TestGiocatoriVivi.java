@@ -2094,6 +2094,20 @@ public final class TestGiocatoriVivi
         verificaAttaccoVampiro(nomeCacciatore, GHOUL_MORTO);
     }
 
+    @ParameterizedTest
+    @CsvSource({ "Cacciatore di vampiri", "Capo branco", "Giovane lupo", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testMorteGhoulAmatoPostVampirizzazione(String nomeRuoloVittima)
+    {
+        String nomeCacciatore = "Terzo", nomeGhoul = "Quarto";
+        String[][] giocatori = new String[][]
+        {
+            { "Primo", "Angelo custode" }, { "Secondo", "Vampiro" }, { nomeCacciatore, nomeRuoloVittima }, { nomeGhoul, "Ghoul" }
+        };
+        inizializzaGiocatori(giocatori);
+        segnalazioneAngeloCustode(nomeGhoul);
+        verificaAttaccoVampiro(nomeCacciatore, GHOUL_MORTO);
+    }
+
     @Test public void testMorteGhoulCacciatoreVampiroAmato()
     {
         String nomeCacciatore = "Terzo", nomeGhoul = "Quarto", nomeVampiro = "Secondo";
