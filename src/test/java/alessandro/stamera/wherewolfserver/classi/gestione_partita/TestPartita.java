@@ -3987,6 +3987,18 @@ public final class TestPartita
         verificaEsitoPartitaGiocatore(nomeAngelo, VITTORIA);
     }
 
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testSuicidioLupoAmatoRomeo(String tipoLupo)
+    {
+        String nomeVittima = "Antonio";
+        inizializzaPartita(new String[][] { { nomeVittima, tipoLupo }, { "Damiano", "Angelo custode" }, { "Carluccio", "Giulietta"} });
+        segnalazioneAngeloCustode(nomeVittima);
+        romeizzazione(nomeVittima);
+        verificaAttaccoRomeoFallito(nomeVittima, tipoLupo);
+        terminaNotte();
+        verificaNonEliminati(nomeVittima);
+    }
+
     private static Stream<Arguments> getMessaggiErroreSuicidioLupi()
     {
         String[][] argomenti =
@@ -4132,7 +4144,7 @@ public final class TestPartita
     private void verificaAttaccoRomeoFallito(String nomeVittima, String tipoLupo)
     {
         romeizzazione(nomeVittima);
-        String messaggio = "Damiano non muore perché Romeo.\nAvvisa i lupi della sua mancata morte.";
+        String messaggio = nomeVittima + " non muore perché Romeo.\nAvvisa i lupi della sua mancata morte.";
         verificaFallimentoAttaccoGiocatoreProtetto(nomeVittima, tipoLupo, messaggio);
     }
 
