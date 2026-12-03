@@ -1343,7 +1343,7 @@ public final class TestGiocatoriVivi
     {
         String nomeAmato = "Lino";
         inizializzaGiocatori(new String[][] { { "Elia", "Angelo custode" }, { "Alice", tipoLupo }, { nomeAmato, nomeRuolo } });
-        verificaAttaccoAngelo(tipoLupo, nomeAmato);
+        verificaAttaccoLupiAmato(tipoLupo, nomeAmato, ANGELO_CUSTODE_MORTO);
     }
 
     @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
@@ -2228,8 +2228,13 @@ public final class TestGiocatoriVivi
     {
         String nomeTraditore = "Giuda";
         inizializzaGiocatori(new String[][] { { "Lucio", tipoLupo }, { nomeTraditore, "Traditore" }, { "Gabriele", "Angelo custode" } });
-        segnalazioneAngeloCustode(nomeTraditore);
-        verificaAttaccoLupo(tipoLupo, nomeTraditore, TRADITORE_BECCATO);
+        verificaAttaccoLupiAmato(tipoLupo, nomeTraditore, TRADITORE_BECCATO);
+    }
+
+    private void verificaAttaccoLupiAmato(String tipoLupo, String nomeVittima, EsitoAttacco esito)
+    {
+        segnalazioneAngeloCustode(nomeVittima);
+        verificaAttaccoLupo(tipoLupo, nomeVittima, esito);
     }
 
     private void verificaMisticismo(Misticismo misticismo, String nome)
