@@ -96,7 +96,7 @@ public final class Giocatore
     public EsitoAttacco progenizzazioneNosferatu()
     {
         EsitoAttacco esito = ruolo.attaccoNosferatu();
-        if(tratti.isProtezioneNosferatuPresente()) esito = getEsitoFallimentoAttacco();
+        if(tratti.isProtezioneNosferatuPresente() && !isAmato()) esito = getEsitoFallimentoAttacco();
         if(esito == RIUSCITO) nosferatizzazione();
         return esito;
     }
