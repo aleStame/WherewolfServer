@@ -1697,7 +1697,7 @@ public final class TestGiocatoriVivi
         {
             "Altra guardia, RIUSCITO", "Angelo custode, RIUSCITO", "Assassino, RIUSCITO", "Cacciatore, RIUSCITO",
             "Cappuccetto rosso, ULTIMO_LUPO_UCCIDE_CAPPUCCETTO_ROSSO", "Lupo del branco, RIUSCITO", "Lupo reietto, FALLITO",
-            "Lupo solitario, FALLITO"
+            "Lupo solitario, FALLITO", "Traditore, TRADITORE_BECCATO"
         }
     )
     public void testAttaccoCapoBranco(String nomeRuolo, EsitoAttacco esito)
