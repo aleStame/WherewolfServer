@@ -160,7 +160,8 @@ public final class Giocatore
     public EsitoAttacco attaccoLupi(Ruolo lupo)
     {
         EsitoAttacco esito = ruolo.attaccoLupi(lupo);
-        if(esito != ULTIMO_LUPO_UCCIDE_CAPPUCCETTO_ROSSO && isGiocatoreProtetto(lupo)) esito = gestioneAttaccoVittimaProtetta();
+        if(esito != ULTIMO_LUPO_UCCIDE_CAPPUCCETTO_ROSSO && esito != TRADITORE_BECCATO && isGiocatoreProtetto(lupo))
+            esito = gestioneAttaccoVittimaProtetta();
         esito = verificaEsitoAttaccoLupi(lupo, esito);
         return esito;
     }

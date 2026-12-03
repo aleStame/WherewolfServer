@@ -1807,7 +1807,7 @@ public final class TestGiocatoriVivi
             "Medium, RIUSCITO", "Medium, RIUSCITO", "Megera, RIUSCITO", "Mercante, RIUSCITO", "Monaco, RIUSCITO", "Negromante, RIUSCITO",
             "Nosferatu, RIUSCITO", "Oratore, RIUSCITO", "Oste, RIUSCITO", "Pazzo, RIUSCITO", "Peccatore, RIUSCITO",
             "Posseduto, TROVATO_POSSEDUTO", "Prete, RIUSCITO", "Sidhe, RIUSCITO", "Spia, RIUSCITO", "Strega, RIUSCITO", "Sensitiva, RIUSCITO",
-            "Templare, RIUSCITO", "Traditore, FALLITO", "Vampiro, RIUSCITO", "Veggente, RIUSCITO", "Viaggiatore, RIUSCITO"
+            "Templare, RIUSCITO", "Traditore, TRADITORE_BECCATO", "Vampiro, RIUSCITO", "Veggente, RIUSCITO", "Viaggiatore, RIUSCITO"
         }
     )
     public void testAttaccoLupoBranco(String nomeRuolo, EsitoAttacco esito)
@@ -1829,8 +1829,8 @@ public final class TestGiocatoriVivi
             "Leprecauno, RIUSCITO", "Lupo solitario, FALLITO", "Mago, RIUSCITO", "Medium, RIUSCITO", "Medium, RIUSCITO", "Megera, RIUSCITO",
             "Mercante, RIUSCITO", "Monaco, RIUSCITO", "Negromante, RIUSCITO", "Nosferatu, RIUSCITO", "Oratore, RIUSCITO", "Oste, RIUSCITO",
             "Pazzo, RIUSCITO", "Peccatore, RIUSCITO", "Posseduto, TROVATO_POSSEDUTO", "Prete, RIUSCITO", "Sidhe, RIUSCITO", "Spia, RIUSCITO",
-            "Strega, RIUSCITO", "Sensitiva, RIUSCITO", "Templare, RIUSCITO", "Traditore, FALLITO", "Vampiro, RIUSCITO", "Veggente, RIUSCITO",
-            "Viaggiatore, RIUSCITO"
+            "Strega, RIUSCITO", "Sensitiva, RIUSCITO", "Templare, RIUSCITO", "Traditore, TRADITORE_BECCATO", "Vampiro, RIUSCITO",
+            "Veggente, RIUSCITO", "Viaggiatore, RIUSCITO"
         }
     )
     public void testAttaccoLupoReietto(String nomeRuolo, EsitoAttacco esito)
@@ -1852,7 +1852,7 @@ public final class TestGiocatoriVivi
             "Leprecauno, RIUSCITO", "Mago, RIUSCITO", "Medium, RIUSCITO", "Medium, RIUSCITO", "Megera, RIUSCITO", "Mercante, RIUSCITO",
             "Monaco, RIUSCITO", "Negromante, RIUSCITO", "Nosferatu, RIUSCITO", "Oratore, RIUSCITO", "Oste, RIUSCITO", "Pazzo, RIUSCITO",
             "Peccatore, RIUSCITO", "Posseduto, TROVATO_POSSEDUTO", "Prete, RIUSCITO", "Sidhe, RIUSCITO", "Spia, RIUSCITO", "Strega, RIUSCITO",
-            "Sensitiva, RIUSCITO", "Templare, RIUSCITO", "Traditore, FALLITO", "Vampiro, RIUSCITO", "Veggente, RIUSCITO", "Viaggiatore, RIUSCITO"
+            "Sensitiva, RIUSCITO", "Templare, RIUSCITO", "Traditore, TRADITORE_BECCATO", "Vampiro, RIUSCITO", "Veggente, RIUSCITO", "Viaggiatore, RIUSCITO"
         }
     )
     public void testAttaccoLupoSolitario(String nomeRuolo, EsitoAttacco esito)
@@ -1870,7 +1870,7 @@ public final class TestGiocatoriVivi
             "Contadino normale", "Eremita", "Ghoul", "Giovane lupo", "Giulietta", "Giullare", "Goblin", "Guardia", "Guardia corrotta",
             "Guaritore", "Inquisitore", "Leprecauno", "Lupo reietto", "Lupo solitario", "Mago", "Medium", "Medium", "Megera", "Mercante",
             "Monaco", "Negromante", "Nosferatu", "Oratore", "Oste", "Pazzo", "Peccatore", "Posseduto", "Prete", "Sidhe", "Spia", "Strega",
-            "Sensitiva", "Templare", "Traditore", "Vampiro", "Veggente", "Viaggiatore"
+            "Sensitiva", "Templare", "Vampiro", "Veggente", "Viaggiatore"
         }
     )
     public void testAttaccoRomeoLupoBranco(String nomeRuolo)
