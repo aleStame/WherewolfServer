@@ -2223,6 +2223,15 @@ public final class TestGiocatoriVivi
         verificaAttaccoLupoRiuscito(tipoLupo, nomeLadra);
     }
 
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testAttaccoLupiTraditoreAmato(String tipoLupo)
+    {
+        String nomeTraditore = "Giuda";
+        inizializzaGiocatori(new String[][] { { "Lucio", tipoLupo }, { nomeTraditore, "Traditore" }, { "Gabriele", "Angelo custode" } });
+        segnalazioneAngeloCustode(nomeTraditore);
+        verificaAttaccoLupo(tipoLupo, nomeTraditore, TRADITORE_BECCATO);
+    }
+
     private void verificaMisticismo(Misticismo misticismo, String nome)
     {
         assertThat(giocatori.controlloMago(nome)).isEqualTo(misticismo);
