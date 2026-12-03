@@ -2115,34 +2115,6 @@ public final class TestPartita
         return lista.stream();
     }
 
-    /*@ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
-    public void testPoterePossedutoAmatoPreteStregato(String tipoLupo)
-    {
-        String nomeAngelo = "Sigismondo", nomePosseduto = "Alessandro", nomePrete = "Michelangelo";
-        String[][] giocatori = new String[][]
-        {
-            { "Elena", tipoLupo }, { nomePosseduto, "Posseduto" }, { nomePrete, "Prete" }, { nomeAngelo, "Angelo custode" },
-            { "Gianmario", "Strega" }
-        };
-        inizializzaPartita(giocatori);
-        protezioneStrega(nomePrete);
-        attaccoPossedutoPreteAmato(tipoLupo, nomePosseduto, nomeAngelo, nomePrete);
-    }*/
-
-    /*@ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
-    public void testPoterePossedutoAmatoPreteRomeizzato(String tipoLupo)
-    {
-        String nomeAngelo = "Sigismondo", nomePosseduto = "Alessandro", nomePrete = "Michelangelo";
-        String[][] giocatori = new String[][]
-        {
-            { "Elena", tipoLupo }, { nomePosseduto, "Posseduto" }, { nomePrete, "Prete" }, { nomeAngelo, "Angelo custode" },
-            { "Rosalba", "Giulietta" }
-        };
-        inizializzaPartita(giocatori);
-        romeizzazione(nomePrete);
-        attaccoPossedutoPreteAmato(tipoLupo, nomePosseduto, nomeAngelo, nomePrete);
-    }*/
-
     @Test public void testPoterePossedutoPreteVampirizzato()
     {
         String nomePosseduto = "Ringo", nomePrete = "John";
@@ -3624,14 +3596,14 @@ public final class TestPartita
         verificaPartitaPersa(nomeAssassino);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia" }) public void testAttaccoPossedutoRomeo(String nomeRuolo)
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Prete" }) public void testAttaccoPossedutoRomeo(String nomeRuolo)
     {
         String nome = "Max", nomePosseduto = "Claudio";
         String[][] giocatori =
             new String[][] { { nome, nomeRuolo }, { "Mauro", "Giulietta" }, { nomePosseduto, "Posseduto" }, { "Roberto", "Assassino" } };
         inizializzaPartita(giocatori);
         romeizzazione(nome);
-        String messaggio = "Max (Altra guardia) è Romeo.\nAvvisa il Posseduto (Claudio) che non può possederlo.";
+        String messaggio = "Max (" + nomeRuolo + ") è Romeo.\nAvvisa il Posseduto (Claudio) che non può possederlo.";
         verificaAttaccoPossedutoNonRiuscito(nomePosseduto, nome, messaggio);
     }
 
