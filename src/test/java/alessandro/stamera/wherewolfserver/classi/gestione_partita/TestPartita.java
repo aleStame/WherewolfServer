@@ -3615,7 +3615,7 @@ public final class TestPartita
         verificaPassaggioPossedutoCorretto(nome);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia" }) public void testAttaccoPossedutoStregato(String nomeRuolo)
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Prete" }) public void testAttaccoPossedutoStregato(String nomeRuolo)
     {
         String nome = "Max", nomePosseduto = "Claudio";
         String[][] giocatori =
