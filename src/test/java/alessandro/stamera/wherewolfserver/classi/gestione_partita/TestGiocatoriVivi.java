@@ -763,6 +763,31 @@ public final class TestGiocatoriVivi
         assertThat(giocatori.controlloMago(nome)).isEqualTo(misticismo);
     }
 
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia, NON_MISTICO", "Assassino, NON_MISTICO", "Azzeccagarbugli, NON_MISTICO", "Bardo, NON_MISTICO", "Becchino, NON_MISTICO",
+            "Bocca di rosa, NON_MISTICO", "Boia, NON_MISTICO", "Borgomastro, NON_MISTICO", "Bracconiere, NON_MISTICO", "Cacciatore, NON_MISTICO",
+            "Cacciatore di vampiri, NON_MISTICO", "Capo branco, NON_MISTICO", "Capo gilda, NON_MISTICO", "Cappuccetto rosso, NON_MISTICO",
+            "Contadino eroe, NON_MISTICO", "Contadino discendente dei lupi, NON_MISTICO", "Contadino mostro, NON_MISTICO",
+            "Contadino normale, NON_MISTICO", "Eremita, NON_MISTICO", "Ghoul, NON_MISTICO", "Giovane lupo, NON_MISTICO", "Giulietta, NON_MISTICO",
+            "Giullare, NON_MISTICO", "Goblin, MISTICO", "Guardia, NON_MISTICO", "Guardia corrotta, NON_MISTICO", "Guaritore, MISTICO",
+            "Inquisitore, NON_MISTICO", "Ladra, NON_MISTICO", "Leprecauno, MISTICO", "Lupo del branco, NON_MISTICO", "Lupo reietto, NON_MISTICO",
+            "Lupo solitario, NON_MISTICO", "Mago, MISTICO", "Medium, MISTICO", "Megera, MISTICO", "Mercante, NON_MISTICO", "Monaco, NON_MISTICO",
+            "Negromante, MISTICO", "Nonna, NON_MISTICO", "Nosferatu, NON_MISTICO", "Oratore, NON_MISTICO", "Oste, NON_MISTICO", "Pazzo, NON_MISTICO",
+            "Peccatore, NON_MISTICO", "Posseduto, NON_MISTICO", "Prete, NON_MISTICO", "Sidhe, MISTICO", "Spia, NON_MISTICO", "Sensitiva, MISTICO",
+            "Strega, MISTICO", "Templare, NON_MISTICO", "Traditore, NON_MISTICO", "Vampiro, NON_MISTICO", "Veggente, MISTICO",
+            "Viaggiatore, NON_MISTICO"
+        }
+    )
+    public void testControlloMagoAmato(String nomeRuolo, Misticismo misticismo)
+    {
+        String nome = "Mario";
+        inizializzaGiocatori(new String[][] { { nome, nomeRuolo }, { "Dario", "Angelo custode" } });
+        segnalazioneAngeloCustode(nome);
+        assertThat(giocatori.controlloMago(nome)).isEqualTo(misticismo);
+    }
+
     @Test public void testMagoAssente() { verificaFalso(isMagoPresente()); }
 
     @Test public void testMagoPresente()
