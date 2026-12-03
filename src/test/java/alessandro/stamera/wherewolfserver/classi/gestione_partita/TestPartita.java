@@ -2154,13 +2154,13 @@ public final class TestPartita
         verificaFallimentoVampirizzazionePossedutoAmato(nomePosseduto, nomeVampiro);
     }
 
-    /*@Test public void testVampirizzazionePossedutoAmatoVampiroRomeo()
+    @Test public void testVampirizzazionePossedutoAmatoVampiroRomeo()
     {
         String nomeVampiro = "Ale", nomePosseduto = "Franz";
         inizializzaPartita(new String[][] { { nomeVampiro, "Vampiro" }, { nomePosseduto, "Posseduto" }, { "Nino", "Angelo custode" } });
         romeizzazione(nomeVampiro);
         verificaFallimentoVampirizzazionePossedutoAmato(nomePosseduto, nomeVampiro);
-    }*/
+    }
 
     /*@Test public void testVampirizzazionePossedutoAmatoVampiroStregato()
     {
