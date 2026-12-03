@@ -4,8 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testAttaccoLupiTraditoreAmato riuscito">
-      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" afterDir="false" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo verificaAttaccoLupiAmato">
+      <change afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/eccezioni/EccezioneTraditoreColpito.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/eccezioni/TestEccezioneTraditoreColpito.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,8 +42,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Exception" />
         <option value="Class" />
+        <option value="Exception" />
         <option value="JUnit5 Test Class" />
       </list>
     </option>
@@ -314,14 +316,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00727" summary="VERDE DIRETTO: testLupizzazioneContadinoAmato riuscito">
-      <option name="closed" value="true" />
-      <created>1796148468881</created>
-      <option name="number" value="00727" />
-      <option name="presentableId" value="LOCAL-00727" />
-      <option name="project" value="LOCAL" />
-      <updated>1796148468881</updated>
     </task>
     <task id="LOCAL-00728" summary="REFACTORING: definizione del metodo verificaLupizzazioneContadino">
       <option name="closed" value="true" />
@@ -707,7 +701,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796318342379</updated>
     </task>
-    <option name="localTasksCounter" value="776" />
+    <task id="LOCAL-00776" summary="REFACTORING: definizione del metodo verificaAttaccoLupiAmato">
+      <option name="closed" value="true" />
+      <created>1796318824270</created>
+      <option name="number" value="00776" />
+      <option name="presentableId" value="LOCAL-00776" />
+      <option name="project" value="LOCAL" />
+      <updated>1796318824270</updated>
+    </task>
+    <option name="localTasksCounter" value="777" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -725,7 +727,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE: testSuicidioLupoAmato riuscito" />
     <MESSAGE value="VERDE DIRETTO: testMessaggioSuicidioCapoBranco riuscito" />
     <MESSAGE value="VERDE DIRETTO: testSuicidioLupoAmatoRomeo riuscito" />
     <MESSAGE value="VERDE DIRETTO: testSuicidioLupoRomeoGiuliettaAmato riuscito" />
@@ -750,6 +751,7 @@
     <MESSAGE value="ROSSO: testAttaccoBranco non riuscito" />
     <MESSAGE value="VERDE: testAttaccoBranco riuscito" />
     <MESSAGE value="VERDE DIRETTO: testAttaccoLupiTraditoreAmato riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testAttaccoLupiTraditoreAmato riuscito" />
+    <MESSAGE value="REFACTORING: definizione del metodo verificaAttaccoLupiAmato" />
+    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo verificaAttaccoLupiAmato" />
   </component>
 </project>
