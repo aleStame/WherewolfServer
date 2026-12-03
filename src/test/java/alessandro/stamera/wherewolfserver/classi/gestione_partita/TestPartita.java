@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.stream.Stream;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.BIANCA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.NERA;
+import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoAttacco.ANGELO_CUSTODE_MORTO;
+import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoAttacco.LADRA_BECCATA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoControlloSensitiva.VILLAGGIO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.*;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Fazione.POSSEDUTO;
@@ -4009,6 +4011,28 @@ public final class TestPartita
         verificaAttaccoRomeoFallito(nomeVittima, tipoLupo);
         terminaNotte();
         verificaNonEliminati(nomeVittima);
+    }
+
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testTriploAttaccoLadraAmata(String tipoLupo)
+    {
+        String nomeLadra = "Arsenio", nomeAngelo = "Gabriele";
+        inizializzaPartita(new String[][] { { "Damiano", tipoLupo }, { nomeLadra, "Ladra" }, { nomeAngelo, "Angelo custode" } });
+        segnalazioneAngeloCustode(nomeLadra);
+        String messaggioErroreLadra =
+            "Impossible uccidere la Ladra (Arsenio) perché protetta almeno una volta dalle Creature dell'ombra.\nAvvisa i lupi dell'attacco " +
+            "fallito.";
+        assertThatIllegalArgumentException().isThrownBy(() -> attaccoLupi(tipoLupo, nomeLadra)).withMessage(messaggioErroreLadra);
+        terminaNotte();
+        String messaggioErroreAmato =
+            "Il " + tipoLupo + " (Damiano) non può attaccare il Ladra amato (Arsenio).\nAvvisa l'Angelo custode (Gabriele) della sua morte.";
+        assertThatIllegalStateException().isThrownBy(() -> attaccoLupi(tipoLupo, nomeLadra)).withMessage(messaggioErroreAmato);
+        terminaNotte();
+        verificaNonEliminati(nomeLadra);
+        verificaEliminati(nomeAngelo);
+        attaccoLupi(tipoLupo, nomeLadra);
+        terminaNotte();
+        verificaEliminati(nomeLadra);
     }
 
     private static Stream<Arguments> getMessaggiErroreSuicidioLupi()
