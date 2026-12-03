@@ -48,7 +48,9 @@ public final class GiocatoriVivi extends Giocatori
             case RIUSCITO -> esito = gestioneAttaccoRiuscito(attaccante, nome);
             case ANGELO_CUSTODE_MORTO -> esito = gestioneAttaccoAngeloCustode(nome, attaccante);
             case FALLITO -> esito = gestioneFallimentoAttacco(attaccante, nome);
-            case ULTIMO_LUPO_UCCIDE_CAPPUCCETTO_ROSSO -> { if(isProtezioneAngeloCustodeAttiva(nome)) esito = ULTIMO_LUPO_SVEGLIA_CAPPUCCETTO_ROSSO; }
+            case LADRA_BECCATA -> { if(!isRomeo(nome) && !isAmato(nome) && !isStregato(nome)) perdiProtezioni(nome); }
+            case ULTIMO_LUPO_UCCIDE_CAPPUCCETTO_ROSSO ->
+                { if(isProtezioneAngeloCustodeAttiva(nome)) esito = ULTIMO_LUPO_SVEGLIA_CAPPUCCETTO_ROSSO; }
             case ULTIMO_LUPO_SVEGLIA_CAPPUCCETTO_ROSSO ->
                 { if(isProtezioneAngeloCustodeNonAttiva(nome)) esito = ULTIMO_LUPO_UCCIDE_CAPPUCCETTO_ROSSO; }
         }
@@ -415,8 +417,7 @@ public final class GiocatoriVivi extends Giocatori
     private EsitoAttacco gestioneFallimentoAttacco(Ruolo attaccante, String nome)
     {
         EsitoAttacco esito = FALLITO;
-        if(isLadra(nome)) perdiProtezioni(nome);
-        else if(isCappuccettoRossoDaSvegliare(attaccante, nome)) esito = ULTIMO_LUPO_SVEGLIA_CAPPUCCETTO_ROSSO;
+        if(isCappuccettoRossoDaSvegliare(attaccante, nome)) esito = ULTIMO_LUPO_SVEGLIA_CAPPUCCETTO_ROSSO;
         return esito;
     }
 

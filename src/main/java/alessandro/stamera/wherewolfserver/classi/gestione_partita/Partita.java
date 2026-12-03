@@ -135,6 +135,7 @@ public final class Partita
         String nomeLupo = getNomeGiocatoreLupo(tipoLupo);
         switch(attaccoLupi(getGiocatore(nomeLupo).getRuolo(), nome))
         {
+            case LADRA_BECCATA -> throw new EccezioneRuoloProtetto("Ladra", nome);
             case RIUSCITO, TROVATO_POSSEDUTO -> uccisioneGiocatore(nome);
             case MORTO -> doppiaEliminazione(nomeLupo, nome);
             case FALLITO, STREGATO_BECCATO -> nessunaEliminazione(nomeLupo, nome);
@@ -461,7 +462,6 @@ public final class Partita
     private void gestisciEccezioniCacciatoreNonProtetto(String nomeLupo, String nome)
     {
         if(isPotereBracconiereUtilizzato()) gestisciPotereBracconiere(nome);
-        else if(vivi.isLadra(nome)) throw new EccezioneRuoloProtetto("Ladra", nome);
         else if(vivi.isCacciatore(nome)) gestisciEccezioneCacciatore(nomeLupo, nome);
         else if(vivi.isLupo(nome)) throw new EccezioneRuoloProtetto(getNomeRuolo(nomeLupo), nomeLupo, getNomeRuolo(nome), nome);
         else if(vivi.isCappuccettoRosso(nome)) throw new EccezioneCappuccettoRossoNonna(vivi.getNomeNonna(), vivi.getNomeCappuccettoRosso());

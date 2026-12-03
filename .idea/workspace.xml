@@ -4,9 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testSuicidioLupoRomeoGiuliettaAmato riuscito">
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="ROSSO: testTriploAttaccoLadraAmata non riuscito">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Giocatore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Giocatore.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/GiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/GiocatoriVivi.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Partita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Partita.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -315,14 +319,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00706" summary="VERDE DIRETTO: testAttaccoLupoAmatoContadinoEroeStregato riuscito">
-      <option name="closed" value="true" />
-      <created>1796123405277</created>
-      <option name="number" value="00706" />
-      <option name="presentableId" value="LOCAL-00706" />
-      <option name="project" value="LOCAL" />
-      <updated>1796123405277</updated>
     </task>
     <task id="LOCAL-00707" summary="VERDE DIRETTO: testAttaccoLupoAmatoContadino riuscito">
       <option name="closed" value="true" />
@@ -708,7 +704,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796290104401</updated>
     </task>
-    <option name="localTasksCounter" value="755" />
+    <task id="LOCAL-00755" summary="ROSSO: testTriploAttaccoLadraAmata non riuscito">
+      <option name="closed" value="true" />
+      <created>1796291013301</created>
+      <option name="number" value="00755" />
+      <option name="presentableId" value="LOCAL-00755" />
+      <option name="project" value="LOCAL" />
+      <updated>1796291013303</updated>
+    </task>
+    <option name="localTasksCounter" value="756" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -726,7 +730,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE DIRETTO: testLupizzazioneContadinoAmato riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo verificaLupizzazioneContadino" />
     <MESSAGE value="VERDE DIRETTO: testAttaccoLupiAmato riuscito" />
     <MESSAGE value="ROSSO: testAttaccoFallitoEremita non riuscito" />
@@ -751,6 +754,7 @@
     <MESSAGE value="VERDE DIRETTO: testMessaggioSuicidioCapoBranco riuscito" />
     <MESSAGE value="VERDE DIRETTO: testSuicidioLupoAmatoRomeo riuscito" />
     <MESSAGE value="VERDE DIRETTO: testSuicidioLupoRomeoGiuliettaAmato riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testSuicidioLupoRomeoGiuliettaAmato riuscito" />
+    <MESSAGE value="ROSSO: testTriploAttaccoLadraAmata non riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="ROSSO: testTriploAttaccoLadraAmata non riuscito" />
   </component>
 </project>

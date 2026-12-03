@@ -19,7 +19,7 @@ public final class Giocatore
     private final Tratti tratti;
 
     private boolean amato, segnalatoAzzeccagarbugli, segnalatoInquisitore, romeo, stregato, lupoExNonna, segnalatoBoia, segnalatoBorgomastro;
-    private boolean segnalatoOratore;
+    private boolean segnalatoOratore, primoAttaccoLadraAvvenuto;
 
     private Ruolo ruolo;
 
@@ -38,6 +38,7 @@ public final class Giocatore
         setLupoExNonna(false);
         segnalatoBoia = false;
         annullaSegnalazioneOratore();
+        primoAttaccoLadraAvvenuto = false;
     }
 
     public void incrementaVoti(int numeroVoti) { setNumeroVoti(getNumeroVoti() + numeroVoti); }
@@ -173,7 +174,12 @@ public final class Giocatore
         EsitoAttacco esito = FALLITO;
         if(!isEremita())
         {
-            if(isRomeo()) esito = ROMEO_BECCATO;
+            if(isLadra() && !primoAttaccoLadraAvvenuto)
+            {
+                primoAttaccoLadraAvvenuto = true;
+                esito = LADRA_BECCATA;
+            }
+            else if(isRomeo()) esito = ROMEO_BECCATO;
             else if(isContadinoLupo()) esito = CONTADINO_LUPO_BECCATO;
             else if(isStregato()) esito = STREGATO_BECCATO;
             else if(isAmato()) esito = ANGELO_CUSTODE_MORTO;
