@@ -3877,6 +3877,24 @@ public final class TestPartita
 
     @ParameterizedTest @CsvSource
     (
+        { "Altra guardia", "Capo branco", "Giovane lupo", "Guardia", "Lupo del branco", "Lupo reietto", "Lupo solitario" }
+    )
+    public void testProgenizzazioneCapoGildaAmatoMortoPostGildata(String nomeRuolo)
+    {
+        String nome = "Vittoria", nomeCapoGilda = "Sandra";
+        String[][] giocatori =
+            new String[][] { { nome, nomeRuolo }, { nomeCapoGilda, "Capo gilda" }, { "Elia", "Angelo custode" }, { "Werner", "Nosferatu" } };
+        inizializzaPartita(giocatori);
+        segnalazioneAngeloCustode(nomeCapoGilda);
+        String messaggio = "Impossibile criminalizzare Vittoria.\nIl Capo gilda (Sandra) muore.";
+        assertThatIllegalArgumentException().isThrownBy(() -> gildata(nome)).withMessage(messaggio);
+        progenizzazioneNosferatu(nomeCapoGilda);
+        terminaNotte();
+        verificaNonEliminati(nomeCapoGilda);
+    }
+
+    @ParameterizedTest @CsvSource
+    (
         {
             "Altra guardia", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere", "Cacciatore",
             "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino discendente dei lupi", "Contadino eroe",
