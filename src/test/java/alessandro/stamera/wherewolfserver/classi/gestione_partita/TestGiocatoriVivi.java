@@ -760,7 +760,7 @@ public final class TestGiocatoriVivi
     {
         String nome = "Mario";
         aggiungiGiocatore(nome, nomeRuolo);
-        assertThat(giocatori.controlloMago(nome)).isEqualTo(misticismo);
+        verificaMisticismo(misticismo, nome);
     }
 
     @ParameterizedTest @CsvSource
@@ -785,7 +785,7 @@ public final class TestGiocatoriVivi
         String nome = "Mario";
         inizializzaGiocatori(new String[][] { { nome, nomeRuolo }, { "Dario", "Angelo custode" } });
         segnalazioneAngeloCustode(nome);
-        assertThat(giocatori.controlloMago(nome)).isEqualTo(misticismo);
+        verificaMisticismo(misticismo, nome);
     }
 
     @Test public void testMagoAssente() { verificaFalso(isMagoPresente()); }
@@ -2221,6 +2221,11 @@ public final class TestGiocatoriVivi
         verificaAttaccoLupo(tipoLupo, nomeLadra, ANGELO_CUSTODE_MORTO);
         eliminaGiocatore(nomeAngelo);
         verificaAttaccoLupoRiuscito(tipoLupo, nomeLadra);
+    }
+
+    private void verificaMisticismo(Misticismo misticismo, String nome)
+    {
+        assertThat(giocatori.controlloMago(nome)).isEqualTo(misticismo);
     }
 
     private void verificaLupizzazioneContadino(String tipoLupo, Fazione fazione, String nomeContadino)
