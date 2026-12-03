@@ -2147,12 +2147,12 @@ public final class TestPartita
         verificaFallimentoVampirizzazionePosseduto(nomePosseduto, nomeVampiro);
     }
 
-    /*@Test public void testVampirizzazionePossedutoAmato()
+    @Test public void testVampirizzazionePossedutoAmato()
     {
         String nomeVampiro = "Ale", nomePosseduto = "Franz";
         inizializzaPartita(new String[][] { { nomeVampiro, "Vampiro" }, { nomePosseduto, "Posseduto" }, { "Nino", "Angelo custode" } });
         verificaFallimentoVampirizzazionePossedutoAmato(nomePosseduto, nomeVampiro);
-    }*/
+    }
 
     /*@Test public void testVampirizzazionePossedutoAmatoVampiroRomeo()
     {
@@ -3622,7 +3622,7 @@ public final class TestPartita
             new String[][] { { nome, nomeRuolo }, { "Mauro", "Strega" }, { nomePosseduto, "Posseduto" }, { "Roberto", "Assassino" } };
         inizializzaPartita(giocatori);
         protezioneStrega(nome);
-        String messaggio = "Max (Altra guardia) è protetto dalla Strega.\nAvvisa il Posseduto (Claudio) che non può possederlo.";
+        String messaggio = "Max (" + nomeRuolo + ") è protetto dalla Strega.\nAvvisa il Posseduto (Claudio) che non può possederlo.";
         verificaAttaccoPossedutoNonRiuscito(nomePosseduto, nome, messaggio);
     }
 
@@ -4076,6 +4076,14 @@ public final class TestPartita
         attaccoLupi(tipoLupo, nomeLadra);
         terminaNotte();
         verificaEliminati(nomeLadra);
+    }
+
+    private void verificaFallimentoVampirizzazionePossedutoAmato(String nomePosseduto, String nomeVampiro)
+    {
+        String messaggioErrore =
+            "Il Vampiro (" + nomeVampiro + ") non può vampirizzare il Posseduto (" + nomePosseduto + ").\n" + nomeVampiro +
+            " diventerà il Posseduto e " + nomePosseduto + " che morirà.";
+        assertThatIllegalArgumentException().isThrownBy(() -> attaccoVampiro(nomePosseduto)).withMessage(messaggioErrore);
     }
 
     private static Stream<Arguments> getMessaggiErroreSuicidioLupi()
