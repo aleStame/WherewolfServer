@@ -2187,6 +2187,18 @@ public final class TestGiocatoriVivi
         verificaAttaccoLupiFallito(tipoLupo, nomeAmato);
     }
 
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testTriploAttaccoLadraAmata(String tipoLupo)
+    {
+        String nomeLadra = "Arsenio", nomeAngelo = "Gabriele";
+        inizializzaGiocatori(new String[][] { { "Damiano", tipoLupo }, { nomeLadra, "Ladra" }, { nomeAngelo, "Angelo custode" } });
+        segnalazioneAngeloCustode(nomeLadra);
+        verificaAttaccoLupo(tipoLupo, nomeLadra, LADRA_BECCATA);
+        verificaAttaccoLupo(tipoLupo, nomeLadra, ANGELO_CUSTODE_MORTO);
+        eliminaGiocatore(nomeAngelo);
+        verificaAttaccoLupoRiuscito(tipoLupo, nomeLadra);
+    }
+
     private void verificaLupizzazioneContadino(String tipoLupo, Fazione fazione, String nomeContadino)
     {
         verificaAttaccoLupo(tipoLupo, nomeContadino, CONTADINO_LUPO_BECCATO);
