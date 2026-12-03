@@ -2162,7 +2162,7 @@ public final class TestPartita
         verificaFallimentoVampirizzazionePossedutoAmato(nomePosseduto, nomeVampiro);
     }
 
-    /*@Test public void testVampirizzazionePossedutoAmatoVampiroStregato()
+    @Test public void testVampirizzazionePossedutoAmatoVampiroStregato()
     {
         String nomeVampiro = "Ale", nomePosseduto = "Franz";
         String[][] giocatori =
@@ -2170,7 +2170,7 @@ public final class TestPartita
         inizializzaPartita(giocatori);
         protezioneStrega(nomeVampiro);
         verificaFallimentoVampirizzazionePossedutoAmato(nomePosseduto, nomeVampiro);
-    }*/
+    }
 
     @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
     public void testNosferatizzazionePossedutoAmato(String tipoLupo)
