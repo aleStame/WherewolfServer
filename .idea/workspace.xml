@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="ROSSO: testAttaccoTraditore non riuscito">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Partita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Partita.java" afterDir="false" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE: testAttaccoTraditore riuscito">
       <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -316,14 +314,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00731" summary="VERDE: testAttaccoFallitoEremita riuscito">
-      <option name="closed" value="true" />
-      <created>1796203558582</created>
-      <option name="number" value="00731" />
-      <option name="presentableId" value="LOCAL-00731" />
-      <option name="project" value="LOCAL" />
-      <updated>1796203558582</updated>
     </task>
     <task id="LOCAL-00732" summary="VERDE DIRETTO: testAttaccoFallitoEremita riuscito">
       <option name="closed" value="true" />
@@ -709,7 +699,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796377840765</updated>
     </task>
-    <option name="localTasksCounter" value="780" />
+    <task id="LOCAL-00780" summary="VERDE: testAttaccoTraditore riuscito">
+      <option name="closed" value="true" />
+      <created>1796378389809</created>
+      <option name="number" value="00780" />
+      <option name="presentableId" value="LOCAL-00780" />
+      <option name="project" value="LOCAL" />
+      <updated>1796378389813</updated>
+    </task>
+    <option name="localTasksCounter" value="781" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -727,7 +725,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="ROSSO: testTriploAttaccoLadraAmata non riuscito" />
     <MESSAGE value="VERDE: testTriploAttaccoLadraAmata riuscito" />
     <MESSAGE value="VERDE DIRETTO: testTriploAttaccoLadraAmata riuscito" />
     <MESSAGE value="VERDE DIRETTO: testControlloMagoAmato riuscito" />
@@ -752,6 +749,7 @@
     <MESSAGE value="ROSSO: testMessaggioErrore non riuscito" />
     <MESSAGE value="VERDE: testMessaggioErrore riuscito" />
     <MESSAGE value="ROSSO: testAttaccoTraditore non riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="ROSSO: testAttaccoTraditore non riuscito" />
+    <MESSAGE value="VERDE: testAttaccoTraditore riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="VERDE: testAttaccoTraditore riuscito" />
   </component>
 </project>

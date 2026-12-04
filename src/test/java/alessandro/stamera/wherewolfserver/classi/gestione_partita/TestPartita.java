@@ -4114,6 +4114,18 @@ public final class TestPartita
         verificaNonEliminati(nomeTraditore);
     }
 
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testAttaccoTraditoreAmato(String tipoLupo)
+    {
+        String nomeTraditore = "Daphne";
+        inizializzaPartita(new String[][] { { "Alemanno", tipoLupo }, { nomeTraditore, "Traditore" }, { "Ruben", "Angelo custode" } });
+        segnalazioneAngeloCustode(nomeTraditore);
+        String messaggioErrore = "I Lupi hanno deciso di attaccare il Traditore (Daphne).\nEnrico si sveglia e riconosce i Lupi.";
+        assertThatIllegalArgumentException().isThrownBy(() -> attaccoLupi(tipoLupo, nomeTraditore)).withMessage(messaggioErrore);
+        terminaNotte();
+        verificaNonEliminati(nomeTraditore);
+    }
+
     private void verificaFallimentoVampirizzazionePossedutoAmato(String nomePosseduto, String nomeVampiro)
     {
         String messaggioErrore =
