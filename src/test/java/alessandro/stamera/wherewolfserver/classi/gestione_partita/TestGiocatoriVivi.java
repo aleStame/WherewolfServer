@@ -560,7 +560,7 @@ public final class TestGiocatoriVivi
     {
         String nome = "Concetta";
         aggiungiGiocatore(nome, nomeRuolo);
-        verificaAuraControlloVeggente(nome, BIANCA);
+        verificaAuraBiancaVeggente(nome);
     }
 
     @ParameterizedTest @CsvSource
@@ -577,7 +577,7 @@ public final class TestGiocatoriVivi
         String nome = "Concetta";
         inizializzaGiocatori(new String[][] { { nome, nomeRuolo }, { "Mario", "Angelo custode" } });
         segnalazioneAngeloCustode(nome);
-        verificaAuraControlloVeggente(nome, BIANCA);
+        verificaAuraBiancaVeggente(nome);
     }
 
     @ParameterizedTest @CsvSource
@@ -2247,6 +2247,8 @@ public final class TestGiocatoriVivi
         inizializzaGiocatori(new String[][] { { "Lucio", tipoLupo }, { nomeTraditore, "Traditore" }, { "Gabriele", "Angelo custode" } });
         verificaAttaccoLupiAmato(tipoLupo, nomeTraditore, TRADITORE_BECCATO);
     }
+
+    private void verificaAuraBiancaVeggente(String nome) { verificaAuraControlloVeggente(nome, BIANCA); }
 
     private void verificaAttaccoLupiAmato(String tipoLupo, String nomeVittima, EsitoAttacco esito)
     {
