@@ -2235,6 +2235,20 @@ public final class TestPartita
     }
 
     @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testPossessioneLadraAmataRiuscita(String tipoLupo)
+    {
+        String nomeLadra = "Piera", nomePosseduto = "Assunta";
+        inizializzaPartita(new String[][] { { nomeLadra, "Ladra" }, { "Giuseppe", tipoLupo }, { nomePosseduto, "Posseduto" } });
+        String messaggioErrore =
+            "Impossible uccidere la Ladra (Piera) perché protetta almeno una volta dalle Creature dell'ombra.\nAvvisa i lupi dell'attacco " +
+            "fallito.";
+        assertThatIllegalArgumentException().isThrownBy(() -> attaccoLupi(tipoLupo, nomeLadra)).withMessage(messaggioErrore);
+        terminaNotte();
+        attaccoLupi(tipoLupo, nomePosseduto);
+        verificaPassaggioPossedutoCorretto(nomeLadra);
+    }
+
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
     public void testGuarigioneContadinoEroe(String tipoLupo)
     {
         String nomeLupo = "Iris", nomeVittima = "Filippo", messaggio =
