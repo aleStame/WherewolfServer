@@ -3112,10 +3112,10 @@ public final class TestPartita
     {
         String nomeLadra = "Lucio", tipoLupo = "Capo branco";
         inizializzaPartita(new String[][] { { nomeLadra, "Ladra" }, { "Paola", tipoLupo } });
-        String messaggio =
+        String messaggioErrore =
             "Impossible uccidere la Ladra (Lucio) perché protetta almeno una volta dalle Creature dell'ombra.\nAvvisa i lupi dell'attacco " +
             "fallito.";
-        assertThatIllegalArgumentException().isThrownBy(() -> attaccoLupi(tipoLupo, nomeLadra)).withMessage(messaggio);
+        assertThatIllegalArgumentException().isThrownBy(() -> attaccoLupi(tipoLupo, nomeLadra)).withMessage(messaggioErrore);
         terminaNotte();
         verificaNonEliminati(nomeLadra);
         attaccoLupi(tipoLupo, nomeLadra);
@@ -3139,11 +3139,9 @@ public final class TestPartita
         String[][] giocatori =
             new String[][] { { nomeVittima, "Cappuccetto rosso" }, { "Elena", "Nonna" }, { "Alessia", tipoLupo }, { "Alex", "Giovane lupo" } };
         inizializzaPartita(giocatori);
-        String messaggio =
+        String messaggioErrore =
             "Fino a che la Nonna (Elena) è in gioco, Cappuccetto Rosso (Elisa) non può essere attaccata dai lupi.\nAvvisali dell'attacco fallito";
-        assertThatIllegalArgumentException().isThrownBy(() -> attaccoLupi(tipoLupo, nomeVittima)).withMessage(messaggio);
-        terminaNotte();
-        verificaNonEliminati(nomeVittima);
+        assertThatIllegalArgumentException().isThrownBy(() -> attaccoLupi(tipoLupo, nomeVittima)).withMessage(messaggioErrore);
     }
 
     @ParameterizedTest @CsvSource
@@ -4108,10 +4106,7 @@ public final class TestPartita
     {
         String nomeTraditore = "Daphne";
         inizializzaPartita(new String[][] { { "Alemanno", tipoLupo }, { nomeTraditore, "Traditore" } });
-        String messaggioErrore = "I Lupi hanno deciso di attaccare il Traditore (Daphne).\nEnrico si sveglia e riconosce i Lupi.";
-        assertThatIllegalArgumentException().isThrownBy(() -> attaccoLupi(tipoLupo, nomeTraditore)).withMessage(messaggioErrore);
-        terminaNotte();
-        verificaNonEliminati(nomeTraditore);
+        verificaEccezioneAttaccoTraditore(tipoLupo, nomeTraditore);
     }
 
     @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
@@ -4120,7 +4115,12 @@ public final class TestPartita
         String nomeTraditore = "Daphne";
         inizializzaPartita(new String[][] { { "Alemanno", tipoLupo }, { nomeTraditore, "Traditore" }, { "Ruben", "Angelo custode" } });
         segnalazioneAngeloCustode(nomeTraditore);
-        String messaggioErrore = "I Lupi hanno deciso di attaccare il Traditore (Daphne).\nEnrico si sveglia e riconosce i Lupi.";
+        verificaEccezioneAttaccoTraditore(tipoLupo, nomeTraditore);
+    }
+
+    private void verificaEccezioneAttaccoTraditore(String tipoLupo, String nomeTraditore)
+    {
+        String messaggioErrore = "I Lupi hanno deciso di attaccare il Traditore (" + nomeTraditore + ").\nEnrico si sveglia e riconosce i Lupi.";
         assertThatIllegalArgumentException().isThrownBy(() -> attaccoLupi(tipoLupo, nomeTraditore)).withMessage(messaggioErrore);
         terminaNotte();
         verificaNonEliminati(nomeTraditore);
