@@ -14,6 +14,7 @@ import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPar
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.VITTORIA;
 import static alessandro.stamera.wherewolfserver.classi.gestione_partita.Partita.FACTORY;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -84,7 +85,7 @@ public final class TestAngeloCustode
     }
 
     @ParameterizedTest @MethodSource("getEsempiPartitaPersa")
-    public void testSconfittaNienteAmato(Partita partita) { verificaEsitoPartita(partita, SCONFITTA); }
+    public void testSconfitta(Partita partita) { verificaEsitoPartita(partita, SCONFITTA); }
 
     @Test public void testConsigliGioco()
     {
@@ -106,7 +107,47 @@ public final class TestAngeloCustode
 
     private static Stream<Arguments> getEsempiPartitaPersa()
     {
-        return Stream.of(Arguments.of(getEsempioPartitaSenzaAmato()), Arguments.of(getEsempioPartitaViaggio()));
+        return Stream.of
+        (
+            Arguments.of(getEsempioPartitaSenzaAmato()), Arguments.of(getEsempioPartitaViaggio()),
+            Arguments.of(getPartitaSeiGiocatoriViaggiatoreAmatoNonEliminatoSconfitto()), Arguments.of(getPartitaSetteGiocatoriViaggiatoreAmato()),
+            Arguments.of(getPartitaSeiGiocatoriViaggiatoreAmatoEliminatoSconfitto())
+        );
+    }
+
+    private static Partita getPartitaSeiGiocatoriViaggiatoreAmatoNonEliminatoSconfitto()
+    {
+        String nomeViaggiatore = "Buffy";
+        String[][] giocatori =
+        {
+            { nomeViaggiatore, "Viaggiatore" }, { "Oz", "Capo branco" }, { "Spike", "Assassino" }, { "Nathan", "Prete" }, { "Xander", "Guardia" },
+            { "Willow", "Angelo custode" }
+        };
+        Partita partita = new Partita(giocatori);
+        partita.segnalazioneAngeloCustode(nomeViaggiatore);
+        partita.terminaNotte();
+        return partita;
+    }
+
+    private static Partita getPartitaSetteGiocatoriViaggiatoreAmato()
+    {
+        String nomeAssassino = "Spike", tipoLupo = "Capo branco", nomeMedium = "Giles", nomeViaggiatore = "Buffy";
+        String[][] giocatori =
+        {
+            { nomeViaggiatore, "Viaggiatore" }, { "Oz", tipoLupo }, { nomeAssassino, "Assassino" }, { "Nathan", "Prete" }, { "Xander", "Guardia" },
+            { "Willow", "Angelo custode" }, { nomeMedium, "Medium" }
+        };
+        Partita partita = new Partita(giocatori);
+        int numeroVoti = 6;
+        partita.segnalazioneAngeloCustode(nomeViaggiatore);
+        partita.incrementaVoti(nomeAssassino, numeroVoti);
+        partita.terminaVotazioni();
+        partita.incrementaVoti(nomeAssassino, numeroVoti);
+        partita.terminaBallottaggio();
+        partita.attaccoLupi(tipoLupo, nomeMedium);
+        partita.terminaNotte();
+        partita.terminaNotte();
+        return partita;
     }
 
     private static Partita getEsempioPartitaSenzaAmato()
@@ -125,5 +166,23 @@ public final class TestAngeloCustode
     private void verificaStringa(String valore, String soluzione) { assertThat(valore).isEqualTo(soluzione); }
 
     private void verificaFalso(boolean valore) { assertThat(valore).isFalse(); }
+
+    private static Partita getPartitaSeiGiocatoriViaggiatoreAmatoEliminatoSconfitto()
+    {
+        String nomeViaggiatore = "Buffy";
+        String[][] giocatori =
+        {
+            { nomeViaggiatore, "Viaggiatore" }, { "Oz", "Capo branco" }, { "Spike", "Assassino" }, { "Nathan", "Prete" }, { "Xander", "Guardia" },
+            { "Willow", "Angelo custode" }
+        };
+        Partita partita = new Partita(giocatori);
+        partita.segnalazioneAngeloCustode(nomeViaggiatore);
+        String messaggioErrore =
+            "L'attacco dell'amato (Buffy) da parte dell'Assassino (Spike) causa la morte del suo Angelo custode (Willow).\nAvvisa Willow " +
+            "dell'attacco subito.";
+        assertThatIllegalStateException().isThrownBy(() -> partita.attaccoAssassino(nomeViaggiatore)).withMessage(messaggioErrore);
+        partita.terminaNotte();
+        return partita;
+    }
 
 }
