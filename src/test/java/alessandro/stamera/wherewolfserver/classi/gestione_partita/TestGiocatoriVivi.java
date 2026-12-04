@@ -591,7 +591,7 @@ public final class TestGiocatoriVivi
     {
         String nome = "Gervaso";
         aggiungiGiocatore(nome, nomeRuolo);
-        verificaAuraControlloVeggente(nome, NERA);
+        verificaAuraNeraControlloVeggente(nome);
     }
 
     @ParameterizedTest @CsvSource
@@ -606,7 +606,7 @@ public final class TestGiocatoriVivi
         String nome = "Gervaso";
         inizializzaGiocatori(new String[][] { { nome, nomeRuolo }, { "Antonio", "Angelo custode" } });
         segnalazioneAngeloCustode(nome);
-        verificaAuraControlloVeggente(nome, NERA);
+        verificaAuraNeraControlloVeggente(nome);
     }
 
     @Test public void testNumeroCriminali()
