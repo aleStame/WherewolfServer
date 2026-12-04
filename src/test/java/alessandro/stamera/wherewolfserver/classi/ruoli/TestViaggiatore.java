@@ -52,15 +52,15 @@ public final class TestViaggiatore
         return Stream.of
         (
             Arguments.of(getPartitaSeiGiocatoriViaggiatoreNonEliminatoVincitore(), VITTORIA),
-            Arguments.of(getPartitaSeiGiocatoriViaggiatoreAmatoNonEliminatoSconfitto(), SCONFITTA),
-            Arguments.of(getPartitaSetteGiocatori(), VITTORIA), Arguments.of(getPartitaSetteGiocatoriViaggiatoreAmato(), SCONFITTA),
+            Arguments.of(getPartitaSeiGiocatoriViaggiatoreAmatoNonEliminatoVincitore(), VITTORIA),
+            Arguments.of(getPartitaSetteGiocatori(), VITTORIA), Arguments.of(getPartitaSetteGiocatoriViaggiatoreAmato(), VITTORIA),
             Arguments.of(getPartitaSeiGiocatoriViaggiatoreEliminatoSconfitto(), SCONFITTA),
             Arguments.of(getPartitaSeiGiocatoriViaggiatoreEliminatoVincitore(), VITTORIA),
-            Arguments.of(getPartitaSeiGiocatoriViaggiatoreAmatoEliminatoSconfitto(), SCONFITTA)
+            Arguments.of(getPartitaSeiGiocatoriViaggiatoreAmatoEliminatoSconfitto(), VITTORIA)
         );
     }
 
-    private static Partita getPartitaSeiGiocatoriViaggiatoreAmatoNonEliminatoSconfitto()
+    private static Partita getPartitaSeiGiocatoriViaggiatoreAmatoNonEliminatoVincitore()
     {
         String nomeViaggiatore = "Buffy";
         String[][] giocatori =
