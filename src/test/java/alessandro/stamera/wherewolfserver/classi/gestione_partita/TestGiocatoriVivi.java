@@ -594,6 +594,21 @@ public final class TestGiocatoriVivi
         verificaAuraControlloVeggente(nome, NERA);
     }
 
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Assassino", "Bocca di rosa", "Boia", "Capo branco", "Contadino mostro", "Giovane lupo", "Guardia corrotta", "Lupo del branco",
+            "Lupo reietto", "Lupo solitario", "Megera", "Negromante", "Nosferatu", "Peccatore", "Posseduto", "Guardia corrotta"
+        }
+    )
+    public void testAuraOscuraAmato(String nomeRuolo)
+    {
+        String nome = "Gervaso";
+        inizializzaGiocatori(new String[][] { { nome, nomeRuolo }, { "Antonio", "Angelo custode" } });
+        segnalazioneAngeloCustode(nome);
+        verificaAuraControlloVeggente(nome, NERA);
+    }
+
     @Test public void testNumeroCriminali()
     {
         inizializzaGiocatori(new String[][] { { "Claudia", "Assassino" }, { "Pamela", "Capo gilda" } });
