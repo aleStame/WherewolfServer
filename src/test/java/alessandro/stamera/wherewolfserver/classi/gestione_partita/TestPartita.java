@@ -2946,7 +2946,7 @@ public final class TestPartita
     {
         String nome = "Concetta";
         inizializzaPartita(new String[][]{ { nome, nomeRuolo } });
-        assertThat(partita.controlloVeggente(nome)).isEqualTo(NERA);
+        verificaControlloVeggenteAuraOscura(nome);
     }
 
     @ParameterizedTest @CsvSource
@@ -2960,7 +2960,7 @@ public final class TestPartita
     {
         String nome = "Concetta";
         inizializzaPartita(new String[][]{ { nome, nomeRuolo } });
-        assertThat(partita.controlloVeggente(nome)).isEqualTo(NERA);
+        verificaControlloVeggenteAuraOscura(nome);
     }
 
     @Test public void testControlloVeggenteContadinoMostroPrimaNotte()
@@ -4146,6 +4146,11 @@ public final class TestPartita
         inizializzaPartita(new String[][] { { "Alemanno", tipoLupo }, { nomeTraditore, "Traditore" }, { "Ruben", "Angelo custode" } });
         segnalazioneAngeloCustode(nomeTraditore);
         verificaEccezioneAttaccoTraditore(tipoLupo, nomeTraditore);
+    }
+
+    private void verificaControlloVeggenteAuraOscura(String nome)
+    {
+        assertThat(partita.controlloVeggente(nome)).isEqualTo(NERA);
     }
 
     private void verificaEccezioneAttaccoTraditore(String tipoLupo, String nomeTraditore)
