@@ -147,6 +147,7 @@ public final class Partita
             case GIULIETTA_BECCATA -> doppiaEliminazione(nome, getNomeRomeo());
             case ROMEO_BECCATO -> throw new EccezioneAttaccoGiocatoreProtetto(true, nome);
             case EREMITA_BECCATO -> throw new EccezioneRuoloProtetto(tipoLupo, nomeLupo, "Eremita", nome);
+            case TRADITORE_BECCATO -> throw new EccezioneTraditoreColpito(nome);
         }
     }
 

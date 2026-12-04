@@ -4109,7 +4109,7 @@ public final class TestPartita
         String nomeTraditore = "Daphne";
         inizializzaPartita(new String[][] { { "Alemanno", tipoLupo }, { nomeTraditore, "Traditore" } });
         String messaggioErrore = "I Lupi hanno deciso di attaccare il Traditore (Daphne).\nEnrico si sveglia e riconosce i Lupi.";
-        assertThatIllegalArgumentException().isThrownBy(() -> attaccoLupi(tipoLupo, nomeTraditore)).withMessage(nomeTraditore);
+        assertThatIllegalArgumentException().isThrownBy(() -> attaccoLupi(tipoLupo, nomeTraditore)).withMessage(messaggioErrore);
         terminaNotte();
         verificaNonEliminati(nomeTraditore);
     }
