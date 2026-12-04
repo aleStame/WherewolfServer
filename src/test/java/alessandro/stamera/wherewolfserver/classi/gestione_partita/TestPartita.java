@@ -2060,7 +2060,7 @@ public final class TestPartita
         inizializzaPartita(giocatori);
         segnalazioneAngeloCustode(nome);
         attaccoAssassino(nomePosseduto);
-        partita.passaPosseduto(nomeAngelo);
+        passaPosseduto(nomeAngelo);
         verificaFalso(isAmato(nome));
     }
 
@@ -2075,7 +2075,7 @@ public final class TestPartita
         inizializzaPartita(giocatori);
         segnalazioneAngeloCustode(nomeAssassino);
         attaccoLupi(tipoLupo, nomePosseduto);
-        partita.passaPosseduto(nomeAngelo);
+        passaPosseduto(nomeAngelo);
         verificaFalso(isAmato(nomeAssassino));
     }
 
@@ -2218,6 +2218,20 @@ public final class TestPartita
         inizializzaPartita(new String[][] { { nomeLadra, "Ladra" }, { "Giuseppe", "Assassino" }, { nomePosseduto, "Posseduto" } });
         attaccoAssassino(nomePosseduto);
         assertThatIllegalArgumentException().isThrownBy(() -> passaPosseduto(nomeLadra)).withMessage("Impossibile possedere Piera.");
+    }
+
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testPossessioneLadraRiuscita(String tipoLupo)
+    {
+        String nomeLadra = "Piera", nomePosseduto = "Assunta";
+        inizializzaPartita(new String[][] { { nomeLadra, "Ladra" }, { "Giuseppe", tipoLupo }, { nomePosseduto, "Posseduto" } });
+        String messaggioErrore =
+            "Impossible uccidere la Ladra (Piera) perché protetta almeno una volta dalle Creature dell'ombra.\nAvvisa i lupi dell'attacco " +
+            "fallito.";
+        assertThatIllegalArgumentException().isThrownBy(() -> attaccoLupi(tipoLupo, nomeLadra)).withMessage(messaggioErrore);
+        terminaNotte();
+        attaccoLupi(tipoLupo, nomePosseduto);
+        verificaPassaggioPossedutoCorretto(nomeLadra);
     }
 
     @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
