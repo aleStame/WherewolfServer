@@ -2949,6 +2949,20 @@ public final class TestPartita
         assertThat(partita.controlloVeggente(nome)).isEqualTo(NERA);
     }
 
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Assassino", "Bocca di rosa", "Boia", "Capo branco", "Contadino mostro", "Giovane lupo", "Lupo del branco", "Lupo reietto",
+            "Lupo solitario", "Megera", "Negromante", "Nosferatu", "Peccatore", "Posseduto", "Guardia corrotta"
+        }
+    )
+    public void testAuraOscuraAmato(String nomeRuolo)
+    {
+        String nome = "Concetta";
+        inizializzaPartita(new String[][]{ { nome, nomeRuolo } });
+        assertThat(partita.controlloVeggente(nome)).isEqualTo(NERA);
+    }
+
     @Test public void testControlloVeggenteContadinoMostroPrimaNotte()
     {
         String nome = "Concetta";
