@@ -2173,6 +2173,21 @@ public final class TestPartita
         attaccoPossedutoPreteAmato(tipoLupo, nomePosseduto, nomeAngelo, nomePrete);
     }
 
+    @Test public void testPoterePossedutoAmatoPreteStregato()
+    {
+        String nomeAngelo = "Sigismondo", nomePosseduto = "Alessandro", nomePrete = "Michelangelo";
+        String[][] giocatori = new String[][]
+        {
+            { "Elena", "Assassino" }, { nomePosseduto, "Posseduto" }, { nomePrete, "Prete" }, { nomeAngelo, "Angelo custode" },
+            { "Carlo", "Strega" }
+        };
+        inizializzaPartita(giocatori);
+        protezioneStrega(nomePrete);
+        attaccoAssassino(nomePosseduto);
+        String messaggioErrore = "Michelangelo (Prete) è protetto dalla Strega.\nAvvisa il Posseduto (Alessandro) che non può possederlo.";
+        assertThatIllegalStateException().isThrownBy(() -> passaPosseduto(nomePrete)).withMessage(messaggioErrore);
+    }
+
     private static Stream<Arguments> getMessaggiErroreVampirizzazione()
     {
         String[][] argomenti =
