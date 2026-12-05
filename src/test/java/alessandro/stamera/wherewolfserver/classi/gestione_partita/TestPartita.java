@@ -2061,8 +2061,7 @@ public final class TestPartita
         { { "Elena", "Assassino" }, { nomePosseduto, "Posseduto" }, { nomeNuovoPosseduto, nomeRuolo }, { "Giulia", "Giulietta" } };
         inizializzaPartita(giocatori);
         romeizzazione(nomeNuovoPosseduto);
-        attaccoAssassino(nomePosseduto);
-        assertThat(partita.getFazione(nomeNuovoPosseduto)).isNotEqualTo(POSSEDUTO);
+        verificaFallimentoPassaggioPosseduto(nomePosseduto, nomeNuovoPosseduto);
     }
 
     @ParameterizedTest @CsvSource
@@ -2087,8 +2086,7 @@ public final class TestPartita
         inizializzaPartita(giocatori);
         segnalazioneAngeloCustode(nomeNuovoPosseduto);
         romeizzazione(nomeNuovoPosseduto);
-        attaccoAssassino(nomePosseduto);
-        assertThat(partita.getFazione(nomeNuovoPosseduto)).isNotEqualTo(POSSEDUTO);
+        verificaFallimentoPassaggioPosseduto(nomePosseduto, nomeNuovoPosseduto);
     }
 
     @ParameterizedTest @CsvSource
@@ -4801,5 +4799,11 @@ public final class TestPartita
     private void segnalazioneInquisitore(String nome) { partita.segnalazioneInquisitore(nome); }
 
     private void verificaAura(Aura aura, Aura risultato) { assertThat(aura).isEqualTo(risultato); }
+
+    private void verificaFallimentoPassaggioPosseduto(String nomePosseduto, String nomeNuovoPosseduto)
+    {
+        attaccoAssassino(nomePosseduto);
+        assertThat(partita.getFazione(nomeNuovoPosseduto)).isNotEqualTo(POSSEDUTO);
+    }
 
 }
