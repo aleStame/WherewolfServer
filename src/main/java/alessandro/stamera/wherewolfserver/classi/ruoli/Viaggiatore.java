@@ -39,7 +39,7 @@ public final class Viaggiatore extends Ruolo
     private EsitoPartita getEsitoViaggio(Partita partita)
     {
         EsitoPartita esito = SCONFITTA;
-        if(partita.isViaggioPartito()) esito = VITTORIA;
+        if(partita.isViaggioPartito() && !partita.isViaggiatoreAmato()) esito = VITTORIA;
         return esito;
     }
 

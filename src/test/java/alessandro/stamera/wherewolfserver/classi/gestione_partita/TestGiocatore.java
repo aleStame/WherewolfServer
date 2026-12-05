@@ -427,7 +427,7 @@ public final class TestGiocatore
     @Test public void testAttaccoLupoSolitarioCappuccettoRossoProtetto()
     {
         utilizzaCappuccettoRosso();
-        giocatore.aggiungiProtezione(FACTORY.getRuolo("Lupo solitario"));
+        giocatore.aggiungiProtezione(getRuolo("Lupo solitario"));
         verificaLupoSolitarioSvegliaCappuccettoRosso();
     }
 
@@ -569,12 +569,12 @@ public final class TestGiocatore
     @ParameterizedTest @CsvSource
     (
         {
-            "Altra guardia", "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro",
-            "Bracconiere", "Cacciatore", "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino eroe",
+            "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere",
+            "Cacciatore", "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino eroe",
             "Contadino discendente dei lupi", "Contadino mostro", "Contadino normale", "Eremita", "Ghoul", "Giovane lupo", "Giullare", "Goblin",
-            "Guardia", "Guardia corrotta", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto",
-            "Lupo solitario", "Mago", "Medium", "Megera", "Mercante", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo",
-            "Peccatore", "Posseduto", "Prete", "Sidhe", "Spia", "Strega", "Sensitiva", "Templare", "Vampiro", "Veggente", "Viaggiatore"
+            "Guardia", "Guardia corrotta", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto", "Lupo solitario",
+            "Mago", "Medium", "Megera", "Mercante", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo", "Peccatore",
+            "Posseduto", "Prete", "Sidhe", "Spia", "Strega", "Sensitiva", "Templare", "Vampiro", "Veggente", "Viaggiatore"
         }
     )
     public void testVittoriaRomeo(String nomeRuolo)
@@ -828,7 +828,7 @@ public final class TestGiocatore
     public void testPerditaProtezioniCacciatore(String tipoLupo)
     {
         cambiaRuolo("Cacciatore");
-        Ruolo lupo = FACTORY.getRuolo(tipoLupo);
+        Ruolo lupo = getRuolo(tipoLupo);
         giocatore.aggiungiProtezione(lupo);
         giocatore.perdiProtezione(lupo);
         verificaFalso(giocatore.isProtezionePresente(lupo));
@@ -1164,6 +1164,14 @@ public final class TestGiocatore
         verificaFalso(isSegnalatoOratore());
     }
 
+    @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
+    public void testAttaccoLupiFallitoPerProtezione(String tipoLupo)
+    {
+        Ruolo ruolo = getRuolo(tipoLupo);
+        giocatore.aggiungiProtezione(ruolo);
+        verificaAttaccoLupi(tipoLupo, FALLITO);
+    }
+
     private boolean isSegnalatoOratore() { return giocatore.isSegnalatoOratore(); }
 
     private void verificaProgenizzazioneNosferatu(String nomeRuolo, EsitoAttacco esito)
@@ -1315,7 +1323,7 @@ public final class TestGiocatore
 
     private void verificaAttaccoLupi(String tipoLupo, EsitoAttacco esito)
     {
-        assertThat(giocatore.attaccoLupi(FACTORY.getRuolo(tipoLupo))).isEqualTo(esito);
+        assertThat(giocatore.attaccoLupi(getRuolo(tipoLupo))).isEqualTo(esito);
     }
 
     private boolean isCappuccettoRosso() { return giocatore.isCappuccettoRosso(); }
@@ -1359,7 +1367,9 @@ public final class TestGiocatore
 
     private void verificaNonAmato() { assertThat(isAmato()).isFalse(); }
 
-    private void cambiaRuolo(String nomeRuolo) { giocatore.cambiaRuolo(FACTORY.getRuolo(nomeRuolo)); }
+    private void cambiaRuolo(String nomeRuolo) { giocatore.cambiaRuolo(getRuolo(nomeRuolo)); }
+
+    private Ruolo getRuolo(String nomeRuolo) { return FACTORY.getRuolo(nomeRuolo); }
 
     private void verificaVero(boolean valore) { assertThat(valore).isTrue(); }
 

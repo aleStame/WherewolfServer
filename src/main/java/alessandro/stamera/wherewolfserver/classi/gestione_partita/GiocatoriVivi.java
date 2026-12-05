@@ -26,7 +26,11 @@ public final class GiocatoriVivi extends Giocatori
         return ballottaggio;
     }
 
-    public void segnalazioneAngeloCustode(String nome) { getGiocatore(nome).protezioneAngeloCustode(); }
+    public void segnalazioneAngeloCustode(String nome)
+    {
+        getGiocatore(nome).protezioneAngeloCustode();
+        aggiungiProtezioneCreatureOmbra(nome);
+    }
 
     public EsitoAttacco attaccoAssassino(String nome)
     {
@@ -44,7 +48,9 @@ public final class GiocatoriVivi extends Giocatori
             case RIUSCITO -> esito = gestioneAttaccoRiuscito(attaccante, nome);
             case ANGELO_CUSTODE_MORTO -> esito = gestioneAttaccoAngeloCustode(nome, attaccante);
             case FALLITO -> esito = gestioneFallimentoAttacco(attaccante, nome);
-            case ULTIMO_LUPO_UCCIDE_CAPPUCCETTO_ROSSO -> { if(isProtezioneAngeloCustodeAttiva(nome)) esito = ULTIMO_LUPO_SVEGLIA_CAPPUCCETTO_ROSSO; }
+            case LADRA_BECCATA -> { if(!isRomeo(nome) && !isAmato(nome) && !isStregato(nome)) perdiProtezioni(nome); }
+            case ULTIMO_LUPO_UCCIDE_CAPPUCCETTO_ROSSO ->
+                { if(isProtezioneAngeloCustodeAttiva(nome)) esito = ULTIMO_LUPO_SVEGLIA_CAPPUCCETTO_ROSSO; }
             case ULTIMO_LUPO_SVEGLIA_CAPPUCCETTO_ROSSO ->
                 { if(isProtezioneAngeloCustodeNonAttiva(nome)) esito = ULTIMO_LUPO_UCCIDE_CAPPUCCETTO_ROSSO; }
         }
@@ -63,9 +69,17 @@ public final class GiocatoriVivi extends Giocatori
     public EsitoAttacco attaccoVampiro(String nome)
     {
         EsitoAttacco esito = vampirizzazioneRuolo(nome);
-        if(esito == MORTO && isGhoulPresente()) esito = GHOUL_MORTO;
+        if(esito == MORTO) esito = getEsitoAttaccoControCacciatoreVampiri(nome);
         gestisciResetAmato(nome, esito);
         if(esito == GIULIETTA_BECCATA) getGiocatore(getNomeRomeo()).annullaRomeizzazione();
+        return esito;
+    }
+
+    private EsitoAttacco getEsitoAttaccoControCacciatoreVampiri(String nomeVittima)
+    {
+        EsitoAttacco esito = MORTO;
+        if(isGhoulPresente()) esito = GHOUL_MORTO;
+        else if(isCacciatoreDiVampiri(nomeVittima) && isAngeloCustodePresente() && isAmato(getNomeVampiro())) esito = ANGELO_CUSTODE_MORTO;
         return esito;
     }
 
@@ -403,8 +417,7 @@ public final class GiocatoriVivi extends Giocatori
     private EsitoAttacco gestioneFallimentoAttacco(Ruolo attaccante, String nome)
     {
         EsitoAttacco esito = FALLITO;
-        if(isLadra(nome)) perdiProtezioni(nome);
-        else if(isCappuccettoRossoDaSvegliare(attaccante, nome)) esito = ULTIMO_LUPO_SVEGLIA_CAPPUCCETTO_ROSSO;
+        if(isCappuccettoRossoDaSvegliare(attaccante, nome)) esito = ULTIMO_LUPO_SVEGLIA_CAPPUCCETTO_ROSSO;
         return esito;
     }
 
@@ -692,8 +705,6 @@ public final class GiocatoriVivi extends Giocatori
     }
 
     private boolean isCacciatoreDiVampiri(int posizione) { return isCacciatoreDiVampiri(getNomeGiocatore(posizione)); }
-
-    private boolean isCacciatoreDiVampiri(String nome) { return getGiocatore(nome).isCacciatoreDiVampiri(); }
 
     private int getPosizioneVampiro()
     {

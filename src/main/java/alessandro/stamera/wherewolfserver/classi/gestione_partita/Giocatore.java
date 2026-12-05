@@ -19,7 +19,7 @@ public final class Giocatore
     private final Tratti tratti;
 
     private boolean amato, segnalatoAzzeccagarbugli, segnalatoInquisitore, romeo, stregato, lupoExNonna, segnalatoBoia, segnalatoBorgomastro;
-    private boolean segnalatoOratore;
+    private boolean segnalatoOratore, primoAttaccoLadraAvvenuto;
 
     private Ruolo ruolo;
 
@@ -38,6 +38,7 @@ public final class Giocatore
         setLupoExNonna(false);
         segnalatoBoia = false;
         annullaSegnalazioneOratore();
+        primoAttaccoLadraAvvenuto = false;
     }
 
     public void incrementaVoti(int numeroVoti) { setNumeroVoti(getNumeroVoti() + numeroVoti); }
@@ -95,7 +96,7 @@ public final class Giocatore
     public EsitoAttacco progenizzazioneNosferatu()
     {
         EsitoAttacco esito = ruolo.attaccoNosferatu();
-        if(tratti.isProtezioneNosferatuPresente()) esito = getEsitoFallimentoAttacco();
+        if(tratti.isProtezioneNosferatuPresente() && !isAmato()) esito = getEsitoFallimentoAttacco();
         if(esito == RIUSCITO) nosferatizzazione();
         return esito;
     }
@@ -159,7 +160,8 @@ public final class Giocatore
     public EsitoAttacco attaccoLupi(Ruolo lupo)
     {
         EsitoAttacco esito = ruolo.attaccoLupi(lupo);
-        if(isProtezioneAngeloCustodeNonBucata() || isGiocatoreProtetto(lupo)) esito = gestioneAttaccoVittimaProtetta();
+        if(esito != ULTIMO_LUPO_UCCIDE_CAPPUCCETTO_ROSSO && esito != TRADITORE_BECCATO && isGiocatoreProtetto(lupo))
+            esito = gestioneAttaccoVittimaProtetta();
         esito = verificaEsitoAttaccoLupi(lupo, esito);
         return esito;
     }
@@ -171,7 +173,18 @@ public final class Giocatore
     private EsitoAttacco gestioneAttaccoVittimaProtetta()
     {
         EsitoAttacco esito = FALLITO;
-        if(isAmato()) esito = ANGELO_CUSTODE_MORTO;
+        if(!isEremita())
+        {
+            if(isLadra() && !primoAttaccoLadraAvvenuto)
+            {
+                primoAttaccoLadraAvvenuto = true;
+                esito = LADRA_BECCATA;
+            }
+            else if(isRomeo()) esito = ROMEO_BECCATO;
+            else if(isContadinoLupo()) esito = CONTADINO_LUPO_BECCATO;
+            else if(isStregato()) esito = STREGATO_BECCATO;
+            else if(isAmato()) esito = ANGELO_CUSTODE_MORTO;
+        }
         return esito;
     }
 
@@ -306,8 +319,9 @@ public final class Giocatore
     private EsitoPartita getEsitoPartitaAmanti(Partita partita)
     {
         EsitoPartita esito;
-        if(partita.isRomeoPresente() && partita.isGiuliettaPresente()) esito = getEsitoPartitaRomeoGiulietta(partita);
-        else esito = SCONFITTA;
+        if(partita.isAngeloCustodePresente() && partita.isAmatoVivo()) esito = VITTORIA;
+        else if(partita.isRomeoPresente() && partita.isGiuliettaPresente()) esito = getEsitoPartitaRomeoGiulietta(partita);
+        else esito = ruolo.getEsitoPartita(partita);
         return esito;
     }
 
@@ -336,7 +350,7 @@ public final class Giocatore
     {
         if(isRomeo()) esito = ROMEO_BECCATO;
         else if(isStregato()) esito = STREGATO_BECCATO;
-        else if(isNonMorto()) esito = RIUSCITO;
+        else if(isNonMorto() || isAmato()) esito = RIUSCITO;
         else if(isLadra()) esito = LADRA_BECCATA;
         return esito;
     }
@@ -363,7 +377,8 @@ public final class Giocatore
     private EsitoPartita getPartitaRomeo(Partita partita)
     {
         EsitoPartita esito = SCONFITTA;
-        if(partita.isGiuliettaPresente()) esito = VITTORIA;
+        if(isAngeloCustode()) esito = getEsitoPartitaFazioniRimaste(partita);
+        else if(partita.isGiuliettaPresente()) esito = VITTORIA;
         return esito;
     }
 
@@ -408,11 +423,6 @@ public final class Giocatore
     private boolean isGiocatoreAuraNera() { return isMaledetto() || isGiocatoreLupizzato(); }
 
     private void setRomeo(boolean romeo) { this.romeo = romeo; }
-
-    private boolean isProtezioneAngeloCustodeNonBucata()
-    {
-        return !ruolo.isContadinoLupo() && !isCappuccettoRosso() && isAmato();
-    }
 
     private boolean isGiocatoreLupizzato() { return isFazione(LUPO_BRANCO) || isFazione(LUPO_SOLITARIO); }
 

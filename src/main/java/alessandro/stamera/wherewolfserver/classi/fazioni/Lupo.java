@@ -4,6 +4,7 @@ import alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoAttacco;
 import alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita;
 import alessandro.stamera.wherewolfserver.classi.gestione_partita.Partita;
 import alessandro.stamera.wherewolfserver.classi.ruoli.classi_generiche.CreatureOmbra;
+import alessandro.stamera.wherewolfserver.classi.ruoli.classi_generiche.Ruolo;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.NERA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoAttacco.*;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.*;
@@ -34,6 +35,13 @@ public class Lupo extends CreatureOmbra
     @Override public EsitoAttacco attaccoNosferatu() { return MORTO; }
 
     @Override public EsitoAttacco gildata() { return MORTO; }
+
+    @Override public EsitoAttacco attaccoLupi(Ruolo attaccante)
+    {
+        EsitoAttacco esito = FALLITO;
+        if(attaccante.equals(this)) esito = RIUSCITO;
+        return esito;
+    }
 
     private boolean isPresentiSoloLupiConSenzaFazione(Partita partita)
     {

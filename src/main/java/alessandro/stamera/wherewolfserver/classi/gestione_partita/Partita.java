@@ -135,9 +135,10 @@ public final class Partita
         String nomeLupo = getNomeGiocatoreLupo(tipoLupo);
         switch(attaccoLupi(getGiocatore(nomeLupo).getRuolo(), nome))
         {
+            case LADRA_BECCATA -> throw new EccezioneRuoloProtetto("Ladra", nome);
             case RIUSCITO, TROVATO_POSSEDUTO -> uccisioneGiocatore(nome);
             case MORTO -> doppiaEliminazione(nomeLupo, nome);
-            case FALLITO -> nessunaEliminazione(nomeLupo, nome);
+            case FALLITO, STREGATO_BECCATO -> nessunaEliminazione(nomeLupo, nome);
             case NONNA_BECCATA -> lupizzazioneNonna(nome, nomeLupo, tipoLupo);
             case CONTADINO_LUPO_BECCATO -> throw new EccezioneContadinoLupo(nome, getFazione(nomeLupo).toString());
             case ANGELO_CUSTODE_MORTO -> eccezioneMorteAngeloCustode(tipoLupo, nome, nomeLupo);
@@ -146,6 +147,7 @@ public final class Partita
             case GIULIETTA_BECCATA -> doppiaEliminazione(nome, getNomeRomeo());
             case ROMEO_BECCATO -> throw new EccezioneAttaccoGiocatoreProtetto(true, nome);
             case EREMITA_BECCATO -> throw new EccezioneRuoloProtetto(tipoLupo, nomeLupo, "Eremita", nome);
+            case TRADITORE_BECCATO -> throw new EccezioneTraditoreColpito(nome);
         }
     }
 
@@ -219,6 +221,7 @@ public final class Partita
             case TROVATO_POSSEDUTO -> gestionePosseduto(nome, nomeNosferatu);
             case ROMEO_BECCATO -> throw new EccezioneProgenizzazioneGiocatoreProtetto(nome, "Giulietta", nomeNosferatu);
             case STREGATO_BECCATO -> throw new EccezioneProgenizzazioneGiocatoreProtetto(nome, "Strega", nomeNosferatu);
+            case ANGELO_CUSTODE_MORTO -> morteAngeloCustodeDopoProgenizzazione(nome, "Nosferatu", nomeNosferatu);
         }
     }
 
@@ -413,7 +416,7 @@ public final class Partita
     {
         eliminazioneAngeloCustode();
         String nomeRuolo = getNomeRuolo(nome), nomeAngelo = mortiNotte.getNomeAngeloCustode();
-        if(nomeRuolo.equals(tipoLupo)) throw new EccezioneAttaccoAmato(nomeLupo, nomeAngelo);
+        if(nomeRuolo.equals(tipoLupo)) throw new EccezioneAttaccoAmato(tipoLupo, nomeLupo, nomeAngelo);
         else throw new EccezioneAttaccoAmato(tipoLupo, nomeLupo, nomeRuolo, nome, nomeAngelo);
     }
 
@@ -432,7 +435,12 @@ public final class Partita
     private EsitoAttacco attaccoNosferatu(String nomeVittima)
     {
         EsitoAttacco esito = mortiNotte.progenizzazioneNosferatu(nomeVittima);
-        if(esito == MORTO && isGhoulPresente()) esito = GHOUL_MORTO;
+        if(esito == MORTO)
+        {
+            if(isGhoulPresente()) esito = GHOUL_MORTO;
+            else if(mortiNotte.isCacciatoreDiVampiri(nomeVittima) && isAngeloCustodePresente() && isAmato(getNomeNosferatu()))
+                esito = ANGELO_CUSTODE_MORTO;
+        }
         return esito;
     }
 
@@ -455,7 +463,6 @@ public final class Partita
     private void gestisciEccezioniCacciatoreNonProtetto(String nomeLupo, String nome)
     {
         if(isPotereBracconiereUtilizzato()) gestisciPotereBracconiere(nome);
-        else if(vivi.isLadra(nome)) throw new EccezioneRuoloProtetto("Ladra", nome);
         else if(vivi.isCacciatore(nome)) gestisciEccezioneCacciatore(nomeLupo, nome);
         else if(vivi.isLupo(nome)) throw new EccezioneRuoloProtetto(getNomeRuolo(nomeLupo), nomeLupo, getNomeRuolo(nome), nome);
         else if(vivi.isCappuccettoRosso(nome)) throw new EccezioneCappuccettoRossoNonna(vivi.getNomeNonna(), vivi.getNomeCappuccettoRosso());
@@ -583,6 +590,7 @@ public final class Partita
             case TROVATO_POSSEDUTO -> gestionePosseduto(nome, nomeVampiro);
             case GHOUL_MORTO -> gestioneMorteGhoul(nome, nomeVampiro);
             case GIULIETTA_BECCATA -> vampirizzazioneGiulietta(nomeRomeo);
+            case ANGELO_CUSTODE_MORTO -> morteAngeloCustodeDopoProgenizzazione(nome, "Vampiro", nomeVampiro);
         }
     }
 
@@ -662,6 +670,18 @@ public final class Partita
     public boolean isNosferatuSconfitto() { return isNosferatuAssente() && isProgenieNosferatuAssenti(); }
 
     public boolean isGiullareVincitore() { return giullareEliminato; }
+
+    public boolean isAmantiPresenti() { return isGiuliettaPresente() || isAngeloCustodePresente() || isAmatoVivo(); }
+
+    private void morteAngeloCustodeDopoProgenizzazione(String nome, String nomeRuoloProgenizzatore, String nomeProgenizzatore)
+    {
+        String nomeAngeloCustode = getNomeAngeloCustodeVivo();
+        eliminazioneAngeloCustode();
+        throw new EccezioneMorteProgenizzatoreConAngeloCustode
+        (
+            getNomeRuolo(nome), nome, nomeAngeloCustode, nomeRuoloProgenizzatore, nomeProgenizzatore
+        );
+    }
 
     private void vampirizzazioneGiulietta(String nomeRomeo)
     {
