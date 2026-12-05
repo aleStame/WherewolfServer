@@ -2108,8 +2108,34 @@ public final class TestPartita
         inizializzaPartita(giocatori);
         segnalazioneAngeloCustode(nome);
         attaccoAssassino(nomePosseduto);
-        passaPosseduto(nomeAngelo);
-        verificaFalso(isAmato(nome));
+        verificaPassaggioPossedutoCorretto(nome);
+        verificaVero(isAmato(nome));
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere", "Cacciatore",
+            "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino eroe", "Contadino discendente dei lupi",
+            "Contadino normale", "Eremita", "Ghoul", "Giovane lupo", "Giulietta", "Giullare", "Goblin", "Guardia", "Guardia corrotta",
+            "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto", "Lupo solitario", "Mago", "Medium", "Megera",
+            "Mercante", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo", "Peccatore", "Prete", "Sidhe", "Spia",
+            "Sensitiva", "Templare", "Vampiro"
+        }
+    )
+    public void testPoterePossedutoAngeloCustodeStregato(String nomeRuolo)
+    {
+        String nomeAngelo = "Noe", nome = "Banner", nomePosseduto = "Damiano";
+        String[][] giocatori = new String[][]
+        {
+            { nomeAngelo, "Angelo custode" }, { "Ely", "Assassino" }, { nome, nomeRuolo }, { nomePosseduto, "Posseduto" },
+            { "Massimo", "Strega" }
+        };
+        inizializzaPartita(giocatori);
+        segnalazioneAngeloCustode(nome);
+        protezioneStrega(nome);
+        verificaFallimentoPassaggioPosseduto(nomePosseduto, nome);
+        verificaVero(isAmato(nome));
     }
 
     @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
