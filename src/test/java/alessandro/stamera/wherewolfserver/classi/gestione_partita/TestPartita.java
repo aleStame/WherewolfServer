@@ -2188,6 +2188,20 @@ public final class TestPartita
         assertThatIllegalStateException().isThrownBy(() -> passaPosseduto(nomePrete)).withMessage(messaggioErrore);
     }
 
+    @Test public void testPoterePossedutoAmatoPreteRomeo()
+    {
+        String nomeAngelo = "Sigismondo", nomePosseduto = "Alessandro", nomePrete = "Michelangelo";
+        String[][] giocatori = new String[][]
+        {
+            { "Elena", "Assassino" }, { nomePosseduto, "Posseduto" }, { nomePrete, "Prete" }, { nomeAngelo, "Giulietta" }, { "Carlo", "Strega" }
+        };
+        inizializzaPartita(giocatori);
+        romeizzazione(nomePrete);
+        attaccoAssassino(nomePosseduto);
+        String messaggioErrore = "Michelangelo (Prete) è Romeo.\nAvvisa il Posseduto (Alessandro) che non può possederlo.";
+        assertThatIllegalStateException().isThrownBy(() -> passaPosseduto(nomePrete)).withMessage(messaggioErrore);
+    }
+
     private static Stream<Arguments> getMessaggiErroreVampirizzazione()
     {
         String[][] argomenti =
