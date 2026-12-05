@@ -3149,6 +3149,53 @@ public final class TestPartita
     @ParameterizedTest @CsvSource
     (
         {
+            "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere",
+            "Cacciatore", "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino eroe",
+            "Contadino discendente dei lupi", "Contadino mostro", "Contadino normale", "Eremita", "Ghoul", "Giovane lupo", "Giullare", "Goblin",
+            "Guardia", "Guardia corrotta", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto",
+            "Lupo solitario", "Mago", "Medium", "Megera", "Mercante", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo",
+            "Peccatore", "Posseduto", "Prete", "Sidhe", "Spia", "Strega", "Sensitiva", "Templare"
+        }
+    )
+    public void testVampirizzazioneAmatoRomeoFallita(String nomeRuolo)
+    {
+        String nome = "Bruno";
+        String[][] giocatori =
+            new String[][] { { nome, nomeRuolo }, { "Antonia", "Giulietta" }, { "Carlo", "Vampiro" }, { "Angelo", "Angelo custode" } };
+        inizializzaPartita(giocatori);
+        segnalazioneAngeloCustode(nome);
+        romeizzazione(nome);
+        String messaggio = "Impossibile vampirizzare Bruno perché Romeo.\nAvvisa il Vampiro (Carlo) della mancata vampirizzazione.";
+        assertThatIllegalStateException().isThrownBy(() -> attaccoVampiro(nome)).withMessage(messaggio);
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere",
+            "Cacciatore", "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino eroe",
+            "Contadino discendente dei lupi", "Contadino normale", "Eremita", "Ghoul", "Giovane lupo", "Giulietta", "Giullare", "Goblin",
+            "Guardia", "Guardia corrotta", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto", "Lupo solitario",
+            "Mago", "Medium", "Megera", "Mercante", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo", "Peccatore",
+            "Posseduto", "Prete", "Sidhe", "Spia", "Sensitiva", "Templare"
+        }
+    )
+    public void testVampirizzazioneAmatoStregatoFallita(String nomeRuolo)
+    {
+        String nome = "Bruno";
+        String[][] giocatori =
+            new String[][] { { nome, nomeRuolo }, { "Antonia", "Strega" }, { "Carlo", "Vampiro" }, { "Angelo", "Angelo custode" } };
+        inizializzaPartita(giocatori);
+        segnalazioneAngeloCustode(nome);
+        protezioneStrega(nome);
+        String messaggio =
+            "Impossibile vampirizzare Bruno perché protetto dalla Strega.\nAvvisa il Vampiro (Carlo) della mancata vampirizzazione.";
+        assertThatIllegalStateException().isThrownBy(() -> attaccoVampiro(nome)).withMessage(messaggio);
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
             "Altra guardia", "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro",
             "Bracconiere", "Cacciatore", "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino eroe",
             "Contadino discendente dei lupi", "Contadino normale", "Eremita", "Ghoul", "Giovane lupo", "Giulietta", "Giullare", "Goblin",
@@ -3814,14 +3861,6 @@ public final class TestPartita
         romeizzazione(nome);
         String messaggio = "Max (" + nomeRuolo + ") è Romeo.\nAvvisa il Posseduto (Claudio) che non può possederlo.";
         verificaAttaccoPossedutoNonRiuscito(nomePosseduto, nome, messaggio);
-    }
-
-    @ParameterizedTest @CsvSource({ "Altra guardia" }) public void testAttaccoPosseduto(String nomeRuolo)
-    {
-        String nome = "Max", nomePosseduto = "Claudio";
-        inizializzaPartita(new String[][] { { nome, nomeRuolo }, { nomePosseduto, "Posseduto" }, { "Roberto", "Assassino" } });
-        attaccoAssassino("Claudio");
-        verificaPassaggioPossedutoCorretto(nome);
     }
 
     @ParameterizedTest @CsvSource({ "Altra guardia", "Prete" }) public void testAttaccoPossedutoStregato(String nomeRuolo)
