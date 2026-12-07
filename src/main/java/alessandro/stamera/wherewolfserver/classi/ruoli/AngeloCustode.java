@@ -33,7 +33,7 @@ public final class AngeloCustode extends Amanti
     @Override public EsitoPartita getEsitoPartita(Partita partita)
     {
         EsitoPartita esito = super.getEsitoPartita(partita);
-        if(esito == VITTORIA) esito = valutaPartitaNonFinita(partita);
+        if(esito != SCONFITTA) esito = valutaPartitaNonFinita(partita);
         return esito;
     }
 

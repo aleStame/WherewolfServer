@@ -52,6 +52,10 @@ public final class TestAmanti
 
     @Test public void testCreaturaOmbra() { verificaFalso(ruolo.isCreaturaOmbra()); }
 
+    @Test public void testSenzaFazione() { verificaFalso(ruolo.isSenzaFazione()); }
+
+    @Test public void testNegromante() { verificaFalso(ruolo.isNegromante()); }
+
     private void verificaAuraBianca(Aura aura) { assertThat(aura).isEqualTo(BIANCA); }
 
     private void verificaFalso(boolean valore) { assertThat(valore).isFalse(); }

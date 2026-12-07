@@ -15,6 +15,7 @@ import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPar
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.VITTORIA;
 import static alessandro.stamera.wherewolfserver.classi.gestione_partita.Partita.FACTORY;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 
 public final class TestViaggiatore
 {
@@ -51,9 +52,26 @@ public final class TestViaggiatore
         return Stream.of
         (
             Arguments.of(getPartitaSeiGiocatoriViaggiatoreNonEliminatoVincitore(), VITTORIA),
-            Arguments.of(getPartitaSetteGiocatori(), VITTORIA), Arguments.of(getPartitaSeiGiocatoriViaggiatoreEliminatoSconfitto(), SCONFITTA),
-            Arguments.of(getPartitaSeiGiocatoriViaggiatoreEliminatoVincitore(), VITTORIA)
+            Arguments.of(getPartitaSeiGiocatoriViaggiatoreAmatoNonEliminatoVincitore(), VITTORIA),
+            Arguments.of(getPartitaSetteGiocatori(), VITTORIA), Arguments.of(getPartitaSetteGiocatoriViaggiatoreAmato(), VITTORIA),
+            Arguments.of(getPartitaSeiGiocatoriViaggiatoreEliminatoSconfitto(), SCONFITTA),
+            Arguments.of(getPartitaSeiGiocatoriViaggiatoreEliminatoVincitore(), VITTORIA),
+            Arguments.of(getPartitaSeiGiocatoriViaggiatoreAmatoEliminatoSconfitto(), VITTORIA)
         );
+    }
+
+    private static Partita getPartitaSeiGiocatoriViaggiatoreAmatoNonEliminatoVincitore()
+    {
+        String nomeViaggiatore = "Buffy";
+        String[][] giocatori =
+        {
+            { nomeViaggiatore, "Viaggiatore" }, { "Oz", "Capo branco" }, { "Spike", "Assassino" }, { "Nathan", "Prete" }, { "Xander", "Guardia" },
+            { "Willow", "Angelo custode" }
+        };
+        Partita partita = new Partita(giocatori);
+        partita.segnalazioneAngeloCustode(nomeViaggiatore);
+        partita.terminaNotte();
+        return partita;
     }
 
     private static Partita getPartitaSeiGiocatoriViaggiatoreNonEliminatoVincitore()
@@ -78,6 +96,27 @@ public final class TestViaggiatore
         };
         Partita partita = new Partita(giocatori);
         int numeroVoti = 6;
+        partita.incrementaVoti(nomeAssassino, numeroVoti);
+        partita.terminaVotazioni();
+        partita.incrementaVoti(nomeAssassino, numeroVoti);
+        partita.terminaBallottaggio();
+        partita.attaccoLupi(tipoLupo, nomeMedium);
+        partita.terminaNotte();
+        partita.terminaNotte();
+        return partita;
+    }
+
+    private static Partita getPartitaSetteGiocatoriViaggiatoreAmato()
+    {
+        String nomeAssassino = "Spike", tipoLupo = "Capo branco", nomeMedium = "Giles", nomeViaggiatore = "Buffy";
+        String[][] giocatori =
+        {
+            { nomeViaggiatore, "Viaggiatore" }, { "Oz", tipoLupo }, { nomeAssassino, "Assassino" }, { "Nathan", "Prete" }, { "Xander", "Guardia" },
+            { "Willow", "Angelo custode" }, { nomeMedium, "Medium" }
+        };
+        Partita partita = new Partita(giocatori);
+        int numeroVoti = 6;
+        partita.segnalazioneAngeloCustode(nomeViaggiatore);
         partita.incrementaVoti(nomeAssassino, numeroVoti);
         partita.terminaVotazioni();
         partita.incrementaVoti(nomeAssassino, numeroVoti);
@@ -113,6 +152,24 @@ public final class TestViaggiatore
         Partita partita = new Partita(giocatori);
         partita.attaccoAssassino(nomeViaggiatore);
         partita.guarisci(nomeViaggiatore);
+        partita.terminaNotte();
+        return partita;
+    }
+
+    private static Partita getPartitaSeiGiocatoriViaggiatoreAmatoEliminatoSconfitto()
+    {
+        String nomeViaggiatore = "Buffy";
+        String[][] giocatori =
+        {
+            { nomeViaggiatore, "Viaggiatore" }, { "Oz", "Capo branco" }, { "Spike", "Assassino" }, { "Nathan", "Prete" }, { "Xander", "Guardia" },
+            { "Willow", "Angelo custode" }
+        };
+        Partita partita = new Partita(giocatori);
+        partita.segnalazioneAngeloCustode(nomeViaggiatore);
+        String messaggioErrore =
+            "L'attacco dell'amato (Buffy) da parte dell'Assassino (Spike) causa la morte del suo Angelo custode (Willow).\nAvvisa Willow " +
+            "dell'attacco subito.";
+        assertThatIllegalStateException().isThrownBy(() -> partita.attaccoAssassino(nomeViaggiatore)).withMessage(messaggioErrore);
         partita.terminaNotte();
         return partita;
     }

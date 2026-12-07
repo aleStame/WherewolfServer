@@ -5,9 +5,9 @@ public final class EccezioneAttaccoAmato extends IllegalStateException
 
     private final String tipoLupo, nomeLupo, ruoloAmato, nomeAmato, nomeAngeloCustode;
 
-    public EccezioneAttaccoAmato(String nomeLupo, String nomeAngeloCustode)
+    public EccezioneAttaccoAmato(String tipoLupo, String nomeLupo, String nomeAngeloCustode)
     {
-        this("Capo branco", nomeLupo, "Capo branco", nomeLupo, nomeAngeloCustode);
+        this(tipoLupo, nomeLupo, tipoLupo, nomeLupo, nomeAngeloCustode);
     }
 
     public EccezioneAttaccoAmato
@@ -34,7 +34,7 @@ public final class EccezioneAttaccoAmato extends IllegalStateException
     private String getMessaggioSuicidio()
     {
         return
-            "Il Capo branco amato (" + nomeAmato + ") non può suicidarsi.\nAvvisa l'Angelo custode (" + nomeAngeloCustode + ") della sua morte.";
+            "Il " + tipoLupo + " amato (" + nomeAmato + ") non può suicidarsi.\nAvvisa l'Angelo custode (" + nomeAngeloCustode + ") della sua morte.";
     }
 
     private String getMessaggioAttaccoNormale()

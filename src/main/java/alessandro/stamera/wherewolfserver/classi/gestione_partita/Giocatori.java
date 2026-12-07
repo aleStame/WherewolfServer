@@ -111,6 +111,8 @@ public class Giocatori
         return cercaGiocatore(ruolo -> ruolo.getValue().isVampiro()).isPresent();
     }
 
+    public boolean isCacciatoreDiVampiri(String nome) { return getGiocatore(nome).isCacciatoreDiVampiri(); }
+
     private String getNomeTipoContadino(String nomeGiocatore)
     {
         String risultato = "Contadino normale";
