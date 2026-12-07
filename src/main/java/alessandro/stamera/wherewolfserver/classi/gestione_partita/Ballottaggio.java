@@ -24,9 +24,8 @@ public final class Ballottaggio extends Giocatori
 
     public void segnalazioneBoia(String nome)
     {
-        Giocatore giocatore = getGiocatore(nome);
-        giocatore.segnalazioneBoia();
-        if(giocatore.isSegnalatoBoia()) annullaVotiBoia(nome);
+        getGiocatore(nome).segnalazioneBoia();
+        if(isSegnalatoBoia(nome)) annullaVotiBoia(nome);
     }
 
     public String getNomeGiocatorePerdente()
@@ -49,6 +48,8 @@ public final class Ballottaggio extends Giocatori
     public void segnalazioneBorgomastro(String nome) { getGiocatore(nome).segnalazioneBorgomastro(); }
 
     public boolean isSegnalatoBorgomastro(String nome) { return getGiocatore(nome).isSegnalatoBorgomastro(); }
+
+    private boolean isSegnalatoBoia(String nome) { return getGiocatore(nome).isSegnalatoBoia(); }
 
     private boolean isSegnalatoOratore(String nome) { return getGiocatore(nome).isSegnalatoOratore(); }
 
