@@ -292,6 +292,8 @@ public class Ruolo
 
     public boolean isFazionePosseduto() { return getFazione() == POSSEDUTO; }
 
+    public boolean isFazioneVampiro() { return true; }
+
     private boolean controlloTrattiOscuri()
     {
         return isTrattoPresente(CREATURA_OMBRA) || isTrattoPresente(LUPO_MANNARO) || isTrattoPresente(NON_MORTO) || isMaledetto();

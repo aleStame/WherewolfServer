@@ -72,6 +72,8 @@ public final class TestRuolo
 
     @Test public void testFazionePosseduto() { verificaFalso(ruolo.isFazionePosseduto()); }
 
+    @Test public void testFazioneVampiro() { verificaFalso(ruolo.isFazioneVampiro()); }
+
     private static Stream<Arguments> getEsempiPartita() { return stream(getArgomentiTest()); }
 
     private static Arguments[] getArgomentiTest()
