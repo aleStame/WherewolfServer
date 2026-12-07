@@ -60,7 +60,9 @@ public final class TestCitta
 
     @Test public void testSenzaFazione() { verificaFalso(ruolo.isSenzaFazione()); }
 
-    @Test public void testFazioneNegromante() { verificaFalso(ruolo.isFazioneNegromante()); }
+    @Test public void testNegromante() { verificaFalso(ruolo.isFazioneNegromante()); }
+
+    //@Test public void testNosferatu() { verificaFalso(ruolo.i); }
 
     @Test public void testVittoria()
     {

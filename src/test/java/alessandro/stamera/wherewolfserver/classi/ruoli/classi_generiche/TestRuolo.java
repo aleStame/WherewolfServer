@@ -68,6 +68,8 @@ public final class TestRuolo
 
     @Test public void testVeggente() { verificaFalso(ruolo.isVeggente()); }
 
+    @Test public void testFazioneNosferatu() { verificaFalso(ruolo.isFazioneNosferatu()); }
+
     private static Stream<Arguments> getEsempiPartita() { return stream(getArgomentiTest()); }
 
     private static Arguments[] getArgomentiTest()

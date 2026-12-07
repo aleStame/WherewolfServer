@@ -4,8 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="Merge branch 'feature/finalizzazioneAngeloCustode' into develop">
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testFazioneNegromante riuscito">
+      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/ruoli/classi_generiche/Ruolo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/ruoli/classi_generiche/Ruolo.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/fazioni/TestCitta.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/fazioni/TestCitta.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/ruoli/classi_generiche/TestRuolo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/ruoli/classi_generiche/TestRuolo.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -314,22 +316,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00756" summary="VERDE: testTriploAttaccoLadraAmata riuscito">
-      <option name="closed" value="true" />
-      <created>1796294643596</created>
-      <option name="number" value="00756" />
-      <option name="presentableId" value="LOCAL-00756" />
-      <option name="project" value="LOCAL" />
-      <updated>1796294643596</updated>
-    </task>
-    <task id="LOCAL-00757" summary="VERDE DIRETTO: testTriploAttaccoLadraAmata riuscito">
-      <option name="closed" value="true" />
-      <created>1796296218560</created>
-      <option name="number" value="00757" />
-      <option name="presentableId" value="LOCAL-00757" />
-      <option name="project" value="LOCAL" />
-      <updated>1796296218561</updated>
     </task>
     <task id="LOCAL-00758" summary="VERDE DIRETTO: testControlloMagoAmato riuscito">
       <option name="closed" value="true" />
@@ -707,7 +693,23 @@
       <option name="project" value="LOCAL" />
       <updated>1796641443485</updated>
     </task>
-    <option name="localTasksCounter" value="805" />
+    <task id="LOCAL-00805" summary="VERDE DIRETTO: testSenzaFazione riuscito">
+      <option name="closed" value="true" />
+      <created>1796651733260</created>
+      <option name="number" value="00805" />
+      <option name="presentableId" value="LOCAL-00805" />
+      <option name="project" value="LOCAL" />
+      <updated>1796651733260</updated>
+    </task>
+    <task id="LOCAL-00806" summary="VERDE DIRETTO: testFazioneNegromante riuscito">
+      <option name="closed" value="true" />
+      <created>1796652602307</created>
+      <option name="number" value="00806" />
+      <option name="presentableId" value="LOCAL-00806" />
+      <option name="project" value="LOCAL" />
+      <updated>1796652602307</updated>
+    </task>
+    <option name="localTasksCounter" value="807" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -725,8 +727,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE: testMessaggioErrore riuscito" />
-    <MESSAGE value="ROSSO: testAttaccoTraditore non riuscito" />
     <MESSAGE value="VERDE: testAttaccoTraditore riuscito" />
     <MESSAGE value="VERDE DIRETTO: testAttaccoTraditoreAmato riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo verificaEccezioneAttaccoTraditore" />
@@ -750,6 +750,8 @@
     <MESSAGE value="VERDE DIRETTO: testVampirizzazioneAmatoStregatoFallita riuscito" />
     <MESSAGE value="VERDE DIRETTO: testVampirizzazioneAngeloCustode riuscito" />
     <MESSAGE value="Merge branch 'feature/finalizzazioneAngeloCustode' into develop" />
-    <option name="LAST_COMMIT_MESSAGE" value="Merge branch 'feature/finalizzazioneAngeloCustode' into develop" />
+    <MESSAGE value="VERDE DIRETTO: testSenzaFazione riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testFazioneNegromante riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testFazioneNegromante riuscito" />
   </component>
 </project>
