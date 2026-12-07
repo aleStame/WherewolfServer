@@ -428,7 +428,7 @@ public final class TestPartita
         String nome = "Matteo";
         String[][] giocatori = new String[][] { { nome, ruolo }, { "Ivan", "Oratore" }, { "Miriam", "Assassino" } };
         inizializzaPartita(giocatori);
-        partita.segnalazioneAzzeccagarbugli(nome);
+        segnalazioneAzzeccagarbugli(nome);
         for(int i = 1; i < giocatori.length; i++) incrementaVoti(giocatori[i][0], 1);
         terminaVotazioni();
         verificaAccusati(nome, giocatori[1][0], giocatori[2][0]);
@@ -450,7 +450,7 @@ public final class TestPartita
         String[][] giocatori =
             new String[][] { { nomeAngelo, "Angelo custode" }, { nomeAmato, nomeRuolo }, { nomeAzzeccagarbugli, "Azzeccagarbugli" } };
         inizializzaPartita(giocatori);
-        partita.segnalazioneAzzeccagarbugli(nomeAmato);
+        segnalazioneAzzeccagarbugli(nomeAmato);
         segnalazioneAngeloCustode(nomeAmato);
         incrementaVoti(nomeAzzeccagarbugli, 2);
         terminaVotazioni();
@@ -4371,13 +4371,15 @@ public final class TestPartita
     {
         String nome = "Rodolfo", nomeAzzeccagarbugli = "Selvaggia";
         inizializzaPartita(new String[][] { { nome, nomeRuolo }, { nomeAzzeccagarbugli, "Azzeccagarbugli" } });
-        partita.segnalazioneAzzeccagarbugli(nome);
+        segnalazioneAzzeccagarbugli(nome);
         incrementaVoti(nome, 1);
         incrementaVoti(nomeAzzeccagarbugli, 1);
         terminaVotazioni();
         verificaAccusati(nomeAzzeccagarbugli);
         verificaNonAccusato(nome);
     }
+
+    private void segnalazioneAzzeccagarbugli(String nome) { partita.segnalazioneAzzeccagarbugli(nome); }
 
     private void verificaControlloVeggenteAuraOscura(String nome)
     {
