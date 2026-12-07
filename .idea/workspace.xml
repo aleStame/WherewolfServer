@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testVittoria riuscito">
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo verificaEsitoPartita">
       <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/ruoli/classi_generiche/TestUomini.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/ruoli/classi_generiche/TestUomini.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -314,14 +314,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00768" summary="VERDE DIRETTO: testVampirizzazionePossedutoAmatoVampiroRomeo riuscito">
-      <option name="closed" value="true" />
-      <created>1796315590360</created>
-      <option name="number" value="00768" />
-      <option name="presentableId" value="LOCAL-00768" />
-      <option name="project" value="LOCAL" />
-      <updated>1796315590360</updated>
     </task>
     <task id="LOCAL-00769" summary="VERDE DIRETTO: testVampirizzazionePossedutoAmatoVampiroStregato riuscito">
       <option name="closed" value="true" />
@@ -707,7 +699,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796659534530</updated>
     </task>
-    <option name="localTasksCounter" value="817" />
+    <task id="LOCAL-00817" summary="REFACTORING: definizione del metodo verificaEsitoPartita">
+      <option name="closed" value="true" />
+      <created>1796661111538</created>
+      <option name="number" value="00817" />
+      <option name="presentableId" value="LOCAL-00817" />
+      <option name="project" value="LOCAL" />
+      <updated>1796661111539</updated>
+    </task>
+    <option name="localTasksCounter" value="818" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -725,7 +725,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE DIRETTO: testPossessioneLadraRiuscita riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPossessioneLadraAmataRiuscita riuscito" />
     <MESSAGE value="ROSSO: testPoterePossedutoAmato non riuscito" />
     <MESSAGE value="VERDE: testPoterePossedutoAmato riuscito" />
@@ -750,6 +749,7 @@
     <MESSAGE value="VERDE DIRETTO: testFazioneVampiro riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPosseduto riuscito" />
     <MESSAGE value="VERDE DIRETTO: testVittoria riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testVittoria riuscito" />
+    <MESSAGE value="REFACTORING: definizione del metodo verificaEsitoPartita" />
+    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo verificaEsitoPartita" />
   </component>
 </project>

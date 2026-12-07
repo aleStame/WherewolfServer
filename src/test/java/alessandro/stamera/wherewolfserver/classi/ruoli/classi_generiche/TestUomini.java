@@ -26,6 +26,26 @@ import static org.mockito.Mockito.doCallRealMethod;
     @ParameterizedTest @MethodSource("getArgomentiPartiteVinte")
     public void testVittoria(Partita partita) { verificaEsitoPartita(partita, VITTORIA); }
 
+    @ParameterizedTest @MethodSource("getArgomentiPartitePerse")
+    public void testSconfitta(Partita partita) { verificaEsitoPartita(partita, SCONFITTA); }
+
+    private static Stream<Arguments> getArgomentiPartitePerse()
+    {
+        Arguments[] argomenti =
+        {
+            Arguments.of(new Partita(new String[][] { { "Ben", "Azzeccagarbugli" }, { "Steve", "Capo branco" } })),
+            Arguments.of(new Partita(new String[][] { { "Shuri", "Azzeccagarbugli" }, { "Scott", "Contadino mostro" } })),
+            Arguments.of(new Partita(new String[][] { { "Kamala", "Azzeccagarbugli" }, { "Logan", "Giovane lupo" } })),
+            Arguments.of(new Partita(new String[][] { { "Charles", "Azzeccagarbugli" }, { "Peppe", "Lupo del branco" } })),
+            Arguments.of(new Partita(new String[][] { { "Richard", "Azzeccagarbugli" }, { "Pippo", "Lupo reietto" } })),
+            Arguments.of(new Partita(new String[][] { { "Ermenegildo", "Azzeccagarbugli" }, { "Keith", "Lupo solitario" } })),
+            Arguments.of(new Partita(new String[][] { { "Daniele", "Azzeccagarbugli" }, { "Ron", "Negromante" } })),
+            Arguments.of(new Partita(new String[][] { { "James", "Azzeccagarbugli" }, { "Harry", "Nosferatu" } })),
+            Arguments.of(new Partita(new String[][] { { "Davide", "Azzeccagarbugli" }, { "Rocco", "Vampiro" } }))
+        };
+        return stream(argomenti);
+    }
+
     @ParameterizedTest @MethodSource("getCombinazioniPosseduto")
     public void testEsitoPartitaPosseduto(String nomeRuolo, String tipoLupo)
     {
@@ -34,7 +54,7 @@ import static org.mockito.Mockito.doCallRealMethod;
 
     private static Stream<Arguments> getCombinazioniPosseduto()
     {
-        String[] nomiRuoli = { "Altra guardia" };
+        String[] nomiRuoli = { "Altra guardia", "Azzeccagarbugli" };
         String[] tipiLupi = { "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" };
         Arguments[] argomenti = new Arguments[nomiRuoli.length * tipiLupi.length];
         int i = 0;
