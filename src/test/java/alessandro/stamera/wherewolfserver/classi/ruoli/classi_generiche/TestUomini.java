@@ -21,24 +21,15 @@ import static org.mockito.Mockito.doCallRealMethod;
     @Mock Uomini ruolo;
 
     @ParameterizedTest @MethodSource("getEsempiEsitiPartita")
-    public void testEsitoPartita(Partita partita, EsitoPartita esito)
-    {
-        doCallRealMethod().when(ruolo).getEsitoPartita(partita);
-        assertThat(ruolo.getEsitoPartita(partita)).isEqualTo(esito);
-    }
+    public void testEsitoPartita(Partita partita, EsitoPartita esito) { verificaEsitoPartita(partita, esito); }
 
-    @ParameterizedTest @MethodSource("getArgomentiPartiteVinte") public void testVittoria(Partita partita)
-    {
-        doCallRealMethod().when(ruolo).getEsitoPartita(partita);
-        assertThat(ruolo.getEsitoPartita(partita)).isEqualTo(VITTORIA);
-    }
+    @ParameterizedTest @MethodSource("getArgomentiPartiteVinte")
+    public void testVittoria(Partita partita) { verificaEsitoPartita(partita, VITTORIA); }
 
     @ParameterizedTest @MethodSource("getCombinazioniPosseduto")
     public void testEsitoPartitaPosseduto(String nomeRuolo, String tipoLupo)
     {
-        Partita partita = getEsempioVittoriaPosseduto(nomeRuolo, tipoLupo);
-        doCallRealMethod().when(ruolo).getEsitoPartita(partita);
-        assertThat(ruolo.getEsitoPartita(partita)).isEqualTo(SCONFITTA);
+        verificaEsitoPartita(getEsempioVittoriaPosseduto(nomeRuolo, tipoLupo), SCONFITTA);
     }
 
     private static Stream<Arguments> getCombinazioniPosseduto()
@@ -343,6 +334,12 @@ import static org.mockito.Mockito.doCallRealMethod;
         Partita partita = new Partita(ruoli);
         for(String nomeVittima : nomiVittime) partita.attaccoVampiro(nomeVittima);
         return partita;
+    }
+
+    private void verificaEsitoPartita(Partita partita, EsitoPartita esito)
+    {
+        doCallRealMethod().when(ruolo).getEsitoPartita(partita);
+        assertThat(ruolo.getEsitoPartita(partita)).isEqualTo(esito);
     }
 
 }
