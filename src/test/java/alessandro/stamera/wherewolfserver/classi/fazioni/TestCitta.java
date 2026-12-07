@@ -50,7 +50,7 @@ public final class TestCitta
 
     @Test public void testPosseduto() { verificaFalso(ruolo.isPosseduto()); }
 
-    @Test public void testVampiro() { verificaFalso(ruolo.isVampiro()); }
+    @Test public void testVampiro() { verificaFalso(ruolo.isFazioneVampiro()); }
 
     @Test public void testVillaggio() { verificaFalso(ruolo.isVillaggio()); }
 
