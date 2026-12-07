@@ -69,6 +69,8 @@ public final class TestCitta
 
     @Test public void testGoblin() { verificaFalso(ruolo.isGoblin()); }
 
+    @Test public void testSenzaFazione() { verificaFalso(ruolo.isSenzaFazione()); }
+
     @Test public void testVittoria()
     {
         Partita partita = new Partita(new String[][] { { "Paolo", "Contadino eroe" }, { "Michele", "Mercante" } });
