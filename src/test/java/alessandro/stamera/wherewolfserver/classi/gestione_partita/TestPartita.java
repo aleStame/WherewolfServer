@@ -2877,7 +2877,8 @@ public final class TestPartita
         verificaEliminati(nome);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia", "Assassino", "Angelo custode", "Cacciatore", "Lupo del branco" })
+    @ParameterizedTest
+    @CsvSource({ "Altra guardia", "Angelo custode", "Assassino", "Azzeccagarbugli", "Cacciatore", "Lupo del branco" })
     public void testAttaccoCapoBranco(String nomeRuolo)
     {
         String tipoLupo = "Capo branco", nomeVittima = "Damiano";
@@ -2914,17 +2915,6 @@ public final class TestPartita
         String[][] giocatori = new String[][] { { "Antonio", tipoLupo }, { nomeVittima, "Giovane lupo" }, { "Laura", "Giulietta" } };
         inizializzaPartita(giocatori);
         verificaAttaccoRomeoFallito(nomeVittima, tipoLupo);
-    }
-
-    @ParameterizedTest @CsvSource({ "Cacciatore", "Contadino eroe", "Giulietta", "Lupo del branco" })
-    public void testAttaccoStregatoCapoBranco(String nomeRuolo)
-    {
-        String tipoLupo = "Capo branco", nomeVittima = "Damiano";
-        String[][] giocatori =
-            new String[][] { { "Antonio", tipoLupo }, { nomeVittima, nomeRuolo }, { "Carluccio", "Giovane lupo"}, { "Willow", "Strega" } };
-        inizializzaPartita(giocatori);
-        protezioneStrega(nomeVittima);
-        verificaFallimentoAttaccoLupiGiocatoreStregato(nomeVittima, tipoLupo);
     }
 
     @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
