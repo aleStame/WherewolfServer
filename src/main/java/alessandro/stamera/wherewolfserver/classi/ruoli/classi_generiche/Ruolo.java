@@ -288,7 +288,7 @@ public class Ruolo
 
     public boolean isVeggente() { return false; }
 
-    public boolean isFazioneNosferatu() { return true; }
+    public boolean isFazioneNosferatu() { return getFazione() == NOSFERATU; }
 
     private boolean controlloTrattiOscuri()
     {
