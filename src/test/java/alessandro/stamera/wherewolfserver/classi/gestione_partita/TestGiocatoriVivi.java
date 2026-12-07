@@ -329,7 +329,7 @@ public final class TestGiocatoriVivi
     }
 
     @ParameterizedTest
-    @CsvSource({ "Assassino", "Capo gilda", "Spia", "Ladra", "Bocca di rosa", "Borgomastro", "Mercante", "Oratore" })
+    @CsvSource({ "Assassino", "Capo gilda", "Guardia corrotta", "Spia", "Ladra", "Bocca di rosa", "Borgomastro", "Mercante", "Oratore" })
     public void testAzzeramentoAzzeccagarbugli(String nomeRuolo)
     {
         String nome = "Rodolfo";
