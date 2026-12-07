@@ -495,6 +495,10 @@ public final class Giocatore
 
     public EsitoGuarigione guarigione() { return ruolo.guarigione(); }
 
+    public boolean isFazioneVampiro() { return ruolo.isFazioneVampiro() || (fazione == VAMPIRO); }
+
+    public boolean isFazioneNosferatu() { return ruolo.isFazioneNosferatu() || (fazione == NOSFERATU); }
+
     private EsitoAttacco getEsitoFallimentoAttacco()
     {
         EsitoAttacco esito = FALLITO;

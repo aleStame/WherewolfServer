@@ -27,14 +27,14 @@ import static org.mockito.Mockito.doCallRealMethod;
         assertThat(ruolo.getEsitoPartita(partita)).isEqualTo(esito);
     }
 
-    @ParameterizedTest @MethodSource("getEsempiPartiteGuardieCriminali")
-    public void testEsitoPartitaGuardieCriminali(Partita partita)
+    @ParameterizedTest @MethodSource("getArgomentiPartiteVinte") public void testVittoria(Partita partita)
     {
         doCallRealMethod().when(ruolo).getEsitoPartita(partita);
         assertThat(ruolo.getEsitoPartita(partita)).isEqualTo(VITTORIA);
     }
 
-    @ParameterizedTest @MethodSource("getCombinazioniPosseduto") public void testEsitoPartitaPosseduto(String nomeRuolo, String tipoLupo)
+    @ParameterizedTest @MethodSource("getCombinazioniPosseduto")
+    public void testEsitoPartitaPosseduto(String nomeRuolo, String tipoLupo)
     {
         Partita partita = getEsempioVittoriaPosseduto(nomeRuolo, tipoLupo);
         doCallRealMethod().when(ruolo).getEsitoPartita(partita);
@@ -82,12 +82,9 @@ import static org.mockito.Mockito.doCallRealMethod;
         partita.terminaNotte();
     }
 
-    private static Stream<Arguments> getEsempiPartiteGuardieCriminali()
-    {
-        return stream(getArgomentiTestPartiteGuardieCriminali());
-    }
+    private static Stream<Arguments> getArgomentiPartiteVinte() { return stream(getEsempiPartiteVinte()); }
 
-    private static Arguments[] getArgomentiTestPartiteGuardieCriminali()
+    private static Arguments[] getEsempiPartiteVinte()
     {
         Partita[] partite = getPartiteVinte();
         Arguments[] argomenti = new Arguments[partite.length];
@@ -103,7 +100,51 @@ import static org.mockito.Mockito.doCallRealMethod;
             new Partita(new String[][] { { "Tommaso", "Altra guardia" }, { "Antonio", "Guardia" }, { "Aurora", "Capo gilda" } }),
             new Partita(new String[][] { { "Raffaele", "Altra guardia" }, { "Andrea", "Guardia" }, { "Elene", "Guardia corrotta" } }),
             new Partita(new String[][] { { "Francesco", "Altra guardia" }, { "Matteo", "Guardia" }, { "Monica", "Spia" } }),
-            new Partita(new String[][] { { "Michele", "Altra guardia" }, { "Giulia", "Guardia" }, { "Sara", "Ladra" } })
+            new Partita(new String[][] { { "Michele", "Altra guardia" }, { "Giulia", "Guardia" }, { "Sara", "Ladra" } }),
+            new Partita(new String[][] { { "Renzo", "Azzeccagarbugli" }, { "Lucia", "Altra guardia" } }),
+            new Partita(new String[][] { { "Anna", "Azzeccagarbugli" }, { "Sofia", "Angelo custode" } }),
+            new Partita(new String[][] { { "Valeria", "Azzeccagarbugli" }, { "Adriano", "Assassino" } }),
+            new Partita(new String[][] { { "Valeria", "Azzeccagarbugli" }, { "Adriano", "Bardo" } }),
+            new Partita(new String[][] { { "Nadia", "Azzeccagarbugli" }, { "Michele", "Becchino" } }),
+            new Partita(new String[][] { { "Carlo", "Azzeccagarbugli" }, { "Vanessa", "Bocca di rosa" } }),
+            new Partita(new String[][] { { "Valeria", "Azzeccagarbugli" }, { "Katia", "Boia" } }),
+            new Partita(new String[][] { { "Claudio", "Azzeccagarbugli" }, { "Michelle", "Borgomastro" } }),
+            new Partita(new String[][] { { "Ale", "Azzeccagarbugli" }, { "Franz", "Bracconiere" } }),
+            new Partita(new String[][] { { "Ale", "Azzeccagarbugli" }, { "Franz", "Cacciatore" } }),
+            new Partita(new String[][] { { "Gigi", "Azzeccagarbugli" }, { "Ross", "Cacciatore di vampiri" } }),
+            new Partita(new String[][] { { "Christian", "Azzeccagarbugli" }, { "Massimo", "Capo gilda" } }),
+            new Partita(new String[][] { { "Bruno", "Azzeccagarbugli" }, { "Max", "Cappuccetto rosso" } }),
+            new Partita(new String[][] { { "Ely", "Azzeccagarbugli" }, { "Noemi", "Contadino discendente dei lupi" } }),
+            new Partita(new String[][] { { "Gaia", "Azzeccagarbugli" }, { "Chiara", "Contadino eroe" } }),
+            new Partita(new String[][] { { "Laura", "Azzeccagarbugli" }, { "Claudia", "Contadino normale" } }),
+            new Partita(new String[][] { { "Robert", "Azzeccagarbugli" }, { "Chris", "Eremita" } }),
+            new Partita(new String[][] { { "Patrick", "Azzeccagarbugli" }, { "Ian", "Ghoul" } }),
+            new Partita(new String[][] { { "Rebecca", "Azzeccagarbugli" }, { "Florence", "Giulietta" } }),
+            new Partita(new String[][] { { "Timothee", "Azzeccagarbugli" }, { "Odessa", "Giullare" } }),
+            new Partita(new String[][] { { "Gabriella", "Azzeccagarbugli" }, { "Raf", "Goblin" } }),
+            new Partita(new String[][] { { "Francesco", "Azzeccagarbugli" }, { "Margherita", "Guardia" } }),
+            new Partita(new String[][] { { "Irvano", "Azzeccagarbugli" }, { "Aurora", "Guardia corrotta" } }),
+            new Partita(new String[][] { { "Jim", "Azzeccagarbugli" }, { "Laura", "Guaritore" } }),
+            new Partita(new String[][] { { "Alessandro", "Azzeccagarbugli" }, { "Damiano", "Inquisitore" } }),
+            new Partita(new String[][] { { "Antonio", "Azzeccagarbugli" }, { "Sebastiano", "Eremita" } }),
+            new Partita(new String[][] { { "Elena", "Azzeccagarbugli" }, { "Giovanni", "Ladra" } }),
+            new Partita(new String[][] { { "Sean", "Azzeccagarbugli" }, { "James", "Leprecauno" } }),
+            new Partita(new String[][] { { "Cedric", "Azzeccagarbugli" }, { "Lucio", "Mago" } }),
+            new Partita(new String[][] { { "Luciano", "Azzeccagarbugli" }, { "Lucia", "Medium" } }),
+            new Partita(new String[][] { { "Nanni", "Azzeccagarbugli" }, { "Luciana", "Megera" } }),
+            new Partita(new String[][] { { "Kevin", "Azzeccagarbugli" }, { "Lucilla", "Mercante" } }),
+            new Partita(new String[][] { { "Filippo", "Azzeccagarbugli" }, { "Loredana", "Monaco" } }),
+            new Partita(new String[][] { { "Sarah", "Azzeccagarbugli" }, { "David", "Nonna" } }),
+            new Partita(new String[][] { { "Alyson", "Azzeccagarbugli" }, { "Amber", "Oratore" } }),
+            new Partita(new String[][] { { "Charisma", "Azzeccagarbugli" }, { "Lucius", "Oste" } }),
+            new Partita(new String[][] { { "Addolorata", "Azzeccagarbugli" }, { "Carmela", "Pazzo" } }),
+            new Partita(new String[][] { { "Barbara", "Azzeccagarbugli" }, { "Annunziata", "Peccatore" } }),
+            new Partita(new String[][] { { "Camilla", "Azzeccagarbugli" }, { "Daria", "Prete" } }),
+            new Partita(new String[][] { { "Carmine", "Azzeccagarbugli" }, { "Mattia", "Sensitiva" } }),
+            new Partita(new String[][] { { "Girolamo", "Azzeccagarbugli" }, { "Matteo", "Spia" } }),
+            new Partita(new String[][] { { "Giordano", "Azzeccagarbugli" }, { "Mario", "Strega" } }),
+            new Partita(new String[][] { { "Aldo", "Azzeccagarbugli" }, { "Giacomo", "Templare" } }),
+            new Partita(new String[][] { { "Giovanni", "Azzeccagarbugli" }, { "Marina", "Veggente" } })
         };
     }
 
