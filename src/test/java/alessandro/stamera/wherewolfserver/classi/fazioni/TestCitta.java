@@ -42,8 +42,6 @@ public final class TestCitta
 
     @Test public void testMegera() { verificaFalso(ruolo.isMegera()); }
 
-    @Test public void testNosferatu() { verificaFalso(ruolo.isNosferatu()); }
-
     @Test public void testPazzo() { verificaFalso(ruolo.isPazzo()); }
 
     @Test public void testPiccoloPopolo() { verificaFalso(ruolo.isPiccoloPopolo()); }
@@ -62,7 +60,7 @@ public final class TestCitta
 
     @Test public void testNegromante() { verificaFalso(ruolo.isFazioneNegromante()); }
 
-    //@Test public void testNosferatu() { verificaFalso(ruolo.i); }
+    @Test public void testNosferatu() { verificaFalso(ruolo.isFazioneNosferatu()); }
 
     @Test public void testVittoria()
     {
