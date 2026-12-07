@@ -239,7 +239,7 @@ public final class TestGiocatore
     }
 
     @ParameterizedTest
-    @CsvSource ( { "Assassino", "Bocca di rosa", "Borgomastro", "Capo gilda", "Guardia corrotta", "Ladra", "Mercante", "Oratore", "Spia" } )
+    @CsvSource({ "Assassino", "Bocca di rosa", "Borgomastro", "Capo gilda", "Guardia corrotta", "Ladra", "Mercante", "Oratore", "Spia" } )
     public void testAnnullamentoVotiDopoSegnalazioneAzzeccagarbugli(String nomeRuolo)
     {
         cambiaRuolo(nomeRuolo);

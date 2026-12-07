@@ -423,7 +423,7 @@ public final class TestPartita
             "Templare"
         }
     )
-    public void testSegnalazioneAzzeccagarbugli(String ruolo)
+    public void testAccusaSegnalazioneAzzeccagarbugli(String ruolo)
     {
         String nome = "Matteo";
         String[][] giocatori = new String[][] { { nome, ruolo }, { "Ivan", "Oratore" }, { "Miriam", "Assassino" } };
@@ -4363,6 +4363,20 @@ public final class TestPartita
         verificaVero(isAmato(nomeAmato));
         attaccoVampiro(nomeAngeloCustode);
         verificaFalso(isAmato(nomeAmato));
+    }
+
+    @ParameterizedTest
+    @CsvSource({ "Assassino", "Capo gilda", "Spia", "Ladra", "Bocca di rosa", "Borgomastro", "Mercante", "Oratore" })
+    public void testAzzeramentoAzzeccagarbugli(String nomeRuolo)
+    {
+        String nome = "Rodolfo", nomeAzzeccagarbugli = "Selvaggia";
+        inizializzaPartita(new String[][] { { nome, nomeRuolo }, { nomeAzzeccagarbugli, "Azzeccagarbugli" } });
+        partita.segnalazioneAzzeccagarbugli(nome);
+        incrementaVoti(nome, 1);
+        incrementaVoti(nomeAzzeccagarbugli, 1);
+        terminaVotazioni();
+        verificaAccusati(nomeAzzeccagarbugli);
+        verificaNonAccusato(nome);
     }
 
     private void verificaControlloVeggenteAuraOscura(String nome)
