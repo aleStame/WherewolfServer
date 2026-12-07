@@ -1132,8 +1132,13 @@ public final class TestGiocatore
         assertThat(giocatore.guarigione()).isEqualTo(esito);
     }
 
-    @ParameterizedTest
-    @CsvSource({ "Altra guardia, RIUSCITO", "Assassino, RIUSCITO", "Angelo custode, RIUSCITO", "Azzeccagarbugli, RIUSCITO" })
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia, RIUSCITO", "Assassino, RIUSCITO", "Angelo custode, RIUSCITO", "Azzeccagarbugli, RIUSCITO",
+            "Giulietta, GIULIETTA_BECCATA"
+        }
+    )
     public void testAttaccoCapoBranco(String nomeRuolo, EsitoAttacco esito)
     {
         verificaAttaccoLupo(nomeRuolo, "Capo branco", esito);
