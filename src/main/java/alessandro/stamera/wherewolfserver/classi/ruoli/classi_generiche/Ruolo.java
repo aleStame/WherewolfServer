@@ -290,7 +290,7 @@ public class Ruolo
 
     public boolean isFazioneNosferatu() { return getFazione() == NOSFERATU; }
 
-    public boolean isFazionePosseduto() { return true; }
+    public boolean isFazionePosseduto() { return getFazione() == POSSEDUTO; }
 
     private boolean controlloTrattiOscuri()
     {
