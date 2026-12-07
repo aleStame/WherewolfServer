@@ -27,7 +27,15 @@ import static org.mockito.Mockito.doCallRealMethod;
     public void testVittoria(Partita partita) { verificaEsitoPartita(partita, VITTORIA); }
 
     @ParameterizedTest @MethodSource("getArgomentiPartitePerse")
-    public void testSconfitta(Partita partita) { verificaEsitoPartita(partita, SCONFITTA); }
+    public void testSconfitta(Partita partita) { verificaPartitaPersa(partita); }
+
+    @ParameterizedTest @MethodSource("getCombinazioniPosseduto")
+    public void testEsitoPartitaPosseduto(String nomeRuolo, String tipoLupo)
+    {
+        verificaPartitaPersa(getEsempioVittoriaPosseduto(nomeRuolo, tipoLupo));
+    }
+
+    private void verificaPartitaPersa(Partita partita) { verificaEsitoPartita(partita, SCONFITTA); }
 
     private static Stream<Arguments> getArgomentiPartitePerse()
     {
@@ -44,12 +52,6 @@ import static org.mockito.Mockito.doCallRealMethod;
             Arguments.of(new Partita(new String[][] { { "Davide", "Azzeccagarbugli" }, { "Rocco", "Vampiro" } }))
         };
         return stream(argomenti);
-    }
-
-    @ParameterizedTest @MethodSource("getCombinazioniPosseduto")
-    public void testEsitoPartitaPosseduto(String nomeRuolo, String tipoLupo)
-    {
-        verificaEsitoPartita(getEsempioVittoriaPosseduto(nomeRuolo, tipoLupo), SCONFITTA);
     }
 
     private static Stream<Arguments> getCombinazioniPosseduto()
