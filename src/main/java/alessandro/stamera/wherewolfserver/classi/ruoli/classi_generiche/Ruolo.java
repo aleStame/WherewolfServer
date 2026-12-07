@@ -292,7 +292,7 @@ public class Ruolo
 
     public boolean isFazionePosseduto() { return getFazione() == POSSEDUTO; }
 
-    public boolean isFazioneVampiro() { return true; }
+    public boolean isFazioneVampiro() { return getFazione() == VAMPIRO; }
 
     private boolean controlloTrattiOscuri()
     {
