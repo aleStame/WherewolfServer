@@ -4,8 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testSegnalazioneBoia riuscito">
-      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Ballottaggio.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Ballottaggio.java" afterDir="false" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo isSegnalatoBoia">
+      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatore.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -314,14 +315,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00775" summary="VERDE DIRETTO: testAttaccoLupiTraditoreAmato riuscito">
-      <option name="closed" value="true" />
-      <created>1796318342379</created>
-      <option name="number" value="00775" />
-      <option name="presentableId" value="LOCAL-00775" />
-      <option name="project" value="LOCAL" />
-      <updated>1796318342379</updated>
     </task>
     <task id="LOCAL-00776" summary="REFACTORING: definizione del metodo verificaAttaccoLupiAmato">
       <option name="closed" value="true" />
@@ -707,7 +700,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796675522621</updated>
     </task>
-    <option name="localTasksCounter" value="824" />
+    <task id="LOCAL-00824" summary="REFACTORING: definizione del metodo isSegnalatoBoia">
+      <option name="closed" value="true" />
+      <created>1796675828231</created>
+      <option name="number" value="00824" />
+      <option name="presentableId" value="LOCAL-00824" />
+      <option name="project" value="LOCAL" />
+      <updated>1796675828231</updated>
+    </task>
+    <option name="localTasksCounter" value="825" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -725,7 +726,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE DIRETTO: testPoterePossedutoAmatoPreteStregato riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPoterePossedutoAmatoPreteRomeo riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPoterePossedutoAmatoStregato riuscito" />
     <MESSAGE value="VERDE DIRETTO: testVampirizzazioneAmatoStregatoFallita riuscito" />
@@ -750,6 +750,7 @@
     <MESSAGE value="VERDE DIRETTO: testAzzeramentoAzzeccagarbugli riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo segnalazioneAzzeccagarbugli" />
     <MESSAGE value="VERDE DIRETTO: testSegnalazioneBoia riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testSegnalazioneBoia riuscito" />
+    <MESSAGE value="REFACTORING: definizione del metodo isSegnalatoBoia" />
+    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo isSegnalatoBoia" />
   </component>
 </project>

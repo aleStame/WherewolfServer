@@ -2855,7 +2855,7 @@ public final class TestPartita
         incrementaVoti(nomeSecondo, 2);
         terminaVotazioni();
         incrementaVoti(nomeSecondo, 2);
-        partita.segnalazioneBoia(nome);
+        segnalazioneBoia(nome);
         terminaBallottaggio();
         terminaNotte();
         verificaEliminati(nomeSecondo);
@@ -2871,7 +2871,7 @@ public final class TestPartita
         terminaVotazioni();
         incrementaVoti(nome, 1);
         incrementaVoti(nomeSecondo, 1);
-        partita.segnalazioneBoia(nome);
+        segnalazioneBoia(nome);
         terminaBallottaggio();
         terminaNotte();
         verificaEliminati(nome);
@@ -4378,6 +4378,8 @@ public final class TestPartita
         verificaAccusati(nomeAzzeccagarbugli);
         verificaNonAccusato(nome);
     }
+
+    private void segnalazioneBoia(String nome) { partita.segnalazioneBoia(nome); }
 
     private void segnalazioneAzzeccagarbugli(String nome) { partita.segnalazioneAzzeccagarbugli(nome); }
 
