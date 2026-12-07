@@ -1125,7 +1125,8 @@ public final class TestGiocatore
         verificaEsitoGildata(MORTO);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia, RIUSCITO", "Assassino, RIUSCITO" })
+    @ParameterizedTest
+    @CsvSource({ "Altra guardia, RIUSCITO", "Angelo custode, RIUSCITO", "Assassino, RIUSCITO", "Azzeccagarbugli, RIUSCITO" })
     public void testGuarigione(String nome, EsitoGuarigione esito)
     {
         cambiaRuolo(nome);
