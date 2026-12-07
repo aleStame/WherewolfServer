@@ -48,7 +48,7 @@ public final class TestCitta
 
     @Test public void testPeccatore() { verificaFalso(ruolo.isPeccatore()); }
 
-    @Test public void testPosseduto() { verificaFalso(ruolo.isPosseduto()); }
+    @Test public void testPosseduto() { verificaFalso(ruolo.isFazionePosseduto()); }
 
     @Test public void testVampiro() { verificaFalso(ruolo.isFazioneVampiro()); }
 
