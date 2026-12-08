@@ -58,6 +58,8 @@ public final class TestVillaggio
 
     @Test public void testSenzaFazione() { verificaFalso(ruolo.isSenzaFazione()); }
 
+    @Test public void testNegromante() { verificaFalso(ruolo.isFazioneNegromante()); }
+
     @ParameterizedTest @MethodSource("getEsempiEsitiPartita")
     public void testEsitoPartita(Partita partita, EsitoPartita esito) { assertThat(ruolo.getEsitoPartita(partita)).isEqualTo(esito); }
 
