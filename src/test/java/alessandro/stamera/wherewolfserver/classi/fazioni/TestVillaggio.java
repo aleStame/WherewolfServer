@@ -52,6 +52,8 @@ public final class TestVillaggio
 
     @Test public void testVillaggio() { assertThat(ruolo.isVillaggio()).isTrue(); }
 
+    @Test public void testGuardia() { verificaFalso(ruolo.isGuardia()); }
+
     @ParameterizedTest @MethodSource("getEsempiEsitiPartita")
     public void testEsitoPartita(Partita partita, EsitoPartita esito) { assertThat(ruolo.getEsitoPartita(partita)).isEqualTo(esito); }
 
