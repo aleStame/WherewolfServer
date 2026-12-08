@@ -64,6 +64,8 @@ public final class TestBardo
 
     @Test public void testSensitiva() { verificaFalso(ruolo.isSensitiva()); }
 
+    @Test public void testStrega() { verificaFalso(ruolo.isStrega()); }
+
     @Test public void testVillaggio() { verificaVero(ruolo.isVillaggio()); }
 
     @Test public void testControlloMedium() { verificaAuraBianca(ruolo.controlloMedium()); }
