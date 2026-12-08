@@ -2053,7 +2053,8 @@ public final class TestGiocatoriVivi
         assertThat(giocatori.passaPosseduto(nome)).isEqualTo(ROMEO_BECCATO);
     }
 
-    @ParameterizedTest @CsvSource({ "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi" })
+    @ParameterizedTest
+    @CsvSource({ "Assassino", "Azzeccagarbugli", "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi" })
     public void testPassaPossedutoFallitoStregato(String nomeRuolo)
     {
         String nome = "Grazia", nomeGiulietta = "Maria Grazia", nomePosseduto = "Giancarlo";

@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testPassaPossedutoCorretto riuscito" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testPassaPossedutoFallitoRomeo riuscito">
+      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -313,14 +315,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00797" summary="REFACTORING: definizione del metodo verificaFallimentoPassaggioPosseduto">
-      <option name="closed" value="true" />
-      <created>1796463349511</created>
-      <option name="number" value="00797" />
-      <option name="presentableId" value="LOCAL-00797" />
-      <option name="project" value="LOCAL" />
-      <updated>1796463349511</updated>
     </task>
     <task id="LOCAL-00798" summary="VERDE DIRETTO: testPoterePossedutoAngeloCustodeStregato riuscito">
       <option name="closed" value="true" />
@@ -706,7 +700,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796740450949</updated>
     </task>
-    <option name="localTasksCounter" value="846" />
+    <task id="LOCAL-00846" summary="VERDE DIRETTO: testPassaPossedutoFallitoRomeo riuscito">
+      <option name="closed" value="true" />
+      <created>1796741285964</created>
+      <option name="number" value="00846" />
+      <option name="presentableId" value="LOCAL-00846" />
+      <option name="project" value="LOCAL" />
+      <updated>1796741285964</updated>
+    </task>
+    <option name="localTasksCounter" value="847" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -724,7 +726,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="ROSSO: testFazioneVampiro non riuscito" />
     <MESSAGE value="VERDE: testFazioneVampiro riuscito" />
     <MESSAGE value="VERDE DIRETTO: testNosferatu riuscito" />
     <MESSAGE value="VERDE DIRETTO: testFazioneVampiro riuscito" />
@@ -749,7 +750,8 @@
     <MESSAGE value="VERDE: testMessaggioErrore riuscito" />
     <MESSAGE value="VERDE DIRETTO: testFallimentoPassaggioPosseduto riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPassaPossedutoCorretto riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testPassaPossedutoCorretto riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testPassaPossedutoFallitoRomeo riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testPassaPossedutoFallitoRomeo riuscito" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
