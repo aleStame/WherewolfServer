@@ -1,3 +1,11 @@
 package alessandro.stamera.wherewolfserver.classi.eccezioni;
 
-public final class EccezioneRogoSaltato extends RuntimeException { public EccezioneRogoSaltato() { } }
+public final class EccezioneRogoSaltato extends RuntimeException
+{
+
+    public EccezioneRogoSaltato()
+    {
+        super("Il Villaggio non ha trovato accordo su chi mandare al rogo: non viene bruciato nessuno!");
+    }
+
+}
