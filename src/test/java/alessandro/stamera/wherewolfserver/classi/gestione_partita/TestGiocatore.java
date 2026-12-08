@@ -115,6 +115,12 @@ public final class TestGiocatore
         verificaVero(giocatore.isNonMorto());
     }
 
+    @Test public void testFallimentoProgenizzazioneNosferatuGiocatoreProtetto()
+    {
+        giocatore.aggiungiProtezione(getRuolo("Nosferatu"));
+        verificaAttacco(giocatore.progenizzazioneNosferatu(), FALLITO);
+    }
+
     @ParameterizedTest @CsvSource
     (
         {
