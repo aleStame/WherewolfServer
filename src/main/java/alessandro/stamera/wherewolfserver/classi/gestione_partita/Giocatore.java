@@ -386,11 +386,14 @@ public final class Giocatore
     {
         EsitoAttacco esito = ruolo.vampirizzazione();
         if(isStregato()) esito = FALLITO;
-        else if(esito != GIULIETTA_BECCATA)
-        {
-            if(isGiocatoreLupizzato()) esito = MORTO;
-            else if(tratti.isProtezioneVampiroPresente()) esito = FALLITO;
-        }
+        else if(esito != GIULIETTA_BECCATA) esito = getEsitoVampirizzazioneNonGiulietta(esito);
+        return esito;
+    }
+
+    private EsitoAttacco getEsitoVampirizzazioneNonGiulietta(EsitoAttacco esito)
+    {
+        if(isGiocatoreLupizzato()) esito = MORTO;
+        else if(tratti.isProtezioneVampiroPresente()) esito = FALLITO;
         return esito;
     }
 

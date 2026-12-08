@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testAccusaSegnalazioneAzzeccagarbugli riuscito">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" afterDir="false" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testSegnalazioneAzzeccagarbugli riuscito">
+      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Giocatore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Giocatore.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -317,22 +315,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00804" summary="Merge branch 'feature/finalizzazioneAngeloCustode' into develop">
-      <option name="closed" value="true" />
-      <created>1796641443484</created>
-      <option name="number" value="00804" />
-      <option name="presentableId" value="LOCAL-00804" />
-      <option name="project" value="LOCAL" />
-      <updated>1796641443485</updated>
-    </task>
-    <task id="LOCAL-00805" summary="VERDE DIRETTO: testSenzaFazione riuscito">
-      <option name="closed" value="true" />
-      <created>1796651733260</created>
-      <option name="number" value="00805" />
-      <option name="presentableId" value="LOCAL-00805" />
-      <option name="project" value="LOCAL" />
-      <updated>1796651733260</updated>
     </task>
     <task id="LOCAL-00806" summary="VERDE DIRETTO: testFazioneNegromante riuscito">
       <option name="closed" value="true" />
@@ -710,7 +692,23 @@
       <option name="project" value="LOCAL" />
       <updated>1796746508702</updated>
     </task>
-    <option name="localTasksCounter" value="853" />
+    <task id="LOCAL-00853" summary="VERDE DIRETTO: testAccusaSegnalazioneAzzeccagarbugli riuscito">
+      <option name="closed" value="true" />
+      <created>1796747583483</created>
+      <option name="number" value="00853" />
+      <option name="presentableId" value="LOCAL-00853" />
+      <option name="project" value="LOCAL" />
+      <updated>1796747583483</updated>
+    </task>
+    <task id="LOCAL-00854" summary="VERDE DIRETTO: testSegnalazioneAzzeccagarbugli riuscito">
+      <option name="closed" value="true" />
+      <created>1796747801818</created>
+      <option name="number" value="00854" />
+      <option name="presentableId" value="LOCAL-00854" />
+      <option name="project" value="LOCAL" />
+      <updated>1796747801818</updated>
+    </task>
+    <option name="localTasksCounter" value="855" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -750,10 +748,10 @@
     <MESSAGE value="VERDE DIRETTO: testPassaPossedutoCorretto riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPassaPossedutoFallitoRomeo riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPassaPossedutoFallitoStregato riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testSegnalazioneAzzeccagarbugli riuscito" />
     <MESSAGE value="VERDE DIRETTO: testAccusaDopoSegnalazioneAzzeccagarbugli riuscito" />
     <MESSAGE value="VERDE DIRETTO: testAccusaSegnalazioneAzzeccagarbugli riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testAccusaSegnalazioneAzzeccagarbugli riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testSegnalazioneAzzeccagarbugli riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testSegnalazioneAzzeccagarbugli riuscito" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
