@@ -1,5 +1,6 @@
 package alessandro.stamera.wherewolfserver.classi.gestione_partita;
 
+import alessandro.stamera.wherewolfserver.classi.eccezioni.EccezioneRogoSaltato;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,13 +32,12 @@ public final class Ballottaggio extends Giocatori
     public String getNomeGiocatorePerdente()
     {
         String soluzione = getNomeGiocatore(0);
-        String messaggio = "Il villaggio non ha trovato accordo su chi mandare al rogo: non viene bruciato nessuno!";
         boolean pareggio = isPareggioPresente();
         annullaVoti();
-        if(pareggio) throw new IllegalArgumentException(messaggio);
+        if(pareggio) throw new EccezioneRogoSaltato();
         boolean segnalato = isSegnalatoOratore(soluzione);
         annullaSegnalazioneOratore();
-        if(segnalato) throw new IllegalStateException(messaggio);
+        if(segnalato) throw new EccezioneRogoSaltato();
         return soluzione;
     }
 

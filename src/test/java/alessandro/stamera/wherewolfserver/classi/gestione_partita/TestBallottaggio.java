@@ -14,7 +14,7 @@ public final class TestBallottaggio
 {
 
     private static final String ERRORE_ROGO_SALTATO =
-        "Il villaggio non ha trovato accordo su chi mandare al rogo: non viene bruciato nessuno!";
+        "Il Villaggio non ha trovato accordo su chi mandare al rogo: non viene bruciato nessuno!";
 
     private Ballottaggio ballottaggio;
 
@@ -115,7 +115,7 @@ public final class TestBallottaggio
         aggiungiGiocatori(giocatori);
         for(int i = 0; i < giocatori.length - 1; i++) segnalazioneOratore(giocatori[i][0]);
         incrementaVoti(giocatori[1][0], 3);
-        assertThatIllegalStateException().isThrownBy(this::getNomeGiocatorePerdente).withMessage(ERRORE_ROGO_SALTATO);
+        assertThatIllegalArgumentException().isThrownBy(this::getNomeGiocatorePerdente).withMessage(ERRORE_ROGO_SALTATO);
     }
 
     @Test public void testSegnalazioneOratoreNonRiuscita()

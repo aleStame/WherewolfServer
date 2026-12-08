@@ -350,10 +350,7 @@ public final class Partita
 
     private String getNomeRomeo() { return vivi.getNomeRomeo(); }
 
-    private void eliminaPerdenteBallottaggio()
-    {
-        try { eliminaPerdente(); } catch(IllegalArgumentException ignored) {  } finally { svuotaBallottaggio(); }
-    }
+    private void eliminaPerdenteBallottaggio() { try { eliminaPerdente(); } finally { svuotaBallottaggio(); } }
 
     private void terminaConteggioVoti()
     {
@@ -959,7 +956,7 @@ public final class Partita
     {
         String nome = ballottaggio.getNomeGiocatorePerdente();
         if(isEccezioneOratore(nome))
-            throw new IllegalStateException("Il villaggio non ha trovato accordo su chi mandare al rogo: non viene bruciato nessuno!");
+            throw new EccezioneRogoSaltato();
         eliminaPerdente(nome);
     }
 

@@ -23,7 +23,7 @@ public final class TestPartita
 {
 
     private static final String ERRORE_ROGO_SALTATO =
-        "Il villaggio non ha trovato accordo su chi mandare al rogo: non viene bruciato nessuno!";
+        "Il Villaggio non ha trovato accordo su chi mandare al rogo: non viene bruciato nessuno!";
 
     private Partita partita;
 
@@ -669,19 +669,20 @@ public final class TestPartita
         for(String[] giocatore : giocatori) incrementaVoti(giocatore[0], 2);
         terminaVotazioni();
         for(String[] giocatore : giocatori) incrementaVoti(giocatore[0], 1);
-        terminaBallottaggio();
+        assertThatIllegalArgumentException().isThrownBy(this::terminaBallottaggio).withMessage(ERRORE_ROGO_SALTATO);
         terminaNotte();
         verificaNonEliminati(estraiNomiGiocatori(giocatori));
     }
 
-    @ParameterizedTest @CsvSource({ "Bocca di rosa", "Azzeccagarbugli" }) public void testRogoAnnullatoOratore(String nomeRuolo)
+    @ParameterizedTest @CsvSource({ "Bocca di rosa", "Azzeccagarbugli" })
+    public void testRogoAnnullatoOratore(String nomeRuolo)
     {
         String[][] giocatori = new String[][] { { "Mario", nomeRuolo }, { "Dina", "Negromante" }, { "Enrica", "Oratore" } };
         inizializzaPartita(giocatori);
         for(int i = 0; i < giocatori.length - 1; i++) incrementaVoti(giocatori[i][0], 2);
         terminaVotazioni();
         incrementaVoti(giocatori[0][0], 3);
-        assertThatIllegalStateException().isThrownBy(this::terminaBallottaggio).withMessage(ERRORE_ROGO_SALTATO);
+        assertThatIllegalArgumentException().isThrownBy(this::terminaBallottaggio).withMessage(ERRORE_ROGO_SALTATO);
         terminaNotte();
         verificaNonEliminati(estraiNomiGiocatori(giocatori));
     }
@@ -694,7 +695,7 @@ public final class TestPartita
         terminaVotazioni();
         for(int i = 0; i < giocatori.length - 1; i++) segnalazioneOratore(giocatori[i][0]);
         incrementaVoti(giocatori[1][0], 3);
-        assertThatIllegalStateException().isThrownBy(this::terminaBallottaggio).withMessage(ERRORE_ROGO_SALTATO);
+        assertThatIllegalArgumentException().isThrownBy(this::terminaBallottaggio).withMessage(ERRORE_ROGO_SALTATO);
         terminaNotte();
         verificaNonEliminati(estraiNomiGiocatori(giocatori));
     }

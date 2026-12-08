@@ -1013,6 +1013,12 @@ public final class TestGiocatore
         verificaCorrettoPassaggioPosseduto();
     }
 
+    @Test public void testFallimentoPassaggioPosseduto()
+    {
+        giocatore.aggiungiProtezione(getRuolo("Posseduto"));
+        verificaAttacco(giocatore.passaPosseduto(), FALLITO);
+    }
+
     @Test public void testCapoBrancoControEremita()
     {
         cambiaRuolo("Eremita");
