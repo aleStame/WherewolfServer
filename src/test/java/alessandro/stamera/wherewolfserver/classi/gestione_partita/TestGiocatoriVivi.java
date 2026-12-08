@@ -372,7 +372,7 @@ public final class TestGiocatoriVivi
             "Cappuccetto rosso", "Contadino discendente dei lupi", "Contadino eroe", "Contadino mostro", "Contadino normale", "Eremita", "Ghoul",
             "Giulietta", "Giullare", "Goblin", "Guardia", "Guaritore", "Giovane lupo", "Inquisitore", "Leprecauno", "Lupo del branco",
             "Lupo reietto", "Lupo solitario", "Mago", "Medium", "Megera", "Monaco", "Negromante", "Nonna", "Nosferatu", "Pazzo", "Oste",
-            "Peccatore", "Posseduto", "Prete", "Sensitiva", "Sidhe", "Templare"
+            "Peccatore", "Posseduto", "Prete", "Sensitiva", "Sidhe", "Strega", "Templare", "Traditore"
         }
     )
     public void testSegnalazioneAzzeccagarbugli(String nomeRuolo)
