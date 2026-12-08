@@ -48,7 +48,7 @@ public final class TestVillaggio
 
     @Test public void testPiccoloPopolo() { verificaFalso(ruolo.isPiccoloPopolo()); }
 
-    @Test public void testPosseduto() { verificaFalso(ruolo.isPosseduto()); }
+    @Test public void testPosseduto() { verificaFalso(ruolo.isFazionePosseduto()); }
 
     @Test public void testVampiro() { verificaFalso(ruolo.isFazioneVampiro()); }
 
