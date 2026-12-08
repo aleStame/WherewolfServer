@@ -2032,7 +2032,10 @@ public final class TestGiocatoriVivi
         verificaAuraNeraControlloVeggente(nomeContadino);
     }
 
-    @ParameterizedTest @CsvSource({ "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi" })
+    @ParameterizedTest @CsvSource
+    (
+        { "Altra guardia", "Assassino", "Azzeccagarbugli", "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi" }
+    )
     public void testPassaPossedutoCorretto(String nomeRuolo)
     {
         String nome = "Grazia";
