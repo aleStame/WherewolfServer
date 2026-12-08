@@ -44,8 +44,6 @@ public final class TestBardo
 
     @Test public void testCappuccettoRosso() { verificaFalso(ruolo.isCappuccettoRosso()); }
 
-    @Test public void testContadino() { verificaFalso(ruolo.isContadino()); }
-
     @Test public void testEremita() { verificaFalso(ruolo.isEremita()); }
 
     @Test public void testGuaritore() { verificaFalso(ruolo.isGuaritore()); }

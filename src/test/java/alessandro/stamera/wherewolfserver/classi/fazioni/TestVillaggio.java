@@ -36,6 +36,8 @@ public final class TestVillaggio
 
     @Test public void testCriminale() { verificaFalso(ruolo.isCriminale()); }
 
+    @Test public void testContadino() { verificaFalso(ruolo.isContadino()); }
+
     @Test public void testInquisizione() { verificaFalso(ruolo.isInquisizione()); }
 
     @Test public void testLupo() { verificaFalso(ruolo.isLupo()); }
