@@ -4,8 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testSegnalazioneAzzeccagarbugli riuscito">
-      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Giocatore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Giocatore.java" afterDir="false" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo getEsitoVampirizzazioneNonGiulietta">
+      <change afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/eccezioni/EccezioneVampirizzazioneGiulietta.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/eccezioni/TestEccezioneVampirizzazioneGiulietta.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -315,14 +316,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00806" summary="VERDE DIRETTO: testFazioneNegromante riuscito">
-      <option name="closed" value="true" />
-      <created>1796652602307</created>
-      <option name="number" value="00806" />
-      <option name="presentableId" value="LOCAL-00806" />
-      <option name="project" value="LOCAL" />
-      <updated>1796652602307</updated>
     </task>
     <task id="LOCAL-00807" summary="ROSSO: testFazioneNosferatu non riuscito">
       <option name="closed" value="true" />
@@ -708,7 +701,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796747801818</updated>
     </task>
-    <option name="localTasksCounter" value="855" />
+    <task id="LOCAL-00855" summary="REFACTORING: definizione del metodo getEsitoVampirizzazioneNonGiulietta">
+      <option name="closed" value="true" />
+      <created>1796749349441</created>
+      <option name="number" value="00855" />
+      <option name="presentableId" value="LOCAL-00855" />
+      <option name="project" value="LOCAL" />
+      <updated>1796749349441</updated>
+    </task>
+    <option name="localTasksCounter" value="856" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -726,7 +727,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE DIRETTO: testFazioneVampiro riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPosseduto riuscito" />
     <MESSAGE value="VERDE DIRETTO: testVittoria riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo verificaEsitoPartita" />
@@ -751,7 +751,8 @@
     <MESSAGE value="VERDE DIRETTO: testAccusaDopoSegnalazioneAzzeccagarbugli riuscito" />
     <MESSAGE value="VERDE DIRETTO: testAccusaSegnalazioneAzzeccagarbugli riuscito" />
     <MESSAGE value="VERDE DIRETTO: testSegnalazioneAzzeccagarbugli riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testSegnalazioneAzzeccagarbugli riuscito" />
+    <MESSAGE value="REFACTORING: definizione del metodo getEsitoVampirizzazioneNonGiulietta" />
+    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo getEsitoVampirizzazioneNonGiulietta" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
