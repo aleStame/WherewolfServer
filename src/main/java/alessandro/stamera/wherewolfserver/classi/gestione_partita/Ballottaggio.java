@@ -1,5 +1,6 @@
 package alessandro.stamera.wherewolfserver.classi.gestione_partita;
 
+import alessandro.stamera.wherewolfserver.classi.eccezioni.EccezioneRogoSaltato;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,21 +25,19 @@ public final class Ballottaggio extends Giocatori
 
     public void segnalazioneBoia(String nome)
     {
-        Giocatore giocatore = getGiocatore(nome);
-        giocatore.segnalazioneBoia();
-        if(giocatore.isSegnalatoBoia()) annullaVotiBoia(nome);
+        getGiocatore(nome).segnalazioneBoia();
+        if(isSegnalatoBoia(nome)) annullaVotiBoia(nome);
     }
 
     public String getNomeGiocatorePerdente()
     {
         String soluzione = getNomeGiocatore(0);
-        String messaggio = "Il villaggio non ha trovato accordo su chi mandare al rogo: non viene bruciato nessuno!";
         boolean pareggio = isPareggioPresente();
         annullaVoti();
-        if(pareggio) throw new IllegalArgumentException(messaggio);
+        if(pareggio) throw new EccezioneRogoSaltato();
         boolean segnalato = isSegnalatoOratore(soluzione);
         annullaSegnalazioneOratore();
-        if(segnalato) throw new IllegalStateException(messaggio);
+        if(segnalato) throw new EccezioneRogoSaltato();
         return soluzione;
     }
 
@@ -49,6 +48,8 @@ public final class Ballottaggio extends Giocatori
     public void segnalazioneBorgomastro(String nome) { getGiocatore(nome).segnalazioneBorgomastro(); }
 
     public boolean isSegnalatoBorgomastro(String nome) { return getGiocatore(nome).isSegnalatoBorgomastro(); }
+
+    private boolean isSegnalatoBoia(String nome) { return getGiocatore(nome).isSegnalatoBoia(); }
 
     private boolean isSegnalatoOratore(String nome) { return getGiocatore(nome).isSegnalatoOratore(); }
 

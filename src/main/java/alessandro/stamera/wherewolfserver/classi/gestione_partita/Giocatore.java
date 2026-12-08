@@ -386,11 +386,14 @@ public final class Giocatore
     {
         EsitoAttacco esito = ruolo.vampirizzazione();
         if(isStregato()) esito = FALLITO;
-        else if(esito != GIULIETTA_BECCATA)
-        {
-            if(isGiocatoreLupizzato()) esito = MORTO;
-            else if(tratti.isProtezioneVampiroPresente()) esito = FALLITO;
-        }
+        else if(esito != GIULIETTA_BECCATA) esito = getEsitoVampirizzazioneNonGiulietta(esito);
+        return esito;
+    }
+
+    private EsitoAttacco getEsitoVampirizzazioneNonGiulietta(EsitoAttacco esito)
+    {
+        if(isGiocatoreLupizzato()) esito = MORTO;
+        else if(tratti.isProtezioneVampiroPresente()) esito = FALLITO;
         return esito;
     }
 
@@ -494,6 +497,10 @@ public final class Giocatore
     public boolean isViaggiatore() { return ruolo.isViaggiatore(); }
 
     public EsitoGuarigione guarigione() { return ruolo.guarigione(); }
+
+    public boolean isFazioneVampiro() { return ruolo.isFazioneVampiro() || (fazione == VAMPIRO); }
+
+    public boolean isFazioneNosferatu() { return ruolo.isFazioneNosferatu() || (fazione == NOSFERATU); }
 
     private EsitoAttacco getEsitoFallimentoAttacco()
     {

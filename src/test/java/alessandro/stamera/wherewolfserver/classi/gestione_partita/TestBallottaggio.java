@@ -14,7 +14,7 @@ public final class TestBallottaggio
 {
 
     private static final String ERRORE_ROGO_SALTATO =
-        "Il villaggio non ha trovato accordo su chi mandare al rogo: non viene bruciato nessuno!";
+        "Il Villaggio non ha trovato accordo su chi mandare al rogo: non viene bruciato nessuno!";
 
     private Ballottaggio ballottaggio;
 
@@ -50,9 +50,9 @@ public final class TestBallottaggio
     @ParameterizedTest @CsvSource
     (
         {
-            "Angelo custode, 2", "Altra guardia, 2", "Assassino, 2", "Cacciatore, 2", "Capo branco, 0", "Cappuccetto rosso, 2",
-            "Contadino eroe, 2", "Contadino discendente dei lupi, 2", "Contadino mostro, 2", "Eremita, 2", "Guaritore, 0", "Lupo del branco, 0",
-            "Peccatore, 2"
+            "Angelo custode, 2", "Altra guardia, 2", "Assassino, 2", "Azzeccagarbugli, 2", "Cacciatore, 2", "Capo branco, 0",
+            "Cappuccetto rosso, 2", "Contadino eroe, 2", "Contadino discendente dei lupi, 2", "Contadino mostro, 2", "Eremita, 2", "Guaritore, 0",
+            "Lupo del branco, 0", "Peccatore, 2"
         }
     )
     public void testSegnalazioneBoia(String nomeRuolo, int risultato)
@@ -115,7 +115,7 @@ public final class TestBallottaggio
         aggiungiGiocatori(giocatori);
         for(int i = 0; i < giocatori.length - 1; i++) segnalazioneOratore(giocatori[i][0]);
         incrementaVoti(giocatori[1][0], 3);
-        assertThatIllegalStateException().isThrownBy(this::getNomeGiocatorePerdente).withMessage(ERRORE_ROGO_SALTATO);
+        assertThatIllegalArgumentException().isThrownBy(this::getNomeGiocatorePerdente).withMessage(ERRORE_ROGO_SALTATO);
     }
 
     @Test public void testSegnalazioneOratoreNonRiuscita()

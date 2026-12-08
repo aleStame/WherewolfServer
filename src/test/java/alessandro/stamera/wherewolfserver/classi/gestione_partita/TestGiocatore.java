@@ -115,6 +115,12 @@ public final class TestGiocatore
         verificaVero(giocatore.isNonMorto());
     }
 
+    @Test public void testFallimentoProgenizzazioneNosferatuGiocatoreProtetto()
+    {
+        giocatore.aggiungiProtezione(getRuolo("Nosferatu"));
+        verificaAttaccoFallito(giocatore.progenizzazioneNosferatu());
+    }
+
     @ParameterizedTest @CsvSource
     (
         {
@@ -148,7 +154,7 @@ public final class TestGiocatore
         verificaAttaccoAssassino(esito);
     }
 
-    @ParameterizedTest @CsvSource({ "Angelo custode", "Giullare" })
+    @ParameterizedTest @CsvSource({ "Azzeccagarbugli", "Giullare" })
     public void testAttaccoAssassinoVittimaAmata(String nomeRuolo)
     {
         cambiaRuolo(nomeRuolo);
@@ -239,7 +245,7 @@ public final class TestGiocatore
     }
 
     @ParameterizedTest
-    @CsvSource ( { "Assassino", "Bocca di rosa", "Borgomastro", "Capo gilda", "Guardia corrotta", "Ladra", "Mercante", "Oratore", "Spia" } )
+    @CsvSource({ "Assassino", "Bocca di rosa", "Borgomastro", "Capo gilda", "Guardia corrotta", "Ladra", "Mercante", "Oratore", "Spia" } )
     public void testAnnullamentoVotiDopoSegnalazioneAzzeccagarbugli(String nomeRuolo)
     {
         cambiaRuolo(nomeRuolo);
@@ -257,7 +263,8 @@ public final class TestGiocatore
             "Cappuccetto rosso", "Contadino eroe", "Contadino discendente dei lupi", "Contadino mostro", "Contadino normale", "Eremita",
             "Ghoul", "Giovane lupo", "Giulietta", "Giullare", "Goblin", "Guardia", "Guaritore", "Inquisitore", "Leprecauno", "Lupo del branco",
             "Lupo reietto", "Lupo solitario", "Mago", "Medium", "Megera", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oste", "Pazzo",
-            "Peccatore", "Posseduto", "Prete", "Sidhe", "Strega", "Sensitiva", "Templare", "Vampiro", "Veggente", "Viaggiatore"
+            "Peccatore", "Posseduto", "Prete", "Sidhe", "Strega", "Sensitiva", "Strega", "Templare", "Traditore", "Vampiro", "Veggente",
+            "Viaggiatore"
         }
     )
     public void testAccusaDopoSegnalazioneAzzeccagarbugli(String nomeRuolo)
@@ -999,12 +1006,22 @@ public final class TestGiocatore
         verificaAttaccoAssassino(ROMEO_BECCATO);
     }
 
-    @ParameterizedTest
-    @CsvSource({ "Altra guardia", "Assassino", "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi" })
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Assassino", "Azzeccagarbugli", "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi"
+        }
+    )
     public void testPassaPossedutoCorretto(String nomeRuolo)
     {
         cambiaRuolo(nomeRuolo);
         verificaCorrettoPassaggioPosseduto();
+    }
+
+    @Test public void testFallimentoPassaggioPosseduto()
+    {
+        giocatore.aggiungiProtezione(getRuolo("Posseduto"));
+        verificaAttaccoFallito(giocatore.passaPosseduto());
     }
 
     @Test public void testCapoBrancoControEremita()
@@ -1125,20 +1142,33 @@ public final class TestGiocatore
         verificaEsitoGildata(MORTO);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia, RIUSCITO", "Assassino, RIUSCITO" })
+    @ParameterizedTest
+    @CsvSource({ "Altra guardia, RIUSCITO", "Angelo custode, RIUSCITO", "Assassino, RIUSCITO", "Azzeccagarbugli, RIUSCITO" })
     public void testGuarigione(String nome, EsitoGuarigione esito)
     {
         cambiaRuolo(nome);
         assertThat(giocatore.guarigione()).isEqualTo(esito);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia, RIUSCITO", "Assassino, RIUSCITO" })
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia, RIUSCITO", "Assassino, RIUSCITO", "Angelo custode, RIUSCITO", "Azzeccagarbugli, RIUSCITO",
+            "Giulietta, GIULIETTA_BECCATA"
+        }
+    )
     public void testAttaccoCapoBranco(String nomeRuolo, EsitoAttacco esito)
     {
         verificaAttaccoLupo(nomeRuolo, "Capo branco", esito);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia, RIUSCITO", "Assassino, RIUSCITO" })
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia, RIUSCITO", "Angelo custode, RIUSCITO", "Assassino, RIUSCITO", "Azzeccagarbugli, RIUSCITO",
+            "Giulietta, GIULIETTA_BECCATA"
+        }
+    )
     public void testAttaccoLupoBranco(String nomeRuolo, EsitoAttacco esito)
     {
         verificaAttaccoLupo(nomeRuolo, "Lupo del branco", esito);
@@ -1171,6 +1201,8 @@ public final class TestGiocatore
         giocatore.aggiungiProtezione(ruolo);
         verificaAttaccoLupi(tipoLupo, FALLITO);
     }
+
+    private void verificaAttaccoFallito(EsitoAttacco valore) { verificaAttacco(valore, FALLITO); }
 
     private boolean isSegnalatoOratore() { return giocatore.isSegnalatoOratore(); }
 

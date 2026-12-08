@@ -229,7 +229,7 @@ public final class GiocatoriVivi extends Giocatori
         if(isPresente(nome))
         {
             Giocatore giocatore = getGiocatore(nome);
-            trovato = giocatore.isNonMorto() && giocatore.getFazione() == NOSFERATU;
+            trovato = giocatore.isNonMorto() && giocatore.isFazioneNosferatu();
         }
         return trovato;
     }
@@ -263,7 +263,7 @@ public final class GiocatoriVivi extends Giocatori
 
     public boolean isFazioneNosferatu(String nome) { return getFazione(nome) == NOSFERATU; }
 
-    public boolean isFazioneVampiro(String nome) { return getFazione(nome) == VAMPIRO; }
+    public boolean isFazioneVampiro(String nome) { return getGiocatore(nome).isFazioneVampiro(); }
 
     public String getNomeVampiro() { return getNomeGiocatore(getPosizioneVampiro()); }
 

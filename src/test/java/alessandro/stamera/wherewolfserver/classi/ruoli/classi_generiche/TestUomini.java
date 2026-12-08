@@ -21,29 +21,42 @@ import static org.mockito.Mockito.doCallRealMethod;
     @Mock Uomini ruolo;
 
     @ParameterizedTest @MethodSource("getEsempiEsitiPartita")
-    public void testEsitoPartita(Partita partita, EsitoPartita esito)
+    public void testEsitoPartita(Partita partita, EsitoPartita esito) { verificaEsitoPartita(partita, esito); }
+
+    @ParameterizedTest @MethodSource("getArgomentiPartiteVinte")
+    public void testVittoria(Partita partita) { verificaEsitoPartita(partita, VITTORIA); }
+
+    @ParameterizedTest @MethodSource("getArgomentiPartitePerse")
+    public void testSconfitta(Partita partita) { verificaPartitaPersa(partita); }
+
+    @ParameterizedTest @MethodSource("getCombinazioniPosseduto")
+    public void testEsitoPartitaPosseduto(String nomeRuolo, String tipoLupo)
     {
-        doCallRealMethod().when(ruolo).getEsitoPartita(partita);
-        assertThat(ruolo.getEsitoPartita(partita)).isEqualTo(esito);
+        verificaPartitaPersa(getEsempioVittoriaPosseduto(nomeRuolo, tipoLupo));
     }
 
-    @ParameterizedTest @MethodSource("getEsempiPartiteGuardieCriminali")
-    public void testEsitoPartitaGuardieCriminali(Partita partita)
-    {
-        doCallRealMethod().when(ruolo).getEsitoPartita(partita);
-        assertThat(ruolo.getEsitoPartita(partita)).isEqualTo(VITTORIA);
-    }
+    private void verificaPartitaPersa(Partita partita) { verificaEsitoPartita(partita, SCONFITTA); }
 
-    @ParameterizedTest @MethodSource("getCombinazioniPosseduto") public void testEsitoPartitaPosseduto(String nomeRuolo, String tipoLupo)
+    private static Stream<Arguments> getArgomentiPartitePerse()
     {
-        Partita partita = getEsempioVittoriaPosseduto(nomeRuolo, tipoLupo);
-        doCallRealMethod().when(ruolo).getEsitoPartita(partita);
-        assertThat(ruolo.getEsitoPartita(partita)).isEqualTo(SCONFITTA);
+        Arguments[] argomenti =
+        {
+            Arguments.of(new Partita(new String[][] { { "Ben", "Azzeccagarbugli" }, { "Steve", "Capo branco" } })),
+            Arguments.of(new Partita(new String[][] { { "Shuri", "Azzeccagarbugli" }, { "Scott", "Contadino mostro" } })),
+            Arguments.of(new Partita(new String[][] { { "Kamala", "Azzeccagarbugli" }, { "Logan", "Giovane lupo" } })),
+            Arguments.of(new Partita(new String[][] { { "Charles", "Azzeccagarbugli" }, { "Peppe", "Lupo del branco" } })),
+            Arguments.of(new Partita(new String[][] { { "Richard", "Azzeccagarbugli" }, { "Pippo", "Lupo reietto" } })),
+            Arguments.of(new Partita(new String[][] { { "Ermenegildo", "Azzeccagarbugli" }, { "Keith", "Lupo solitario" } })),
+            Arguments.of(new Partita(new String[][] { { "Daniele", "Azzeccagarbugli" }, { "Ron", "Negromante" } })),
+            Arguments.of(new Partita(new String[][] { { "James", "Azzeccagarbugli" }, { "Harry", "Nosferatu" } })),
+            Arguments.of(new Partita(new String[][] { { "Davide", "Azzeccagarbugli" }, { "Rocco", "Vampiro" } }))
+        };
+        return stream(argomenti);
     }
 
     private static Stream<Arguments> getCombinazioniPosseduto()
     {
-        String[] nomiRuoli = { "Altra guardia" };
+        String[] nomiRuoli = { "Altra guardia", "Azzeccagarbugli" };
         String[] tipiLupi = { "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" };
         Arguments[] argomenti = new Arguments[nomiRuoli.length * tipiLupi.length];
         int i = 0;
@@ -82,12 +95,9 @@ import static org.mockito.Mockito.doCallRealMethod;
         partita.terminaNotte();
     }
 
-    private static Stream<Arguments> getEsempiPartiteGuardieCriminali()
-    {
-        return stream(getArgomentiTestPartiteGuardieCriminali());
-    }
+    private static Stream<Arguments> getArgomentiPartiteVinte() { return stream(getEsempiPartiteVinte()); }
 
-    private static Arguments[] getArgomentiTestPartiteGuardieCriminali()
+    private static Arguments[] getEsempiPartiteVinte()
     {
         Partita[] partite = getPartiteVinte();
         Arguments[] argomenti = new Arguments[partite.length];
@@ -103,7 +113,51 @@ import static org.mockito.Mockito.doCallRealMethod;
             new Partita(new String[][] { { "Tommaso", "Altra guardia" }, { "Antonio", "Guardia" }, { "Aurora", "Capo gilda" } }),
             new Partita(new String[][] { { "Raffaele", "Altra guardia" }, { "Andrea", "Guardia" }, { "Elene", "Guardia corrotta" } }),
             new Partita(new String[][] { { "Francesco", "Altra guardia" }, { "Matteo", "Guardia" }, { "Monica", "Spia" } }),
-            new Partita(new String[][] { { "Michele", "Altra guardia" }, { "Giulia", "Guardia" }, { "Sara", "Ladra" } })
+            new Partita(new String[][] { { "Michele", "Altra guardia" }, { "Giulia", "Guardia" }, { "Sara", "Ladra" } }),
+            new Partita(new String[][] { { "Renzo", "Azzeccagarbugli" }, { "Lucia", "Altra guardia" } }),
+            new Partita(new String[][] { { "Anna", "Azzeccagarbugli" }, { "Sofia", "Angelo custode" } }),
+            new Partita(new String[][] { { "Valeria", "Azzeccagarbugli" }, { "Adriano", "Assassino" } }),
+            new Partita(new String[][] { { "Valeria", "Azzeccagarbugli" }, { "Adriano", "Bardo" } }),
+            new Partita(new String[][] { { "Nadia", "Azzeccagarbugli" }, { "Michele", "Becchino" } }),
+            new Partita(new String[][] { { "Carlo", "Azzeccagarbugli" }, { "Vanessa", "Bocca di rosa" } }),
+            new Partita(new String[][] { { "Valeria", "Azzeccagarbugli" }, { "Katia", "Boia" } }),
+            new Partita(new String[][] { { "Claudio", "Azzeccagarbugli" }, { "Michelle", "Borgomastro" } }),
+            new Partita(new String[][] { { "Ale", "Azzeccagarbugli" }, { "Franz", "Bracconiere" } }),
+            new Partita(new String[][] { { "Ale", "Azzeccagarbugli" }, { "Franz", "Cacciatore" } }),
+            new Partita(new String[][] { { "Gigi", "Azzeccagarbugli" }, { "Ross", "Cacciatore di vampiri" } }),
+            new Partita(new String[][] { { "Christian", "Azzeccagarbugli" }, { "Massimo", "Capo gilda" } }),
+            new Partita(new String[][] { { "Bruno", "Azzeccagarbugli" }, { "Max", "Cappuccetto rosso" } }),
+            new Partita(new String[][] { { "Ely", "Azzeccagarbugli" }, { "Noemi", "Contadino discendente dei lupi" } }),
+            new Partita(new String[][] { { "Gaia", "Azzeccagarbugli" }, { "Chiara", "Contadino eroe" } }),
+            new Partita(new String[][] { { "Laura", "Azzeccagarbugli" }, { "Claudia", "Contadino normale" } }),
+            new Partita(new String[][] { { "Robert", "Azzeccagarbugli" }, { "Chris", "Eremita" } }),
+            new Partita(new String[][] { { "Patrick", "Azzeccagarbugli" }, { "Ian", "Ghoul" } }),
+            new Partita(new String[][] { { "Rebecca", "Azzeccagarbugli" }, { "Florence", "Giulietta" } }),
+            new Partita(new String[][] { { "Timothee", "Azzeccagarbugli" }, { "Odessa", "Giullare" } }),
+            new Partita(new String[][] { { "Gabriella", "Azzeccagarbugli" }, { "Raf", "Goblin" } }),
+            new Partita(new String[][] { { "Francesco", "Azzeccagarbugli" }, { "Margherita", "Guardia" } }),
+            new Partita(new String[][] { { "Irvano", "Azzeccagarbugli" }, { "Aurora", "Guardia corrotta" } }),
+            new Partita(new String[][] { { "Jim", "Azzeccagarbugli" }, { "Laura", "Guaritore" } }),
+            new Partita(new String[][] { { "Alessandro", "Azzeccagarbugli" }, { "Damiano", "Inquisitore" } }),
+            new Partita(new String[][] { { "Antonio", "Azzeccagarbugli" }, { "Sebastiano", "Eremita" } }),
+            new Partita(new String[][] { { "Elena", "Azzeccagarbugli" }, { "Giovanni", "Ladra" } }),
+            new Partita(new String[][] { { "Sean", "Azzeccagarbugli" }, { "James", "Leprecauno" } }),
+            new Partita(new String[][] { { "Cedric", "Azzeccagarbugli" }, { "Lucio", "Mago" } }),
+            new Partita(new String[][] { { "Luciano", "Azzeccagarbugli" }, { "Lucia", "Medium" } }),
+            new Partita(new String[][] { { "Nanni", "Azzeccagarbugli" }, { "Luciana", "Megera" } }),
+            new Partita(new String[][] { { "Kevin", "Azzeccagarbugli" }, { "Lucilla", "Mercante" } }),
+            new Partita(new String[][] { { "Filippo", "Azzeccagarbugli" }, { "Loredana", "Monaco" } }),
+            new Partita(new String[][] { { "Sarah", "Azzeccagarbugli" }, { "David", "Nonna" } }),
+            new Partita(new String[][] { { "Alyson", "Azzeccagarbugli" }, { "Amber", "Oratore" } }),
+            new Partita(new String[][] { { "Charisma", "Azzeccagarbugli" }, { "Lucius", "Oste" } }),
+            new Partita(new String[][] { { "Addolorata", "Azzeccagarbugli" }, { "Carmela", "Pazzo" } }),
+            new Partita(new String[][] { { "Barbara", "Azzeccagarbugli" }, { "Annunziata", "Peccatore" } }),
+            new Partita(new String[][] { { "Camilla", "Azzeccagarbugli" }, { "Daria", "Prete" } }),
+            new Partita(new String[][] { { "Carmine", "Azzeccagarbugli" }, { "Mattia", "Sensitiva" } }),
+            new Partita(new String[][] { { "Girolamo", "Azzeccagarbugli" }, { "Matteo", "Spia" } }),
+            new Partita(new String[][] { { "Giordano", "Azzeccagarbugli" }, { "Mario", "Strega" } }),
+            new Partita(new String[][] { { "Aldo", "Azzeccagarbugli" }, { "Giacomo", "Templare" } }),
+            new Partita(new String[][] { { "Giovanni", "Azzeccagarbugli" }, { "Marina", "Veggente" } })
         };
     }
 
@@ -302,6 +356,12 @@ import static org.mockito.Mockito.doCallRealMethod;
         Partita partita = new Partita(ruoli);
         for(String nomeVittima : nomiVittime) partita.attaccoVampiro(nomeVittima);
         return partita;
+    }
+
+    private void verificaEsitoPartita(Partita partita, EsitoPartita esito)
+    {
+        doCallRealMethod().when(ruolo).getEsitoPartita(partita);
+        assertThat(ruolo.getEsitoPartita(partita)).isEqualTo(esito);
     }
 
 }

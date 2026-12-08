@@ -329,7 +329,7 @@ public final class TestGiocatoriVivi
     }
 
     @ParameterizedTest
-    @CsvSource({ "Assassino", "Capo gilda", "Spia", "Ladra", "Bocca di rosa", "Borgomastro", "Mercante", "Oratore" })
+    @CsvSource({ "Assassino", "Capo gilda", "Guardia corrotta", "Spia", "Ladra", "Bocca di rosa", "Borgomastro", "Mercante", "Oratore" })
     public void testAzzeramentoAzzeccagarbugli(String nomeRuolo)
     {
         String nome = "Rodolfo";
@@ -349,8 +349,8 @@ public final class TestGiocatoriVivi
             "Altra guardia", "Bardo", "Becchino", "Boia", "Bracconiere", "Cacciatore", "Cacciatore di vampiri", "Capo branco",
             "Cappuccetto rosso", "Contadino eroe", "Contadino mostro", "Contadino normale", "Eremita", "Ghoul", "Giulietta", "Giullare", "Goblin",
             "Guardia", "Guaritore", "Giovane lupo", "Inquisitore", "Leprecauno", "Lupo del branco", "Lupo reietto", "Lupo solitario", "Mago",
-            "Medium", "Megera", "Monaco", "Negromante", "Nonna", "Nosferatu", "Pazzo", "Peccatore", "Posseduto", "Prete", "Sensitiva", "Sidhe",
-            "Templare"
+            "Medium", "Megera", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oste", "Pazzo", "Peccatore", "Posseduto", "Prete", "Sensitiva",
+            "Sidhe", "Templare"
         }
     )
     public void testSegnalazioneAzzeccagarbugliAmato(String nomeRuolo)
@@ -371,8 +371,8 @@ public final class TestGiocatoriVivi
             "Altra guardia", "Angelo custode", "Bardo", "Becchino", "Boia", "Bracconiere", "Cacciatore", "Cacciatore di vampiri", "Capo branco",
             "Cappuccetto rosso", "Contadino discendente dei lupi", "Contadino eroe", "Contadino mostro", "Contadino normale", "Eremita", "Ghoul",
             "Giulietta", "Giullare", "Goblin", "Guardia", "Guaritore", "Giovane lupo", "Inquisitore", "Leprecauno", "Lupo del branco",
-            "Lupo reietto", "Lupo solitario", "Mago", "Medium", "Megera", "Monaco", "Negromante", "Nonna", "Nosferatu", "Pazzo", "Peccatore",
-            "Posseduto", "Prete", "Sensitiva", "Sidhe", "Templare"
+            "Lupo reietto", "Lupo solitario", "Mago", "Medium", "Megera", "Monaco", "Negromante", "Nonna", "Nosferatu", "Pazzo", "Oste",
+            "Peccatore", "Posseduto", "Prete", "Sensitiva", "Sidhe", "Strega", "Templare", "Traditore", "Vampiro", "Veggente", "Viaggiatore"
         }
     )
     public void testSegnalazioneAzzeccagarbugli(String nomeRuolo)
@@ -1727,9 +1727,9 @@ public final class TestGiocatoriVivi
     @ParameterizedTest @CsvSource
     (
         {
-            "Altra guardia, RIUSCITO", "Angelo custode, RIUSCITO", "Assassino, RIUSCITO", "Cacciatore, RIUSCITO",
-            "Cappuccetto rosso, ULTIMO_LUPO_UCCIDE_CAPPUCCETTO_ROSSO", "Lupo del branco, RIUSCITO", "Lupo reietto, FALLITO",
-            "Lupo solitario, FALLITO", "Traditore, TRADITORE_BECCATO"
+            "Altra guardia, RIUSCITO", "Angelo custode, RIUSCITO", "Assassino, RIUSCITO", "Azzeccagarbugli, RIUSCITO", "Cacciatore, RIUSCITO",
+            "Cappuccetto rosso, ULTIMO_LUPO_UCCIDE_CAPPUCCETTO_ROSSO", "Giulietta, GIULIETTA_BECCATA", "Lupo del branco, RIUSCITO",
+            "Lupo reietto, FALLITO", "Lupo solitario, FALLITO", "Traditore, TRADITORE_BECCATO"
         }
     )
     public void testAttaccoCapoBranco(String nomeRuolo, EsitoAttacco esito)
@@ -2032,7 +2032,10 @@ public final class TestGiocatoriVivi
         verificaAuraNeraControlloVeggente(nomeContadino);
     }
 
-    @ParameterizedTest @CsvSource({ "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi" })
+    @ParameterizedTest @CsvSource
+    (
+        { "Altra guardia", "Assassino", "Azzeccagarbugli", "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi" }
+    )
     public void testPassaPossedutoCorretto(String nomeRuolo)
     {
         String nome = "Grazia";
@@ -2040,7 +2043,8 @@ public final class TestGiocatoriVivi
         verificaCorrettoPassaggioPosseduto(nome);
     }
 
-    @ParameterizedTest @CsvSource({ "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi" })
+    @ParameterizedTest
+    @CsvSource({ "Assassino", "Azzeccagarbugli", "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi" })
     public void testPassaPossedutoFallitoRomeo(String nomeRuolo)
     {
         String nome = "Grazia", nomeGiulietta = "Maria Grazia", nomePosseduto = "Giancarlo";
@@ -2049,7 +2053,8 @@ public final class TestGiocatoriVivi
         assertThat(giocatori.passaPosseduto(nome)).isEqualTo(ROMEO_BECCATO);
     }
 
-    @ParameterizedTest @CsvSource({ "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi" })
+    @ParameterizedTest
+    @CsvSource({ "Assassino", "Azzeccagarbugli", "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi" })
     public void testPassaPossedutoFallitoStregato(String nomeRuolo)
     {
         String nome = "Grazia", nomeGiulietta = "Maria Grazia", nomePosseduto = "Giancarlo";
