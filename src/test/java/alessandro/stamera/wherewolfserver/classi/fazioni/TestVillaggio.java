@@ -50,7 +50,7 @@ public final class TestVillaggio
 
     @Test public void testPosseduto() { verificaFalso(ruolo.isPosseduto()); }
 
-    @Test public void testVampiro() { verificaFalso(ruolo.isVampiro()); }
+    @Test public void testVampiro() { verificaFalso(ruolo.isFazioneVampiro()); }
 
     @Test public void testVillaggio() { assertThat(ruolo.isVillaggio()).isTrue(); }
 
