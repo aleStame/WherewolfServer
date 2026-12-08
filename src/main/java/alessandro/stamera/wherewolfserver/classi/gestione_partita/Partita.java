@@ -683,8 +683,7 @@ public final class Partita
     private void vampirizzazioneGiulietta(String nomeRomeo)
     {
         if(vivi.isStregato(nomeRomeo)) vivi.aggiungiProtezioneCreatureOmbra(nomeRomeo);
-        String messaggio = "A seguito della vampirizzazione di Giulietta (" + vivi.getNomeGiulietta() + "), " + nomeRomeo + " non è più Romeo.";
-        throw new IllegalStateException(messaggio);
+        throw new EccezioneVampirizzazioneGiulietta(vivi.getNomeGiulietta(), nomeRomeo);
     }
 
     private void protezioneContadinoMostroStrega()
