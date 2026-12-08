@@ -118,7 +118,7 @@ public final class TestGiocatore
     @Test public void testFallimentoProgenizzazioneNosferatuGiocatoreProtetto()
     {
         giocatore.aggiungiProtezione(getRuolo("Nosferatu"));
-        verificaAttacco(giocatore.progenizzazioneNosferatu(), FALLITO);
+        verificaAttaccoFallito(giocatore.progenizzazioneNosferatu());
     }
 
     @ParameterizedTest @CsvSource
@@ -1005,8 +1005,12 @@ public final class TestGiocatore
         verificaAttaccoAssassino(ROMEO_BECCATO);
     }
 
-    @ParameterizedTest
-    @CsvSource({ "Altra guardia", "Assassino", "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi" })
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Assassino", "Azzeccagarbugli", "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi"
+        }
+    )
     public void testPassaPossedutoCorretto(String nomeRuolo)
     {
         cambiaRuolo(nomeRuolo);
@@ -1016,7 +1020,7 @@ public final class TestGiocatore
     @Test public void testFallimentoPassaggioPosseduto()
     {
         giocatore.aggiungiProtezione(getRuolo("Posseduto"));
-        verificaAttacco(giocatore.passaPosseduto(), FALLITO);
+        verificaAttaccoFallito(giocatore.passaPosseduto());
     }
 
     @Test public void testCapoBrancoControEremita()
@@ -1196,6 +1200,8 @@ public final class TestGiocatore
         giocatore.aggiungiProtezione(ruolo);
         verificaAttaccoLupi(tipoLupo, FALLITO);
     }
+
+    private void verificaAttaccoFallito(EsitoAttacco valore) { verificaAttacco(valore, FALLITO); }
 
     private boolean isSegnalatoOratore() { return giocatore.isSegnalatoOratore(); }
 
