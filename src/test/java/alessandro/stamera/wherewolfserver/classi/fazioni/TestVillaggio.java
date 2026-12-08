@@ -36,6 +36,8 @@ public final class TestVillaggio
 
     @Test public void testCriminale() { verificaFalso(ruolo.isCriminale()); }
 
+    @Test public void testInquisizione() { verificaFalso(ruolo.isInquisizione()); }
+
     @Test public void testLupo() { verificaFalso(ruolo.isLupo()); }
 
     @Test public void testNosferatu() { verificaFalso(ruolo.isNosferatu()); }
@@ -119,10 +121,10 @@ public final class TestVillaggio
             new Partita(new String[][] { { "Joseph", "Altra guardia" }, { "Morgane", "Nosferatu" } }),
             new Partita(new String[][] { { "Anthony", "Altra guardia" }, { "Dalia", "Posseduto" } }),
             new Partita(new String[][] { { "James", "Altra guardia" }, { "Anna Maria", "Vampiro" } }),
-            getPartitaContadinoLupizzato("Altra guardia", "Capo branco"),
-            getPartitaContadinoLupizzato("Altra guardia", "Lupo del branco"),
-            getPartitaContadinoLupizzato("Altra guardia", "Lupo reietto"),
-            getPartitaContadinoLupizzato("Altra guardia", "Lupo solitario")
+            getPartitaContadinoLupizzato("Capo branco"),
+            getPartitaContadinoLupizzato("Lupo del branco"),
+            getPartitaContadinoLupizzato("Lupo reietto"),
+            getPartitaContadinoLupizzato("Lupo solitario")
         };
         return
             Stream.of
@@ -153,10 +155,10 @@ public final class TestVillaggio
 
     private void verificaFalso(boolean valore) { assertThat(valore).isFalse(); }
 
-    private static Partita getPartitaContadinoLupizzato(String nomeRuolo, String tipoLupo)
+    private static Partita getPartitaContadinoLupizzato(String tipoLupo)
     {
         String nomeContadino = "Pino", nomeLupo = "Lucio";
-        String[][] giocatori = { { "Anna", nomeRuolo }, { nomeLupo, tipoLupo }, { nomeContadino, "Contadino discendente dei lupi" } };
+        String[][] giocatori = { { "Anna", "Altra guardia"}, { nomeLupo, tipoLupo }, { nomeContadino, "Contadino discendente dei lupi" } };
         Partita partita = new Partita(giocatori);
         assertThatIllegalArgumentException().isThrownBy(() -> partita.attaccoLupi(tipoLupo, nomeContadino));
         partita.incrementaVoti(nomeLupo, 2);
