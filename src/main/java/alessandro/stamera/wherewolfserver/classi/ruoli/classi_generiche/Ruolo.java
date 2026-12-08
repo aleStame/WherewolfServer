@@ -288,6 +288,12 @@ public class Ruolo
 
     public boolean isVeggente() { return false; }
 
+    public boolean isFazioneNosferatu() { return getFazione() == NOSFERATU; }
+
+    public boolean isFazionePosseduto() { return getFazione() == POSSEDUTO; }
+
+    public boolean isFazioneVampiro() { return getFazione() == VAMPIRO; }
+
     private boolean controlloTrattiOscuri()
     {
         return isTrattoPresente(CREATURA_OMBRA) || isTrattoPresente(LUPO_MANNARO) || isTrattoPresente(NON_MORTO) || isMaledetto();

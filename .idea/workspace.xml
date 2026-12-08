@@ -4,8 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testVampirizzazioneAngeloCustode riuscito">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testAccusaSegnalazioneAzzeccagarbugli riuscito">
+      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -76,28 +76,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Gradle.Download Sources.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestGiocatoriVivi.testSuicidioCapoBrancoAmato.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestPartita.testAttaccoLupoAmatoContadinoStregato.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestPartita.testPoterePossedutoAmatoPrete.executor&quot;: &quot;Debug&quot;,
-    &quot;Gradle.TestPartita.testVampirizzazionePossedutoAmato.executor&quot;: &quot;Debug&quot;,
-    &quot;Gradle.TestPartita.testVittoriaAngeloCustodeEliminato.executor&quot;: &quot;Debug&quot;,
-    &quot;Gradle.Tests in 'wherewolfserver.test'.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.wherewolf.server.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;develop&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.Download Sources.executor": "Run",
+    "Gradle.TestGiocatoriVivi.testSuicidioCapoBrancoAmato.executor": "Run",
+    "Gradle.TestPartita.testAttaccoLupoAmatoContadinoStregato.executor": "Run",
+    "Gradle.TestPartita.testPoterePossedutoAmatoPrete.executor": "Debug",
+    "Gradle.TestPartita.testRogoAnnullatoOratore.executor": "Debug",
+    "Gradle.TestPartita.testVampirizzazionePossedutoAmato.executor": "Debug",
+    "Gradle.TestPartita.testVittoriaAngeloCustodeEliminato.executor": "Debug",
+    "Gradle.Tests in 'wherewolfserver.test'.executor": "Run",
+    "Gradle.wherewolf.server.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "git-widget-placeholder": "feature/finalizzazioneAzzeccagarbugli",
+    "kotlin-language-version-configured": "true",
+    "settings.editor.selected.configurable": "preferences.pluginManager"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />
@@ -138,33 +139,6 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="TestGiocatoriVivi.testSuicidioCapoBrancoAmato" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;alessandro.stamera.wherewolfserver.classi.gestione_partita.TestGiocatoriVivi.testSuicidioCapoBrancoAmato&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <GradleProfilingDisabled>false</GradleProfilingDisabled>
-      <GradleCoverageDisabled>false</GradleCoverageDisabled>
-      <method v="2" />
-    </configuration>
     <configuration name="TestPartita.testAttaccoLupoAmatoContadinoStregato" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -179,6 +153,33 @@
             <option value=":test" />
             <option value="--tests" />
             <option value="&quot;alessandro.stamera.wherewolfserver.classi.gestione_partita.TestPartita.testAttaccoLupoAmatoContadinoStregato&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
+    </configuration>
+    <configuration name="TestPartita.testRogoAnnullatoOratore" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;alessandro.stamera.wherewolfserver.classi.gestione_partita.TestPartita.testRogoAnnullatoOratore&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -299,10 +300,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="Gradle.Tests in 'wherewolfserver.test'" />
+        <item itemvalue="Gradle.TestPartita.testRogoAnnullatoOratore" />
         <item itemvalue="Gradle.TestPartita.testVittoriaAngeloCustodeEliminato" />
         <item itemvalue="Gradle.TestPartita.testAttaccoLupoAmatoContadinoStregato" />
         <item itemvalue="Gradle.TestPartita.testVampirizzazionePossedutoAmato" />
-        <item itemvalue="Gradle.TestGiocatoriVivi.testSuicidioCapoBrancoAmato" />
       </list>
     </recent_temporary>
   </component>
@@ -315,399 +316,399 @@
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
     </task>
-    <task id="LOCAL-00755" summary="ROSSO: testTriploAttaccoLadraAmata non riuscito">
+    <task id="LOCAL-00811" summary="ROSSO: testFazioneVampiro non riuscito">
       <option name="closed" value="true" />
-      <created>1796291013301</created>
-      <option name="number" value="00755" />
-      <option name="presentableId" value="LOCAL-00755" />
+      <created>1796653952434</created>
+      <option name="number" value="00811" />
+      <option name="presentableId" value="LOCAL-00811" />
       <option name="project" value="LOCAL" />
-      <updated>1796291013303</updated>
+      <updated>1796653952436</updated>
     </task>
-    <task id="LOCAL-00756" summary="VERDE: testTriploAttaccoLadraAmata riuscito">
+    <task id="LOCAL-00812" summary="VERDE: testFazioneVampiro riuscito">
       <option name="closed" value="true" />
-      <created>1796294643596</created>
-      <option name="number" value="00756" />
-      <option name="presentableId" value="LOCAL-00756" />
+      <created>1796654297706</created>
+      <option name="number" value="00812" />
+      <option name="presentableId" value="LOCAL-00812" />
       <option name="project" value="LOCAL" />
-      <updated>1796294643596</updated>
+      <updated>1796654297706</updated>
     </task>
-    <task id="LOCAL-00757" summary="VERDE DIRETTO: testTriploAttaccoLadraAmata riuscito">
+    <task id="LOCAL-00813" summary="VERDE DIRETTO: testNosferatu riuscito">
       <option name="closed" value="true" />
-      <created>1796296218560</created>
-      <option name="number" value="00757" />
-      <option name="presentableId" value="LOCAL-00757" />
+      <created>1796654607217</created>
+      <option name="number" value="00813" />
+      <option name="presentableId" value="LOCAL-00813" />
       <option name="project" value="LOCAL" />
-      <updated>1796296218561</updated>
+      <updated>1796654607217</updated>
     </task>
-    <task id="LOCAL-00758" summary="VERDE DIRETTO: testControlloMagoAmato riuscito">
+    <task id="LOCAL-00814" summary="VERDE DIRETTO: testFazioneVampiro riuscito">
       <option name="closed" value="true" />
-      <created>1796304769222</created>
-      <option name="number" value="00758" />
-      <option name="presentableId" value="LOCAL-00758" />
+      <created>1796654773792</created>
+      <option name="number" value="00814" />
+      <option name="presentableId" value="LOCAL-00814" />
       <option name="project" value="LOCAL" />
-      <updated>1796304769222</updated>
+      <updated>1796654773792</updated>
     </task>
-    <task id="LOCAL-00759" summary="REFACTORING: definizione del metodo verificaMisticismo">
+    <task id="LOCAL-00815" summary="VERDE DIRETTO: testPosseduto riuscito">
       <option name="closed" value="true" />
-      <created>1796304979495</created>
-      <option name="number" value="00759" />
-      <option name="presentableId" value="LOCAL-00759" />
+      <created>1796655023399</created>
+      <option name="number" value="00815" />
+      <option name="presentableId" value="LOCAL-00815" />
       <option name="project" value="LOCAL" />
-      <updated>1796304979495</updated>
+      <updated>1796655023399</updated>
     </task>
-    <task id="LOCAL-00760" summary="VERDE DIRETTO: testMisticismoAmato riuscito">
+    <task id="LOCAL-00816" summary="VERDE DIRETTO: testVittoria riuscito">
       <option name="closed" value="true" />
-      <created>1796305399360</created>
-      <option name="number" value="00760" />
-      <option name="presentableId" value="LOCAL-00760" />
+      <created>1796659534529</created>
+      <option name="number" value="00816" />
+      <option name="presentableId" value="LOCAL-00816" />
       <option name="project" value="LOCAL" />
-      <updated>1796305399361</updated>
+      <updated>1796659534530</updated>
     </task>
-    <task id="LOCAL-00761" summary="VERDE DIRETTO: testControlloAmatoMedium riuscito">
+    <task id="LOCAL-00817" summary="REFACTORING: definizione del metodo verificaEsitoPartita">
       <option name="closed" value="true" />
-      <created>1796307096565</created>
-      <option name="number" value="00761" />
-      <option name="presentableId" value="LOCAL-00761" />
+      <created>1796661111538</created>
+      <option name="number" value="00817" />
+      <option name="presentableId" value="LOCAL-00817" />
       <option name="project" value="LOCAL" />
-      <updated>1796307096565</updated>
+      <updated>1796661111539</updated>
     </task>
-    <task id="LOCAL-00762" summary="ROSSO: testProgenizzazioneCapoGildaAmatoMortoPostGildata non riuscito">
+    <task id="LOCAL-00818" summary="VERDE DIRETTO: testSconfitta riuscito">
       <option name="closed" value="true" />
-      <created>1796310378642</created>
-      <option name="number" value="00762" />
-      <option name="presentableId" value="LOCAL-00762" />
+      <created>1796662905911</created>
+      <option name="number" value="00818" />
+      <option name="presentableId" value="LOCAL-00818" />
       <option name="project" value="LOCAL" />
-      <updated>1796310378642</updated>
+      <updated>1796662905911</updated>
     </task>
-    <task id="LOCAL-00763" summary="VERDE: testProgenizzazioneCapoGildaAmatoMortoPostGildata riuscito">
+    <task id="LOCAL-00819" summary="REFACTORING: definizione del metodo verificaPartitaPersa">
       <option name="closed" value="true" />
-      <created>1796310700611</created>
-      <option name="number" value="00763" />
-      <option name="presentableId" value="LOCAL-00763" />
+      <created>1796663307989</created>
+      <option name="number" value="00819" />
+      <option name="presentableId" value="LOCAL-00819" />
       <option name="project" value="LOCAL" />
-      <updated>1796310700613</updated>
+      <updated>1796663307989</updated>
     </task>
-    <task id="LOCAL-00764" summary="VERDE DIRETTO: testPoterePosseduto riuscito">
+    <task id="LOCAL-00820" summary="VERDE DIRETTO: testAttaccoAssassinoVittimaAmata riuscito">
       <option name="closed" value="true" />
-      <created>1796313574220</created>
-      <option name="number" value="00764" />
-      <option name="presentableId" value="LOCAL-00764" />
+      <created>1796673879925</created>
+      <option name="number" value="00820" />
+      <option name="presentableId" value="LOCAL-00820" />
       <option name="project" value="LOCAL" />
-      <updated>1796313574220</updated>
+      <updated>1796673879926</updated>
     </task>
-    <task id="LOCAL-00765" summary="VERDE DIRETTO: testAttaccoPossedutoStregato riuscito">
+    <task id="LOCAL-00821" summary="VERDE DIRETTO: testAzzeramentoAzzeccagarbugli riuscito">
       <option name="closed" value="true" />
-      <created>1796314259160</created>
-      <option name="number" value="00765" />
-      <option name="presentableId" value="LOCAL-00765" />
+      <created>1796674908550</created>
+      <option name="number" value="00821" />
+      <option name="presentableId" value="LOCAL-00821" />
       <option name="project" value="LOCAL" />
-      <updated>1796314259160</updated>
+      <updated>1796674908566</updated>
     </task>
-    <task id="LOCAL-00766" summary="VERDE DIRETTO: testAttaccoPossedutoRomeo riuscito">
+    <task id="LOCAL-00822" summary="REFACTORING: definizione del metodo segnalazioneAzzeccagarbugli">
       <option name="closed" value="true" />
-      <created>1796314426995</created>
-      <option name="number" value="00766" />
-      <option name="presentableId" value="LOCAL-00766" />
+      <created>1796675248009</created>
+      <option name="number" value="00822" />
+      <option name="presentableId" value="LOCAL-00822" />
       <option name="project" value="LOCAL" />
-      <updated>1796314426995</updated>
+      <updated>1796675248009</updated>
     </task>
-    <task id="LOCAL-00767" summary="VERDE DIRETTO: testVampirizzazionePossedutoAmato riuscito">
+    <task id="LOCAL-00823" summary="VERDE DIRETTO: testSegnalazioneBoia riuscito">
       <option name="closed" value="true" />
-      <created>1796315157618</created>
-      <option name="number" value="00767" />
-      <option name="presentableId" value="LOCAL-00767" />
+      <created>1796675522621</created>
+      <option name="number" value="00823" />
+      <option name="presentableId" value="LOCAL-00823" />
       <option name="project" value="LOCAL" />
-      <updated>1796315157618</updated>
+      <updated>1796675522621</updated>
     </task>
-    <task id="LOCAL-00768" summary="VERDE DIRETTO: testVampirizzazionePossedutoAmatoVampiroRomeo riuscito">
+    <task id="LOCAL-00824" summary="REFACTORING: definizione del metodo isSegnalatoBoia">
       <option name="closed" value="true" />
-      <created>1796315590360</created>
-      <option name="number" value="00768" />
-      <option name="presentableId" value="LOCAL-00768" />
+      <created>1796675828231</created>
+      <option name="number" value="00824" />
+      <option name="presentableId" value="LOCAL-00824" />
       <option name="project" value="LOCAL" />
-      <updated>1796315590360</updated>
+      <updated>1796675828231</updated>
     </task>
-    <task id="LOCAL-00769" summary="VERDE DIRETTO: testVampirizzazionePossedutoAmatoVampiroStregato riuscito">
+    <task id="LOCAL-00825" summary="VERDE DIRETTO: testAttaccoCapoBranco riuscito">
       <option name="closed" value="true" />
-      <created>1796315728102</created>
-      <option name="number" value="00769" />
-      <option name="presentableId" value="LOCAL-00769" />
+      <created>1796676487685</created>
+      <option name="number" value="00825" />
+      <option name="presentableId" value="LOCAL-00825" />
       <option name="project" value="LOCAL" />
-      <updated>1796315728102</updated>
+      <updated>1796676487685</updated>
     </task>
-    <task id="LOCAL-00770" summary="VERDE DIRETTO: testControlloSensitivaAmato riuscito">
+    <task id="LOCAL-00826" summary="VERDE DIRETTO: testAttaccoCapoBranco riuscito">
       <option name="closed" value="true" />
-      <created>1796316155854</created>
-      <option name="number" value="00770" />
-      <option name="presentableId" value="LOCAL-00770" />
+      <created>1796676837149</created>
+      <option name="number" value="00826" />
+      <option name="presentableId" value="LOCAL-00826" />
       <option name="project" value="LOCAL" />
-      <updated>1796316155854</updated>
+      <updated>1796676837150</updated>
     </task>
-    <task id="LOCAL-00771" summary="ROSSO: testAttaccoLupi non riuscito">
+    <task id="LOCAL-00827" summary="VERDE DIRETTO: testAttaccoCapoBranco riuscito">
       <option name="closed" value="true" />
-      <created>1796316645349</created>
-      <option name="number" value="00771" />
-      <option name="presentableId" value="LOCAL-00771" />
+      <created>1796677101142</created>
+      <option name="number" value="00827" />
+      <option name="presentableId" value="LOCAL-00827" />
       <option name="project" value="LOCAL" />
-      <updated>1796316645349</updated>
+      <updated>1796677101142</updated>
     </task>
-    <task id="LOCAL-00772" summary="VERDE: testAttaccoLupi riuscito">
+    <task id="LOCAL-00828" summary="VERDE DIRETTO: testAttaccoCapoBranco riuscito">
       <option name="closed" value="true" />
-      <created>1796316998658</created>
-      <option name="number" value="00772" />
-      <option name="presentableId" value="LOCAL-00772" />
+      <created>1796677594834</created>
+      <option name="number" value="00828" />
+      <option name="presentableId" value="LOCAL-00828" />
       <option name="project" value="LOCAL" />
-      <updated>1796316998658</updated>
+      <updated>1796677594834</updated>
     </task>
-    <task id="LOCAL-00773" summary="ROSSO: testAttaccoBranco non riuscito">
+    <task id="LOCAL-00829" summary="VERDE DIRETTO: testAttaccoCapoBranco riuscito">
       <option name="closed" value="true" />
-      <created>1796317316597</created>
-      <option name="number" value="00773" />
-      <option name="presentableId" value="LOCAL-00773" />
+      <created>1796678209585</created>
+      <option name="number" value="00829" />
+      <option name="presentableId" value="LOCAL-00829" />
       <option name="project" value="LOCAL" />
-      <updated>1796317316597</updated>
+      <updated>1796678209585</updated>
     </task>
-    <task id="LOCAL-00774" summary="VERDE: testAttaccoBranco riuscito">
+    <task id="LOCAL-00830" summary="VERDE DIRETTO: testAccusaSegnalazioneAzzeccagarbugli riuscito">
       <option name="closed" value="true" />
-      <created>1796317979231</created>
-      <option name="number" value="00774" />
-      <option name="presentableId" value="LOCAL-00774" />
+      <created>1796684796662</created>
+      <option name="number" value="00830" />
+      <option name="presentableId" value="LOCAL-00830" />
       <option name="project" value="LOCAL" />
-      <updated>1796317979232</updated>
+      <updated>1796684796665</updated>
     </task>
-    <task id="LOCAL-00775" summary="VERDE DIRETTO: testAttaccoLupiTraditoreAmato riuscito">
+    <task id="LOCAL-00831" summary="VERDE DIRETTO: testAzzeramentoAzzeccagarbugli riuscito">
       <option name="closed" value="true" />
-      <created>1796318342379</created>
-      <option name="number" value="00775" />
-      <option name="presentableId" value="LOCAL-00775" />
+      <created>1796685579221</created>
+      <option name="number" value="00831" />
+      <option name="presentableId" value="LOCAL-00831" />
       <option name="project" value="LOCAL" />
-      <updated>1796318342379</updated>
+      <updated>1796685579221</updated>
     </task>
-    <task id="LOCAL-00776" summary="REFACTORING: definizione del metodo verificaAttaccoLupiAmato">
+    <task id="LOCAL-00832" summary="VERDE DIRETTO: testAzzeramentoAzzeccagarbugli riuscito">
       <option name="closed" value="true" />
-      <created>1796318824270</created>
-      <option name="number" value="00776" />
-      <option name="presentableId" value="LOCAL-00776" />
+      <created>1796685990016</created>
+      <option name="number" value="00832" />
+      <option name="presentableId" value="LOCAL-00832" />
       <option name="project" value="LOCAL" />
-      <updated>1796318824270</updated>
+      <updated>1796685990017</updated>
     </task>
-    <task id="LOCAL-00777" summary="ROSSO: testMessaggioErrore non riuscito">
+    <task id="LOCAL-00833" summary="VERDE DIRETTO: testGuarigione riuscito">
       <option name="closed" value="true" />
-      <created>1796321113761</created>
-      <option name="number" value="00777" />
-      <option name="presentableId" value="LOCAL-00777" />
+      <created>1796686347348</created>
+      <option name="number" value="00833" />
+      <option name="presentableId" value="LOCAL-00833" />
       <option name="project" value="LOCAL" />
-      <updated>1796321113762</updated>
+      <updated>1796686347348</updated>
     </task>
-    <task id="LOCAL-00778" summary="VERDE: testMessaggioErrore riuscito">
+    <task id="LOCAL-00834" summary="VERDE DIRETTO: testGuarigione riuscito">
       <option name="closed" value="true" />
-      <created>1796377016143</created>
-      <option name="number" value="00778" />
-      <option name="presentableId" value="LOCAL-00778" />
+      <created>1796686579704</created>
+      <option name="number" value="00834" />
+      <option name="presentableId" value="LOCAL-00834" />
       <option name="project" value="LOCAL" />
-      <updated>1796377016143</updated>
+      <updated>1796686579704</updated>
     </task>
-    <task id="LOCAL-00779" summary="ROSSO: testAttaccoTraditore non riuscito">
+    <task id="LOCAL-00835" summary="VERDE DIRETTO: testAttaccoLupoBranco riuscito">
       <option name="closed" value="true" />
-      <created>1796377840764</created>
-      <option name="number" value="00779" />
-      <option name="presentableId" value="LOCAL-00779" />
+      <created>1796687333952</created>
+      <option name="number" value="00835" />
+      <option name="presentableId" value="LOCAL-00835" />
       <option name="project" value="LOCAL" />
-      <updated>1796377840765</updated>
+      <updated>1796687333952</updated>
     </task>
-    <task id="LOCAL-00780" summary="VERDE: testAttaccoTraditore riuscito">
+    <task id="LOCAL-00836" summary="VERDE DIRETTO: testAttaccoLupoBranco riuscito">
       <option name="closed" value="true" />
-      <created>1796378389809</created>
-      <option name="number" value="00780" />
-      <option name="presentableId" value="LOCAL-00780" />
+      <created>1796687767697</created>
+      <option name="number" value="00836" />
+      <option name="presentableId" value="LOCAL-00836" />
       <option name="project" value="LOCAL" />
-      <updated>1796378389813</updated>
+      <updated>1796687767697</updated>
     </task>
-    <task id="LOCAL-00781" summary="VERDE DIRETTO: testAttaccoTraditoreAmato riuscito">
+    <task id="LOCAL-00837" summary="VERDE DIRETTO: testMorteRomeoGiuliettaLupoBranco riuscito">
       <option name="closed" value="true" />
-      <created>1796378643599</created>
-      <option name="number" value="00781" />
-      <option name="presentableId" value="LOCAL-00781" />
+      <created>1796688150808</created>
+      <option name="number" value="00837" />
+      <option name="presentableId" value="LOCAL-00837" />
       <option name="project" value="LOCAL" />
-      <updated>1796378643599</updated>
+      <updated>1796688150808</updated>
     </task>
-    <task id="LOCAL-00782" summary="REFACTORING: definizione del metodo verificaEccezioneAttaccoTraditore">
+    <task id="LOCAL-00838" summary="VERDE DIRETTO: testFallimentoProgenizzazioneNosferatuGiocatoreProtetto riuscito">
       <option name="closed" value="true" />
-      <created>1796379707303</created>
-      <option name="number" value="00782" />
-      <option name="presentableId" value="LOCAL-00782" />
+      <created>1796723351491</created>
+      <option name="number" value="00838" />
+      <option name="presentableId" value="LOCAL-00838" />
       <option name="project" value="LOCAL" />
-      <updated>1796379707304</updated>
+      <updated>1796723351491</updated>
     </task>
-    <task id="LOCAL-00783" summary="VERDE DIRETTO: testAuraChiaraAmato riuscito">
+    <task id="LOCAL-00839" summary="VERDE DIRETTO: testSegnalazioneAzzeccagarbugli riuscito">
       <option name="closed" value="true" />
-      <created>1796380185437</created>
-      <option name="number" value="00783" />
-      <option name="presentableId" value="LOCAL-00783" />
+      <created>1796723905810</created>
+      <option name="number" value="00839" />
+      <option name="presentableId" value="LOCAL-00839" />
       <option name="project" value="LOCAL" />
-      <updated>1796380185438</updated>
+      <updated>1796723905810</updated>
     </task>
-    <task id="LOCAL-00784" summary="REFACTORING: definizione del metodo verificaAuraBiancaVeggente">
+    <task id="LOCAL-00840" summary="VERDE DIRETTO: testAccusaSegnalazioneAzzeccagarbugli riuscito">
       <option name="closed" value="true" />
-      <created>1796380566769</created>
-      <option name="number" value="00784" />
-      <option name="presentableId" value="LOCAL-00784" />
+      <created>1796724205893</created>
+      <option name="number" value="00840" />
+      <option name="presentableId" value="LOCAL-00840" />
       <option name="project" value="LOCAL" />
-      <updated>1796380566771</updated>
+      <updated>1796724205893</updated>
     </task>
-    <task id="LOCAL-00785" summary="VERDE DIRETTO: testAuraOscuraAmato riuscito">
+    <task id="LOCAL-00841" summary="ROSSO: testMessaggioErrore non riuscito">
       <option name="closed" value="true" />
-      <created>1796380938331</created>
-      <option name="number" value="00785" />
-      <option name="presentableId" value="LOCAL-00785" />
+      <created>1796725411581</created>
+      <option name="number" value="00841" />
+      <option name="presentableId" value="LOCAL-00841" />
       <option name="project" value="LOCAL" />
-      <updated>1796380938331</updated>
+      <updated>1796725411581</updated>
     </task>
-    <task id="LOCAL-00786" summary="VERDE DIRETTO: testAuraChiaraAmato riuscito">
+    <task id="LOCAL-00842" summary="VERDE: testMessaggioErrore riuscito">
       <option name="closed" value="true" />
-      <created>1796404605272</created>
-      <option name="number" value="00786" />
-      <option name="presentableId" value="LOCAL-00786" />
+      <created>1796725597716</created>
+      <option name="number" value="00842" />
+      <option name="presentableId" value="LOCAL-00842" />
       <option name="project" value="LOCAL" />
-      <updated>1796404605272</updated>
+      <updated>1796725597716</updated>
     </task>
-    <task id="LOCAL-00787" summary="VERDE DIRETTO: testAuraOscuraAmato riuscito">
+    <task id="LOCAL-00843" summary="VERDE DIRETTO: testFallimentoPassaggioPosseduto riuscito">
       <option name="closed" value="true" />
-      <created>1796405290551</created>
-      <option name="number" value="00787" />
-      <option name="presentableId" value="LOCAL-00787" />
+      <created>1796738758413</created>
+      <option name="number" value="00843" />
+      <option name="presentableId" value="LOCAL-00843" />
       <option name="project" value="LOCAL" />
-      <updated>1796405290555</updated>
+      <updated>1796738758413</updated>
     </task>
-    <task id="LOCAL-00788" summary="REFACTORING: definizione del metodo verificaControlloVeggenteAuraOscura">
+    <task id="LOCAL-00844" summary="VERDE DIRETTO: testPassaPossedutoCorretto riuscito">
       <option name="closed" value="true" />
-      <created>1796405976113</created>
-      <option name="number" value="00788" />
-      <option name="presentableId" value="LOCAL-00788" />
+      <created>1796739829884</created>
+      <option name="number" value="00844" />
+      <option name="presentableId" value="LOCAL-00844" />
       <option name="project" value="LOCAL" />
-      <updated>1796405976114</updated>
+      <updated>1796739829884</updated>
     </task>
-    <task id="LOCAL-00789" summary="ROSSO: testEsitoPartita non riuscito">
+    <task id="LOCAL-00845" summary="VERDE DIRETTO: testPassaPossedutoCorretto riuscito">
       <option name="closed" value="true" />
-      <created>1796420996637</created>
-      <option name="number" value="00789" />
-      <option name="presentableId" value="LOCAL-00789" />
+      <created>1796740450949</created>
+      <option name="number" value="00845" />
+      <option name="presentableId" value="LOCAL-00845" />
       <option name="project" value="LOCAL" />
-      <updated>1796420996637</updated>
+      <updated>1796740450949</updated>
     </task>
-    <task id="LOCAL-00790" summary="VERDE: testEsitoPartita riuscito">
+    <task id="LOCAL-00846" summary="VERDE DIRETTO: testPassaPossedutoFallitoRomeo riuscito">
       <option name="closed" value="true" />
-      <created>1796422778808</created>
-      <option name="number" value="00790" />
-      <option name="presentableId" value="LOCAL-00790" />
+      <created>1796741285964</created>
+      <option name="number" value="00846" />
+      <option name="presentableId" value="LOCAL-00846" />
       <option name="project" value="LOCAL" />
-      <updated>1796422778808</updated>
+      <updated>1796741285964</updated>
     </task>
-    <task id="LOCAL-00791" summary="VERDE DIRETTO: testSconfitta riuscito">
+    <task id="LOCAL-00847" summary="VERDE DIRETTO: testPassaPossedutoFallitoStregato riuscito">
       <option name="closed" value="true" />
-      <created>1796425873338</created>
-      <option name="number" value="00791" />
-      <option name="presentableId" value="LOCAL-00791" />
+      <created>1796741724386</created>
+      <option name="number" value="00847" />
+      <option name="presentableId" value="LOCAL-00847" />
       <option name="project" value="LOCAL" />
-      <updated>1796425873343</updated>
+      <updated>1796741724387</updated>
     </task>
-    <task id="LOCAL-00792" summary="VERDE DIRETTO: testPossessioneLadraRiuscita riuscito">
+    <task id="LOCAL-00848" summary="VERDE DIRETTO: testPassaPossedutoFallitoStregato riuscito">
       <option name="closed" value="true" />
-      <created>1796428213918</created>
-      <option name="number" value="00792" />
-      <option name="presentableId" value="LOCAL-00792" />
+      <created>1796742459569</created>
+      <option name="number" value="00848" />
+      <option name="presentableId" value="LOCAL-00848" />
       <option name="project" value="LOCAL" />
-      <updated>1796428213918</updated>
+      <updated>1796742459570</updated>
     </task>
-    <task id="LOCAL-00793" summary="VERDE DIRETTO: testPossessioneLadraAmataRiuscita riuscito">
+    <task id="LOCAL-00849" summary="VERDE DIRETTO: testSegnalazioneAzzeccagarbugli riuscito">
       <option name="closed" value="true" />
-      <created>1796428704584</created>
-      <option name="number" value="00793" />
-      <option name="presentableId" value="LOCAL-00793" />
+      <created>1796744601239</created>
+      <option name="number" value="00849" />
+      <option name="presentableId" value="LOCAL-00849" />
       <option name="project" value="LOCAL" />
-      <updated>1796428704584</updated>
+      <updated>1796744601239</updated>
     </task>
-    <task id="LOCAL-00794" summary="ROSSO: testPoterePossedutoAmato non riuscito">
+    <task id="LOCAL-00850" summary="VERDE DIRETTO: testAccusaDopoSegnalazioneAzzeccagarbugli riuscito">
       <option name="closed" value="true" />
-      <created>1796462333084</created>
-      <option name="number" value="00794" />
-      <option name="presentableId" value="LOCAL-00794" />
+      <created>1796744874069</created>
+      <option name="number" value="00850" />
+      <option name="presentableId" value="LOCAL-00850" />
       <option name="project" value="LOCAL" />
-      <updated>1796462333084</updated>
+      <updated>1796744874069</updated>
     </task>
-    <task id="LOCAL-00795" summary="VERDE: testPoterePossedutoAmato riuscito">
+    <task id="LOCAL-00851" summary="VERDE DIRETTO: testAccusaSegnalazioneAzzeccagarbugli riuscito">
       <option name="closed" value="true" />
-      <created>1796462623328</created>
-      <option name="number" value="00795" />
-      <option name="presentableId" value="LOCAL-00795" />
+      <created>1796746224114</created>
+      <option name="number" value="00851" />
+      <option name="presentableId" value="LOCAL-00851" />
       <option name="project" value="LOCAL" />
-      <updated>1796462623328</updated>
+      <updated>1796746224116</updated>
     </task>
-    <task id="LOCAL-00796" summary="VERDE DIRETTO: testPoterePossedutoRomeoAmatoFallito riuscito">
+    <task id="LOCAL-00852" summary="VERDE DIRETTO: testAccusaSegnalazioneAzzeccagarbugli riuscito">
       <option name="closed" value="true" />
-      <created>1796463080699</created>
-      <option name="number" value="00796" />
-      <option name="presentableId" value="LOCAL-00796" />
+      <created>1796746508702</created>
+      <option name="number" value="00852" />
+      <option name="presentableId" value="LOCAL-00852" />
       <option name="project" value="LOCAL" />
-      <updated>1796463080699</updated>
+      <updated>1796746508702</updated>
     </task>
-    <task id="LOCAL-00797" summary="REFACTORING: definizione del metodo verificaFallimentoPassaggioPosseduto">
+    <task id="LOCAL-00853" summary="VERDE DIRETTO: testAccusaSegnalazioneAzzeccagarbugli riuscito">
       <option name="closed" value="true" />
-      <created>1796463349511</created>
-      <option name="number" value="00797" />
-      <option name="presentableId" value="LOCAL-00797" />
+      <created>1796747583483</created>
+      <option name="number" value="00853" />
+      <option name="presentableId" value="LOCAL-00853" />
       <option name="project" value="LOCAL" />
-      <updated>1796463349511</updated>
+      <updated>1796747583483</updated>
     </task>
-    <task id="LOCAL-00798" summary="VERDE DIRETTO: testPoterePossedutoAngeloCustodeStregato riuscito">
+    <task id="LOCAL-00854" summary="VERDE DIRETTO: testSegnalazioneAzzeccagarbugli riuscito">
       <option name="closed" value="true" />
-      <created>1796465015012</created>
-      <option name="number" value="00798" />
-      <option name="presentableId" value="LOCAL-00798" />
+      <created>1796747801818</created>
+      <option name="number" value="00854" />
+      <option name="presentableId" value="LOCAL-00854" />
       <option name="project" value="LOCAL" />
-      <updated>1796465015012</updated>
+      <updated>1796747801818</updated>
     </task>
-    <task id="LOCAL-00799" summary="VERDE DIRETTO: testPoterePossedutoAmatoPreteStregato riuscito">
+    <task id="LOCAL-00855" summary="REFACTORING: definizione del metodo getEsitoVampirizzazioneNonGiulietta">
       <option name="closed" value="true" />
-      <created>1796465977895</created>
-      <option name="number" value="00799" />
-      <option name="presentableId" value="LOCAL-00799" />
+      <created>1796749349441</created>
+      <option name="number" value="00855" />
+      <option name="presentableId" value="LOCAL-00855" />
       <option name="project" value="LOCAL" />
-      <updated>1796465977895</updated>
+      <updated>1796749349441</updated>
     </task>
-    <task id="LOCAL-00800" summary="VERDE DIRETTO: testPoterePossedutoAmatoPreteRomeo riuscito">
+    <task id="LOCAL-00856" summary="ROSSO: testMessaggioErrore non riuscito">
       <option name="closed" value="true" />
-      <created>1796473795117</created>
-      <option name="number" value="00800" />
-      <option name="presentableId" value="LOCAL-00800" />
+      <created>1796750829252</created>
+      <option name="number" value="00856" />
+      <option name="presentableId" value="LOCAL-00856" />
       <option name="project" value="LOCAL" />
-      <updated>1796473795118</updated>
+      <updated>1796750829253</updated>
     </task>
-    <task id="LOCAL-00801" summary="VERDE DIRETTO: testPoterePossedutoAmatoStregato riuscito">
+    <task id="LOCAL-00857" summary="VERDE: testMessaggioErrore riuscito">
       <option name="closed" value="true" />
-      <created>1796475987094</created>
-      <option name="number" value="00801" />
-      <option name="presentableId" value="LOCAL-00801" />
+      <created>1796751395819</created>
+      <option name="number" value="00857" />
+      <option name="presentableId" value="LOCAL-00857" />
       <option name="project" value="LOCAL" />
-      <updated>1796475987095</updated>
+      <updated>1796751395819</updated>
     </task>
-    <task id="LOCAL-00802" summary="VERDE DIRETTO: testVampirizzazioneAmatoStregatoFallita riuscito">
+    <task id="LOCAL-00858" summary="VERDE: testMessaggioErrore riuscito">
       <option name="closed" value="true" />
-      <created>1796483098698</created>
-      <option name="number" value="00802" />
-      <option name="presentableId" value="LOCAL-00802" />
+      <created>1796752022924</created>
+      <option name="number" value="00858" />
+      <option name="presentableId" value="LOCAL-00858" />
       <option name="project" value="LOCAL" />
-      <updated>1796483098715</updated>
+      <updated>1796752022924</updated>
     </task>
-    <task id="LOCAL-00803" summary="VERDE DIRETTO: testVampirizzazioneAngeloCustode riuscito">
+    <task id="LOCAL-00859" summary="VERDE DIRETTO: testAccusaSegnalazioneAzzeccagarbugli riuscito">
       <option name="closed" value="true" />
-      <created>1796487973379</created>
-      <option name="number" value="00803" />
-      <option name="presentableId" value="LOCAL-00803" />
+      <created>1796761428200</created>
+      <option name="number" value="00859" />
+      <option name="presentableId" value="LOCAL-00859" />
       <option name="project" value="LOCAL" />
-      <updated>1796487973379</updated>
+      <updated>1796761428200</updated>
     </task>
-    <option name="localTasksCounter" value="804" />
+    <option name="localTasksCounter" value="860" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -725,31 +726,42 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
+    <MESSAGE value="VERDE DIRETTO: testPosseduto riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testVittoria riuscito" />
+    <MESSAGE value="REFACTORING: definizione del metodo verificaEsitoPartita" />
+    <MESSAGE value="VERDE DIRETTO: testSconfitta riuscito" />
+    <MESSAGE value="REFACTORING: definizione del metodo verificaPartitaPersa" />
+    <MESSAGE value="VERDE DIRETTO: testAttaccoAssassinoVittimaAmata riuscito" />
+    <MESSAGE value="REFACTORING: definizione del metodo segnalazioneAzzeccagarbugli" />
+    <MESSAGE value="VERDE DIRETTO: testSegnalazioneBoia riuscito" />
+    <MESSAGE value="REFACTORING: definizione del metodo isSegnalatoBoia" />
+    <MESSAGE value="VERDE DIRETTO: testAttaccoCapoBranco riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testAzzeramentoAzzeccagarbugli riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testGuarigione riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testAttaccoLupoBranco riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testMorteRomeoGiuliettaLupoBranco riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testFallimentoProgenizzazioneNosferatuGiocatoreProtetto riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testFallimentoPassaggioPosseduto riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testPassaPossedutoCorretto riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testPassaPossedutoFallitoRomeo riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testPassaPossedutoFallitoStregato riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testAccusaDopoSegnalazioneAzzeccagarbugli riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testSegnalazioneAzzeccagarbugli riuscito" />
+    <MESSAGE value="REFACTORING: definizione del metodo getEsitoVampirizzazioneNonGiulietta" />
     <MESSAGE value="ROSSO: testMessaggioErrore non riuscito" />
     <MESSAGE value="VERDE: testMessaggioErrore riuscito" />
-    <MESSAGE value="ROSSO: testAttaccoTraditore non riuscito" />
-    <MESSAGE value="VERDE: testAttaccoTraditore riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testAttaccoTraditoreAmato riuscito" />
-    <MESSAGE value="REFACTORING: definizione del metodo verificaEccezioneAttaccoTraditore" />
-    <MESSAGE value="REFACTORING: definizione del metodo verificaAuraBiancaVeggente" />
-    <MESSAGE value="VERDE DIRETTO: testAuraChiaraAmato riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testAuraOscuraAmato riuscito" />
-    <MESSAGE value="REFACTORING: definizione del metodo verificaControlloVeggenteAuraOscura" />
-    <MESSAGE value="ROSSO: testEsitoPartita non riuscito" />
-    <MESSAGE value="VERDE: testEsitoPartita riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testSconfitta riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testPossessioneLadraRiuscita riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testPossessioneLadraAmataRiuscita riuscito" />
-    <MESSAGE value="ROSSO: testPoterePossedutoAmato non riuscito" />
-    <MESSAGE value="VERDE: testPoterePossedutoAmato riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testPoterePossedutoRomeoAmatoFallito riuscito" />
-    <MESSAGE value="REFACTORING: definizione del metodo verificaFallimentoPassaggioPosseduto" />
-    <MESSAGE value="VERDE DIRETTO: testPoterePossedutoAngeloCustodeStregato riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testPoterePossedutoAmatoPreteStregato riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testPoterePossedutoAmatoPreteRomeo riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testPoterePossedutoAmatoStregato riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testVampirizzazioneAmatoStregatoFallita riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testVampirizzazioneAngeloCustode riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testVampirizzazioneAngeloCustode riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testAccusaSegnalazioneAzzeccagarbugli riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testAccusaSegnalazioneAzzeccagarbugli riuscito" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Partita.java</url>
+          <line>955</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

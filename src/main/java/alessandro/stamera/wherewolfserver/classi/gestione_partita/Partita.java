@@ -350,10 +350,7 @@ public final class Partita
 
     private String getNomeRomeo() { return vivi.getNomeRomeo(); }
 
-    private void eliminaPerdenteBallottaggio()
-    {
-        try { eliminaPerdente(); } catch(IllegalArgumentException ignored) {  } finally { svuotaBallottaggio(); }
-    }
+    private void eliminaPerdenteBallottaggio() { try { eliminaPerdente(); } finally { svuotaBallottaggio(); } }
 
     private void terminaConteggioVoti()
     {
@@ -686,8 +683,7 @@ public final class Partita
     private void vampirizzazioneGiulietta(String nomeRomeo)
     {
         if(vivi.isStregato(nomeRomeo)) vivi.aggiungiProtezioneCreatureOmbra(nomeRomeo);
-        String messaggio = "A seguito della vampirizzazione di Giulietta (" + vivi.getNomeGiulietta() + "), " + nomeRomeo + " non è più Romeo.";
-        throw new IllegalStateException(messaggio);
+        throw new EccezioneVampirizzazioneGiulietta(vivi.getNomeGiulietta(), nomeRomeo);
     }
 
     private void protezioneContadinoMostroStrega()
@@ -959,7 +955,7 @@ public final class Partita
     {
         String nome = ballottaggio.getNomeGiocatorePerdente();
         if(isEccezioneOratore(nome))
-            throw new IllegalStateException("Il villaggio non ha trovato accordo su chi mandare al rogo: non viene bruciato nessuno!");
+            throw new EccezioneRogoSaltato();
         eliminaPerdente(nome);
     }
 

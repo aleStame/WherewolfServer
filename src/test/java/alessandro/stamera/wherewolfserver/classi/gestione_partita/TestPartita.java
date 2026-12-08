@@ -23,7 +23,7 @@ public final class TestPartita
 {
 
     private static final String ERRORE_ROGO_SALTATO =
-        "Il villaggio non ha trovato accordo su chi mandare al rogo: non viene bruciato nessuno!";
+        "Il Villaggio non ha trovato accordo su chi mandare al rogo: non viene bruciato nessuno!";
 
     private Partita partita;
 
@@ -417,18 +417,18 @@ public final class TestPartita
     (
         {
             "Altra guardia", "Angelo custode", "Bardo", "Becchino", "Boia", "Bracconiere", "Cacciatore", "Cacciatore di vampiri", "Capo branco",
-            "Cappuccetto rosso", "Contadino eroe", "Contadino mostro", "Contadino normale", "Eremita", "Ghoul", "Giulietta", "Giullare", "Goblin",
-            "Guardia", "Guaritore", "Giovane lupo", "Inquisitore", "Leprecauno", "Lupo del branco", "Lupo reietto", "Lupo solitario", "Mago",
-            "Medium", "Megera", "Monaco", "Negromante", "Nonna", "Nosferatu", "Pazzo", "Peccatore", "Posseduto", "Prete", "Sensitiva", "Sidhe",
-            "Templare"
+            "Cappuccetto rosso", "Contadino discendente dei lupi", "Contadino eroe", "Contadino mostro", "Contadino normale", "Eremita", "Ghoul",
+            "Giulietta", "Giullare", "Goblin", "Guardia", "Guaritore", "Giovane lupo", "Inquisitore", "Leprecauno", "Lupo del branco",
+            "Lupo reietto", "Lupo solitario", "Mago", "Medium", "Megera", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oste", "Pazzo",
+            "Peccatore", "Posseduto", "Prete", "Sensitiva", "Sidhe", "Strega", "Templare", "Traditore", "Vampiro", "Veggente", "Viaggiatore"
         }
     )
-    public void testSegnalazioneAzzeccagarbugli(String ruolo)
+    public void testAccusaSegnalazioneAzzeccagarbugli(String ruolo)
     {
         String nome = "Matteo";
         String[][] giocatori = new String[][] { { nome, ruolo }, { "Ivan", "Oratore" }, { "Miriam", "Assassino" } };
         inizializzaPartita(giocatori);
-        partita.segnalazioneAzzeccagarbugli(nome);
+        segnalazioneAzzeccagarbugli(nome);
         for(int i = 1; i < giocatori.length; i++) incrementaVoti(giocatori[i][0], 1);
         terminaVotazioni();
         verificaAccusati(nome, giocatori[1][0], giocatori[2][0]);
@@ -450,7 +450,7 @@ public final class TestPartita
         String[][] giocatori =
             new String[][] { { nomeAngelo, "Angelo custode" }, { nomeAmato, nomeRuolo }, { nomeAzzeccagarbugli, "Azzeccagarbugli" } };
         inizializzaPartita(giocatori);
-        partita.segnalazioneAzzeccagarbugli(nomeAmato);
+        segnalazioneAzzeccagarbugli(nomeAmato);
         segnalazioneAngeloCustode(nomeAmato);
         incrementaVoti(nomeAzzeccagarbugli, 2);
         terminaVotazioni();
@@ -669,19 +669,20 @@ public final class TestPartita
         for(String[] giocatore : giocatori) incrementaVoti(giocatore[0], 2);
         terminaVotazioni();
         for(String[] giocatore : giocatori) incrementaVoti(giocatore[0], 1);
-        terminaBallottaggio();
+        assertThatIllegalArgumentException().isThrownBy(this::terminaBallottaggio).withMessage(ERRORE_ROGO_SALTATO);
         terminaNotte();
         verificaNonEliminati(estraiNomiGiocatori(giocatori));
     }
 
-    @ParameterizedTest @CsvSource({ "Bocca di rosa", "Azzeccagarbugli" }) public void testRogoAnnullatoOratore(String nomeRuolo)
+    @ParameterizedTest @CsvSource({ "Bocca di rosa", "Azzeccagarbugli" })
+    public void testRogoAnnullatoOratore(String nomeRuolo)
     {
         String[][] giocatori = new String[][] { { "Mario", nomeRuolo }, { "Dina", "Negromante" }, { "Enrica", "Oratore" } };
         inizializzaPartita(giocatori);
         for(int i = 0; i < giocatori.length - 1; i++) incrementaVoti(giocatori[i][0], 2);
         terminaVotazioni();
         incrementaVoti(giocatori[0][0], 3);
-        assertThatIllegalStateException().isThrownBy(this::terminaBallottaggio).withMessage(ERRORE_ROGO_SALTATO);
+        assertThatIllegalArgumentException().isThrownBy(this::terminaBallottaggio).withMessage(ERRORE_ROGO_SALTATO);
         terminaNotte();
         verificaNonEliminati(estraiNomiGiocatori(giocatori));
     }
@@ -694,7 +695,7 @@ public final class TestPartita
         terminaVotazioni();
         for(int i = 0; i < giocatori.length - 1; i++) segnalazioneOratore(giocatori[i][0]);
         incrementaVoti(giocatori[1][0], 3);
-        assertThatIllegalStateException().isThrownBy(this::terminaBallottaggio).withMessage(ERRORE_ROGO_SALTATO);
+        assertThatIllegalArgumentException().isThrownBy(this::terminaBallottaggio).withMessage(ERRORE_ROGO_SALTATO);
         terminaNotte();
         verificaNonEliminati(estraiNomiGiocatori(giocatori));
     }
@@ -2076,14 +2077,39 @@ public final class TestPartita
             "Contadino discendente dei lupi", "Contadino mostro", "Contadino normale", "Ghoul", "Giovane lupo", "Giullare", "Goblin", "Guardia",
             "Guardia corrotta", "Guaritore", "Inquisitore", "Leprecauno", "Lupo del branco", "Lupo reietto", "Lupo reietto", "Lupo solitario",
             "Mago", "Medium", "Megera", "Mercante", "Monaco", "Negromante", "Nonna", "Oratore", "Oste", "Pazzo", "Peccatore", "Sidhe", "Spia",
-            "Sensitiva", "Templare", "Vampiro"
+            "Sensitiva", "Strega", "Templare", "Vampiro"
         }
     )
     public void testPoterePossedutoRomeoFallito(String nomeRuolo)
     {
         String nomePosseduto = "Tommaso", nomeNuovoPosseduto = "Tania";
         String[][] giocatori = new String[][]
-        { { "Elena", "Assassino" }, { nomePosseduto, "Posseduto" }, { nomeNuovoPosseduto, nomeRuolo }, { "Giulia", "Giulietta" } };
+        {
+            { "Elena", "Assassino" }, { nomePosseduto, "Posseduto" }, { nomeNuovoPosseduto, nomeRuolo }, { "Giulia", "Giulietta" }
+        };
+        inizializzaPartita(giocatori);
+        romeizzazione(nomeNuovoPosseduto);
+        verificaFallimentoPassaggioPosseduto(nomePosseduto, nomeNuovoPosseduto);
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere",
+            "Cacciatore", "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino eroe",
+            "Contadino discendente dei lupi", "Contadino mostro", "Contadino normale", "Ghoul", "Giovane lupo", "Giulietta", "Giullare", "Goblin",
+            "Guardia", "Guardia corrotta", "Guaritore", "Inquisitore", "Leprecauno", "Lupo del branco", "Lupo reietto", "Lupo reietto",
+            "Lupo solitario", "Mago", "Medium", "Megera", "Mercante", "Monaco", "Negromante", "Nonna", "Oratore", "Oste", "Pazzo", "Peccatore",
+            "Sidhe", "Spia", "Sensitiva", "Templare", "Vampiro"
+        }
+    )
+    public void testPoterePossedutoStregatoFallito(String nomeRuolo)
+    {
+        String nomePosseduto = "Tommaso", nomeNuovoPosseduto = "Tania";
+        String[][] giocatori = new String[][]
+        {
+            { "Elena", "Assassino" }, { nomePosseduto, "Posseduto" }, { nomeNuovoPosseduto, nomeRuolo }, { "Giulia", "Strega" }
+        };
         inizializzaPartita(giocatori);
         romeizzazione(nomeNuovoPosseduto);
         verificaFallimentoPassaggioPosseduto(nomePosseduto, nomeNuovoPosseduto);
@@ -2855,7 +2881,7 @@ public final class TestPartita
         incrementaVoti(nomeSecondo, 2);
         terminaVotazioni();
         incrementaVoti(nomeSecondo, 2);
-        partita.segnalazioneBoia(nome);
+        segnalazioneBoia(nome);
         terminaBallottaggio();
         terminaNotte();
         verificaEliminati(nomeSecondo);
@@ -2871,13 +2897,14 @@ public final class TestPartita
         terminaVotazioni();
         incrementaVoti(nome, 1);
         incrementaVoti(nomeSecondo, 1);
-        partita.segnalazioneBoia(nome);
+        segnalazioneBoia(nome);
         terminaBallottaggio();
         terminaNotte();
         verificaEliminati(nome);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia", "Assassino", "Angelo custode", "Cacciatore", "Lupo del branco" })
+    @ParameterizedTest
+    @CsvSource({ "Altra guardia", "Angelo custode", "Assassino", "Azzeccagarbugli", "Cacciatore", "Lupo del branco" })
     public void testAttaccoCapoBranco(String nomeRuolo)
     {
         String tipoLupo = "Capo branco", nomeVittima = "Damiano";
@@ -2914,17 +2941,6 @@ public final class TestPartita
         String[][] giocatori = new String[][] { { "Antonio", tipoLupo }, { nomeVittima, "Giovane lupo" }, { "Laura", "Giulietta" } };
         inizializzaPartita(giocatori);
         verificaAttaccoRomeoFallito(nomeVittima, tipoLupo);
-    }
-
-    @ParameterizedTest @CsvSource({ "Cacciatore", "Contadino eroe", "Giulietta", "Lupo del branco" })
-    public void testAttaccoStregatoCapoBranco(String nomeRuolo)
-    {
-        String tipoLupo = "Capo branco", nomeVittima = "Damiano";
-        String[][] giocatori =
-            new String[][] { { "Antonio", tipoLupo }, { nomeVittima, nomeRuolo }, { "Carluccio", "Giovane lupo"}, { "Willow", "Strega" } };
-        inizializzaPartita(giocatori);
-        protezioneStrega(nomeVittima);
-        verificaFallimentoAttaccoLupiGiocatoreStregato(nomeVittima, tipoLupo);
     }
 
     @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
@@ -3277,6 +3293,27 @@ public final class TestPartita
     public void testMorteRomeoGiuliettaCapoBranco(String nomeRuolo)
     {
         String nomeRomeo = "Antonio", nomeGiulietta = "Giulia", tipoLupo = "Capo branco";
+        inizializzaPartita(new String[][] { { nomeRomeo, nomeRuolo }, { nomeGiulietta, "Giulietta" }, { "Raffaele", tipoLupo } });
+        romeizzazione(nomeRomeo);
+        attaccoLupi(tipoLupo, nomeGiulietta);
+        terminaNotte();
+        verificaEliminati(nomeRomeo, nomeGiulietta);
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro",
+            "Bracconiere", "Cacciatore", "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Eremita", "Ghoul",
+            "Giovane lupo", "Giulietta", "Giullare", "Goblin", "Guardia", "Guardia corrotta", "Guaritore", "Inquisitore", "Ladra", "Leprecauno",
+            "Lupo del branco", "Lupo reietto", "Lupo solitario", "Mago", "Medium", "Megera", "Mercante", "Monaco", "Negromante", "Nonna",
+            "Nosferatu", "Oratore", "Oste", "Pazzo", "Peccatore", "Posseduto", "Prete", "Sidhe", "Spia", "Strega", "Sensitiva", "Templare",
+            "Vampiro"
+        }
+    )
+    public void testMorteRomeoGiuliettaLupoBranco(String nomeRuolo)
+    {
+        String nomeRomeo = "Antonio", nomeGiulietta = "Giulia", tipoLupo = "Lupo del branco";
         inizializzaPartita(new String[][] { { nomeRomeo, nomeRuolo }, { nomeGiulietta, "Giulietta" }, { "Raffaele", tipoLupo } });
         romeizzazione(nomeRomeo);
         attaccoLupi(tipoLupo, nomeGiulietta);
@@ -4364,6 +4401,24 @@ public final class TestPartita
         attaccoVampiro(nomeAngeloCustode);
         verificaFalso(isAmato(nomeAmato));
     }
+
+    @ParameterizedTest
+    @CsvSource({ "Assassino", "Capo gilda", "Guardia corrotta", "Spia", "Ladra", "Bocca di rosa", "Borgomastro", "Mercante", "Oratore" })
+    public void testAzzeramentoAzzeccagarbugli(String nomeRuolo)
+    {
+        String nome = "Rodolfo", nomeAzzeccagarbugli = "Selvaggia";
+        inizializzaPartita(new String[][] { { nome, nomeRuolo }, { nomeAzzeccagarbugli, "Azzeccagarbugli" } });
+        segnalazioneAzzeccagarbugli(nome);
+        incrementaVoti(nome, 1);
+        incrementaVoti(nomeAzzeccagarbugli, 1);
+        terminaVotazioni();
+        verificaAccusati(nomeAzzeccagarbugli);
+        verificaNonAccusato(nome);
+    }
+
+    private void segnalazioneBoia(String nome) { partita.segnalazioneBoia(nome); }
+
+    private void segnalazioneAzzeccagarbugli(String nome) { partita.segnalazioneAzzeccagarbugli(nome); }
 
     private void verificaControlloVeggenteAuraOscura(String nome)
     {
