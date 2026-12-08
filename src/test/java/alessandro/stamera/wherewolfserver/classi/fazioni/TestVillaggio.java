@@ -42,8 +42,6 @@ public final class TestVillaggio
 
     @Test public void testLupo() { verificaFalso(ruolo.isLupo()); }
 
-    @Test public void testNosferatu() { verificaFalso(ruolo.isNosferatu()); }
-
     @Test public void testPazzo() { verificaFalso(ruolo.isPazzo()); }
 
     @Test public void testPiccoloPopolo() { verificaFalso(ruolo.isPiccoloPopolo()); }
@@ -55,6 +53,8 @@ public final class TestVillaggio
     @Test public void testVillaggio() { assertThat(ruolo.isVillaggio()).isTrue(); }
 
     @Test public void testGuardia() { verificaFalso(ruolo.isGuardia()); }
+
+    @Test public void testNosferatu() { verificaFalso(ruolo.isFazioneNosferatu()); }
 
     @Test public void testSenzaFazione() { verificaFalso(ruolo.isSenzaFazione()); }
 
