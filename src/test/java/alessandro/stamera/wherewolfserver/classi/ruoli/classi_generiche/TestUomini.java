@@ -50,7 +50,6 @@ import static org.mockito.Mockito.doCallRealMethod;
             Arguments.of(new Partita(new String[][] { { "Daniele", "Azzeccagarbugli" }, { "Ron", "Negromante" } })),
             Arguments.of(new Partita(new String[][] { { "James", "Azzeccagarbugli" }, { "Harry", "Nosferatu" } })),
             Arguments.of(new Partita(new String[][] { { "Carlo", "Azzeccagarbugli" }, { "Cristiano", "Posseduto" } })),
-            Arguments.of(new Partita(new String[][] { { "Samira", "Azzeccagarbugli" }, { "Megan", "Traditore" } })),
             Arguments.of(new Partita(new String[][] { { "Davide", "Azzeccagarbugli" }, { "Rocco", "Vampiro" } })),
             Arguments.of(new Partita(new String[][] { { "Alessio", "Bardo" }, { "Martino", "Capo branco" } })),
             Arguments.of(new Partita(new String[][] { { "Gianni", "Bardo" }, { "Claudio", "Contadino mostro" } })),
@@ -61,7 +60,6 @@ import static org.mockito.Mockito.doCallRealMethod;
             Arguments.of(new Partita(new String[][] { { "Raimondo", "Bardo" }, { "Sandra", "Negromante" } })),
             Arguments.of(new Partita(new String[][] { { "Caterina", "Bardo" }, { "Simona", "Nosferatu" } })),
             Arguments.of(new Partita(new String[][] { { "Matteo", "Bardo" }, { "Sara", "Posseduto" } })),
-            Arguments.of(new Partita(new String[][] { { "Michele", "Bardo" }, { "Gabriele", "Traditore" } })),
             Arguments.of(new Partita(new String[][] { { "Alessandro", "Bardo" }, { "Daniele", "Vampiro" } })),
         };
         return stream(argomenti);
@@ -221,7 +219,9 @@ import static org.mockito.Mockito.doCallRealMethod;
             new Partita(new String[][] { { "Aldo", "Azzeccagarbugli" }, { "Giacomo", "Templare" } }),
             new Partita(new String[][] { { "Ercole", "Bardo" }, { "Xena", "Templare" } }),
             new Partita(new String[][] { { "Giovanni", "Azzeccagarbugli" }, { "Marina", "Veggente" } }),
-            new Partita(new String[][] { { "Giovanni", "Bardo" }, { "Marina", "Veggente" } })
+            new Partita(new String[][] { { "Giovanni", "Bardo" }, { "Marina", "Veggente" } }),
+            new Partita(new String[][] { { "Samira", "Azzeccagarbugli" }, { "Megan", "Traditore" } }),
+                new Partita(new String[][] { { "Michele", "Bardo" }, { "Gabriele", "Traditore" } })
         };
     }
 
