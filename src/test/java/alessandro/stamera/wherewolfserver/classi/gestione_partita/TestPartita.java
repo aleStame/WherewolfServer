@@ -1461,10 +1461,11 @@ public final class TestPartita
         verificaNonEliminati(nome);
     }
 
-    @Test public void testAmatoPresente()
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Peccatore" })
+    public void testAmatoPresente(String nomeRuolo)
     {
         String nome = "Pina";
-        inizializzaPartita(new String[][] { { "Francesco", "Angelo custode" }, { nome, "Peccatore" } });
+        inizializzaPartita(new String[][] { { "Francesco", "Angelo custode" }, { nome, nomeRuolo } });
         segnalazioneAngeloCustode(nome);
         verificaVero(isAmatoVivo());
     }
