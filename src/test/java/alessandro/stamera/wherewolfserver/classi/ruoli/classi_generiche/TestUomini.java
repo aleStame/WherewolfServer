@@ -49,7 +49,20 @@ import static org.mockito.Mockito.doCallRealMethod;
             Arguments.of(new Partita(new String[][] { { "Ermenegildo", "Azzeccagarbugli" }, { "Keith", "Lupo solitario" } })),
             Arguments.of(new Partita(new String[][] { { "Daniele", "Azzeccagarbugli" }, { "Ron", "Negromante" } })),
             Arguments.of(new Partita(new String[][] { { "James", "Azzeccagarbugli" }, { "Harry", "Nosferatu" } })),
-            Arguments.of(new Partita(new String[][] { { "Davide", "Azzeccagarbugli" }, { "Rocco", "Vampiro" } }))
+            Arguments.of(new Partita(new String[][] { { "Carlo", "Azzeccagarbugli" }, { "Cristiano", "Posseduto" } })),
+            Arguments.of(new Partita(new String[][] { { "Samira", "Azzeccagarbugli" }, { "Megan", "Traditore" } })),
+            Arguments.of(new Partita(new String[][] { { "Davide", "Azzeccagarbugli" }, { "Rocco", "Vampiro" } })),
+            Arguments.of(new Partita(new String[][] { { "Alessio", "Bardo" }, { "Martino", "Capo branco" } })),
+            Arguments.of(new Partita(new String[][] { { "Gianni", "Bardo" }, { "Claudio", "Contadino mostro" } })),
+            Arguments.of(new Partita(new String[][] { { "Stefano", "Bardo" }, { "Pietro", "Giovane lupo" } })),
+            Arguments.of(new Partita(new String[][] { { "Augusto", "Bardo" }, { "Ezio", "Lupo del branco" } })),
+            Arguments.of(new Partita(new String[][] { { "Giulio", "Bardo" }, { "Cesare", "Lupo reietto" } })),
+            Arguments.of(new Partita(new String[][] { { "Eva", "Bardo" }, { "Alice", "Lupo solitario" } })),
+            Arguments.of(new Partita(new String[][] { { "Raimondo", "Bardo" }, { "Sandra", "Negromante" } })),
+            Arguments.of(new Partita(new String[][] { { "Caterina", "Bardo" }, { "Simona", "Nosferatu" } })),
+            Arguments.of(new Partita(new String[][] { { "Matteo", "Bardo" }, { "Sara", "Posseduto" } })),
+            Arguments.of(new Partita(new String[][] { { "Michele", "Bardo" }, { "Gabriele", "Traditore" } })),
+            Arguments.of(new Partita(new String[][] { { "Alessandro", "Bardo" }, { "Daniele", "Vampiro" } })),
         };
         return stream(argomenti);
     }

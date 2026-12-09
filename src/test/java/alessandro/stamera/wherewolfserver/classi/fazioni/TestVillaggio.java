@@ -129,10 +129,13 @@ public final class TestVillaggio
             new Partita(new String[][] { { "Joseph", "Altra guardia" }, { "Morgane", "Nosferatu" } }),
             new Partita(new String[][] { { "Anthony", "Altra guardia" }, { "Dalia", "Posseduto" } }),
             new Partita(new String[][] { { "James", "Altra guardia" }, { "Anna Maria", "Vampiro" } }),
-            getPartitaContadinoLupizzato("Capo branco"),
-            getPartitaContadinoLupizzato("Lupo del branco"),
-            getPartitaContadinoLupizzato("Lupo reietto"),
-            getPartitaContadinoLupizzato("Lupo solitario")
+            getPartitaContadinoLupizzato("Capo branco"), getPartitaContadinoLupizzato("Lupo del branco"),
+            getPartitaContadinoLupizzato("Lupo reietto"), getPartitaContadinoLupizzato("Lupo solitario"),
+            new Partita(new String[][] { { "Romina", "Bardo" }, { "Romano", "Assassino" } }),
+            new Partita(new String[][] { { "Marina", "Bardo" }, { "Marino", "Capo gilda" } }),
+            new Partita(new String[][] { { "Gigliola", "Bardo" }, { "Geronimo", "Guardia corrotta" } }),
+            new Partita(new String[][] { { "Gianni", "Bardo" }, { "Nanni", "Ladra" } }),
+            new Partita(new String[][] { { "Gino", "Bardo" }, { "Nino", "Spia" } })
         };
         return
             Stream.of
@@ -157,7 +160,9 @@ public final class TestVillaggio
                 Arguments.of(partite[49], SCONFITTA), Arguments.of(partite[50], SCONFITTA), Arguments.of(partite[51], SCONFITTA),
                 Arguments.of(partite[52], SCONFITTA), Arguments.of(partite[53], SCONFITTA), Arguments.of(partite[54], SCONFITTA),
                 Arguments.of(partite[55], SCONFITTA), Arguments.of(partite[56], SCONFITTA), Arguments.of(partite[57], SCONFITTA),
-                Arguments.of(partite[58], SCONFITTA), Arguments.of(partite[59], SCONFITTA), Arguments.of(partite[60], SCONFITTA)
+                Arguments.of(partite[58], SCONFITTA), Arguments.of(partite[59], SCONFITTA), Arguments.of(partite[60], SCONFITTA),
+                Arguments.of(partite[61], SCONFITTA), Arguments.of(partite[62], SCONFITTA), Arguments.of(partite[63], SCONFITTA),
+                Arguments.of(partite[64], SCONFITTA), Arguments.of(partite[65], SCONFITTA)
             );
     }
 
