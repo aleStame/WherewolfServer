@@ -21,12 +21,15 @@ public class Uomini extends Ruolo
         if(esito == VITTORIA)
         {
             if(partita.isNoUomini()) esito = SCONFITTA;
-            else if(!partita.isNoCreatureOmbra())
-            {
-                esito = NON_FINITO;
-                if(partita.getNumeroGiocatoriVivi() == 2) esito = SCONFITTA;
-            }
+            else if(!partita.isNoCreatureOmbra()) esito = getEsitoPartitaConCreatureOmbra(partita);
         }
+        return esito;
+    }
+
+    private static EsitoPartita getEsitoPartitaConCreatureOmbra(Partita partita)
+    {
+        EsitoPartita esito = NON_FINITO;
+        if(partita.getNumeroGiocatoriVivi() == 2) esito = SCONFITTA;
         return esito;
     }
 
