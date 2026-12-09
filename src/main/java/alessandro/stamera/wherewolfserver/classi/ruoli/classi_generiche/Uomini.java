@@ -18,15 +18,19 @@ public class Uomini extends Ruolo
     @Override public EsitoPartita getEsitoPartita(Partita partita)
     {
         EsitoPartita esito = super.getEsitoPartita(partita);
-        if(esito == VITTORIA)
-        {
-            if(partita.isNoUomini()) esito = SCONFITTA;
-            else if(!partita.isNoCreatureOmbra()) esito = getEsitoPartitaConCreatureOmbra(partita);
-        }
+        if(esito == VITTORIA) esito = getEsitoPartitaConGiocatori(partita);
         return esito;
     }
 
-    private static EsitoPartita getEsitoPartitaConCreatureOmbra(Partita partita)
+    private EsitoPartita getEsitoPartitaConGiocatori(Partita partita)
+    {
+        EsitoPartita esito = VITTORIA;
+        if(partita.isNoUomini()) esito = SCONFITTA;
+        else if(!partita.isNoCreatureOmbra()) esito = getEsitoPartitaConCreatureOmbra(partita);
+        return esito;
+    }
+
+    private EsitoPartita getEsitoPartitaConCreatureOmbra(Partita partita)
     {
         EsitoPartita esito = NON_FINITO;
         if(partita.getNumeroGiocatoriVivi() == 2) esito = SCONFITTA;
