@@ -632,7 +632,7 @@ public final class TestPartita
         verificaNienteCantoBardo();
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Mago" })
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Becchino", "Mago" })
     public void testPotereBardoAuraChiara(String nomeRuolo)
     {
         String nome = "Otello";
