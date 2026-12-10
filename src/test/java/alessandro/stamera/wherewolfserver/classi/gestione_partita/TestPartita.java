@@ -649,6 +649,17 @@ public final class TestPartita
         verificaNienteCantoBardo();
     }
 
+    @Test public void testPotereBardoAuraOscuraBecchinoConNegromante()
+    {
+        String nomeBecchino = "Elizabeth";
+        String[][] giocatori =
+            new String[][] { { "Paul", "Negromante" }, { nomeBecchino, "Becchino" }, { "Tommy", "Bardo" }, { "Elio", "Veggente" } };
+        inizializzaPartita(giocatori);
+        partita.riconosciNegromante();
+        verificaControlloVeggente(nomeBecchino, NERA);
+        verificaNienteCantoBardo();
+    }
+
     @Test public void testPerdenteBallottaggio()
     {
         String[][] giocatori = new String[][] { { "Davide", "Prete" }, { "Margherita", "Guardia" } };
