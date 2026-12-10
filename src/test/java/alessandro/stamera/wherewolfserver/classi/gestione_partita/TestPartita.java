@@ -649,7 +649,7 @@ public final class TestPartita
     }
 
     @ParameterizedTest
-    @CsvSource({ "Assassino", "Bocca di rosa", "Boia", "Capo branco", "Giovane lupo", "Guardia corrotta", "Posseduto" })
+    @CsvSource({ "Assassino", "Bocca di rosa", "Boia", "Capo branco", "Giovane lupo", "Guardia corrotta", "Lupo del branco", "Posseduto" })
     public void testPotereBardoAuraOscura(String nomeRuolo)
     {
         String nome = "Ezio";
