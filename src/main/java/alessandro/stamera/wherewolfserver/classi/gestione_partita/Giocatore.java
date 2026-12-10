@@ -423,7 +423,7 @@ public final class Giocatore
         tratti.perdiProtezioni();
     }
 
-    private boolean isGiocatoreAuraNera() { return isMaledetto() || isGiocatoreLupizzato(); }
+    private boolean isGiocatoreAuraNera() { return isMaledetto() || isGiocatoreLupizzato() || isFazione(NEGROMANTE); }
 
     private void setRomeo(boolean romeo) { this.romeo = romeo; }
 
