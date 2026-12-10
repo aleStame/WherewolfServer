@@ -1467,13 +1467,14 @@ public final class TestPartita
         verificaAmatoNonVivo();
     }
 
-    @Test public void testGuarigioneAmatoMorto()
+    @ParameterizedTest @CsvSource({ "Assassino", "Azzeccagarbugli", "Bardo", "Prete" })
+    public void testGuarigioneAmatoMorto(String nomeRuolo)
     {
         String nome = "Maria", tipoLupo = "Capo branco";
-        inizializzaPartita(new String[][] { { "Carlo", "Angelo custode" }, { nome, "Prete" }, { "Virginio", tipoLupo } });
+        inizializzaPartita(new String[][] { { "Carlo", "Angelo custode" }, { nome, nomeRuolo }, { "Virginio", tipoLupo } });
         segnalazioneAngeloCustode(nome);
         String messaggio =
-            "Il Capo branco (Virginio) non può attaccare il Prete amato (Maria).\nAvvisa l'Angelo custode (Carlo) della sua morte.";
+            "Il Capo branco (Virginio) non può attaccare il " + nomeRuolo + " amato (Maria).\nAvvisa l'Angelo custode (Carlo) della sua morte.";
         assertThatIllegalStateException().isThrownBy(() -> attaccoLupi(tipoLupo, nome)).withMessage(messaggio);
         terminaNotte();
         attaccoLupi(tipoLupo, nome);
