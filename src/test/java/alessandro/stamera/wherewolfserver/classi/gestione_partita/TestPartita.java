@@ -641,11 +641,11 @@ public final class TestPartita
         verificaVero(getCantoBardo());
     }
 
-    @Test public void testPotereBardoAuraOscura()
+    @ParameterizedTest @CsvSource({ "Assassino", "Posseduto" }) public void testPotereBardoAuraOscura(String nomeRuolo)
     {
-        String[][] giocatori = new String[][] { { "Ezio", "Posseduto" }, { "Virginio", "Bardo" } };
-        inizializzaPartita(giocatori);
-        verificaControlloVeggente(giocatori[0][0], NERA);
+        String nome = "Ezio";
+        inizializzaPartita(new String[][] { { nome, nomeRuolo }, { "Virginio", "Bardo" } });
+        verificaControlloVeggente(nome, NERA);
         verificaNienteCantoBardo();
     }
 
