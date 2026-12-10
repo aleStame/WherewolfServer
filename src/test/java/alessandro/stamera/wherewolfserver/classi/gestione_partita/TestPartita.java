@@ -4054,10 +4054,11 @@ public final class TestPartita
         verificaFalso(isNosferatuVincitore());
     }
 
-    @Test public void testPresenzaRomeoGiulietta()
+    @ParameterizedTest @CsvSource({ "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Giullare" })
+    public void testPresenzaRomeoGiulietta(String nomeRuolo)
     {
         String nome = "Arturo";
-        inizializzaPartita(new String[][] { { "Tommaso", "Giulietta" }, { nome, "Giullare" } });
+        inizializzaPartita(new String[][] { { "Tommaso", "Giulietta" }, { nome, nomeRuolo } });
         romeizzazione(nome);
         verificaVero(partita.isRomeoGiuliettaPresenti());
     }
