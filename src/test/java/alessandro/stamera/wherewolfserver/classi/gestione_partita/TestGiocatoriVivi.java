@@ -1884,7 +1884,8 @@ public final class TestGiocatoriVivi
             "Leprecauno, RIUSCITO", "Mago, RIUSCITO", "Medium, RIUSCITO", "Medium, RIUSCITO", "Megera, RIUSCITO", "Mercante, RIUSCITO",
             "Monaco, RIUSCITO", "Negromante, RIUSCITO", "Nosferatu, RIUSCITO", "Oratore, RIUSCITO", "Oste, RIUSCITO", "Pazzo, RIUSCITO",
             "Peccatore, RIUSCITO", "Posseduto, TROVATO_POSSEDUTO", "Prete, RIUSCITO", "Sidhe, RIUSCITO", "Spia, RIUSCITO", "Strega, RIUSCITO",
-            "Sensitiva, RIUSCITO", "Templare, RIUSCITO", "Traditore, TRADITORE_BECCATO", "Vampiro, RIUSCITO", "Veggente, RIUSCITO", "Viaggiatore, RIUSCITO"
+            "Sensitiva, RIUSCITO", "Templare, RIUSCITO", "Traditore, TRADITORE_BECCATO", "Vampiro, RIUSCITO", "Veggente, RIUSCITO",
+            "Viaggiatore, RIUSCITO"
         }
     )
     public void testAttaccoLupoSolitario(String nomeRuolo, EsitoAttacco esito)

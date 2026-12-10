@@ -648,8 +648,13 @@ public final class TestPartita
         verificaVero(getCantoBardo());
     }
 
-    @ParameterizedTest
-    @CsvSource({ "Assassino", "Bocca di rosa", "Boia", "Capo branco", "Giovane lupo", "Guardia corrotta", "Lupo del branco", "Posseduto" })
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Assassino", "Bocca di rosa", "Boia", "Capo branco", "Giovane lupo", "Guardia corrotta", "Lupo del branco", "Lupo reietto",
+            "Lupo solitario", "Posseduto"
+        }
+    )
     public void testPotereBardoAuraOscura(String nomeRuolo)
     {
         String nome = "Ezio";
