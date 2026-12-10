@@ -1174,7 +1174,13 @@ public final class TestGiocatore
         verificaAttaccoLupo(nomeRuolo, "Lupo del branco", esito);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia, RIUSCITO", "Assassino, RIUSCITO" })
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia, RIUSCITO", "Angelo custode, RIUSCITO", "Assassino, RIUSCITO", "Azzeccagarbugli, RIUSCITO", "Bardo, RIUSCITO",
+            "Giulietta, GIULIETTA_BECCATA"
+        }
+    )
     public void testAttaccoLupoReietto(String nomeRuolo, EsitoAttacco esito)
     {
         verificaAttaccoLupo(nomeRuolo, "Lupo reietto", esito);
