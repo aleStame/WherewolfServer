@@ -636,7 +636,7 @@ public final class TestPartita
     (
         {
             "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Becchino", "Borgomastro", "Bracconiere", "Cacciatore", "Cacciatore di vampiri",
-            "Capo gilda", "Cappuccetto rosso", "Contadino discendente dei lupi", "Mago"
+            "Capo gilda", "Cappuccetto rosso", "Contadino discendente dei lupi", "Contadino eroe", "Contadino normale", "Mago"
         }
     )
     public void testPotereBardoAuraChiara(String nomeRuolo)
