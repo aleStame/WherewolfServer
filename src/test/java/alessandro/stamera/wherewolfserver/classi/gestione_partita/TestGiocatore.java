@@ -1153,7 +1153,7 @@ public final class TestGiocatore
     @ParameterizedTest @CsvSource
     (
         {
-            "Altra guardia, RIUSCITO", "Assassino, RIUSCITO", "Angelo custode, RIUSCITO", "Azzeccagarbugli, RIUSCITO",
+            "Altra guardia, RIUSCITO", "Assassino, RIUSCITO", "Angelo custode, RIUSCITO", "Azzeccagarbugli, RIUSCITO", "Bardo, RIUSCITO",
             "Giulietta, GIULIETTA_BECCATA"
         }
     )
