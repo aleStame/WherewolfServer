@@ -3683,8 +3683,13 @@ public final class TestPartita
         assertThatIllegalStateException().isThrownBy(() -> progenizzazioneNosferatu(nomeRomeo)).withMessage(messaggioNosferatu);
     }
 
-    @ParameterizedTest
-    @CsvSource({ "Cacciatore", "Capo branco", "Contadino discendente dei lupi", "Contadino eroe", "Contadino mostro", "Eremita" })
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Bardo", "Cacciatore", "Capo branco", "Contadino discendente dei lupi",
+            "Contadino eroe", "Contadino mostro", "Eremita"
+        }
+    )
     public void testGuarigioneVittimeAssassino(String nomeRuolo)
     {
         String nome = "Carlo";
