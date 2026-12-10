@@ -2605,6 +2605,32 @@ public final class TestPartita
             "lui diventa tale.\nSveglia Mario e fagli riconoscere il Lupo solitario che lo ha attaccato.'"
         }
     )
+    public void testPotereBardoContadinoLupizzato(String tipoLupo, Fazione fazione, String messaggio)
+    {
+        String nomeContadino = "Mario";
+        String[][] giocatori = new String[][]
+        {
+            { nomeContadino, "Contadino discendente dei lupi" }, { "Piera", tipoLupo }, { "Maso", "Veggente" }, { "Tommi", "Bardo" }
+        };
+        inizializzaPartita(giocatori);
+        verificaLupizzazioneContadino(tipoLupo, fazione, messaggio, nomeContadino);
+        verificaControlloVeggenteAuraOscura(nomeContadino);
+        verificaNienteCantoBardo();
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Capo branco, LUPO_BRANCO, 'Il Contadino discendente dei lupi (Mario) è stato attaccato dai Lupi del branco, pertanto adesso fa " +
+            "parte della loro fazione.\nSveglia Mario e fagli riconoscere gli altri lupi.'",
+            "Lupo del branco, LUPO_BRANCO, 'Il Contadino discendente dei lupi (Mario) è stato attaccato dai Lupi del branco, pertanto adesso " +
+            "fa parte della loro fazione.\nSveglia Mario e fagli riconoscere gli altri lupi.'",
+            "Lupo reietto, LUPO_BRANCO, 'Il Contadino discendente dei lupi (Mario) è stato attaccato dai Lupi del branco, pertanto adesso fa " +
+            "parte della loro fazione.\nSveglia Mario e fagli riconoscere gli altri lupi.'",
+            "Lupo solitario, LUPO_SOLITARIO, 'Il Contadino discendente dei lupi (Mario) è stato attaccato dal Lupo solitario, pertanto anche " +
+            "lui diventa tale.\nSveglia Mario e fagli riconoscere il Lupo solitario che lo ha attaccato.'"
+        }
+    )
     public void testLupizzazioneContadinoAmato(String tipoLupo, Fazione fazione, String messaggio)
     {
         String nomeContadino = "Mario";
