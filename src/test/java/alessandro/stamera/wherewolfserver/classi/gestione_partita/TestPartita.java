@@ -4179,6 +4179,35 @@ public final class TestPartita
         verificaEliminati(nomeAngeloCustode);
     }
 
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere", "Cacciatore",
+            "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino discendente dei lupi", "Contadino eroe",
+            "Contadino mostro", "Eremita", "Ghoul", "Giovane lupo", "Giullare", "Goblin", "Guardia", "Guardia corrotta", "Guaritore",
+            "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto", "Lupo solitario", "Mago", "Medium", "Megera", "Mercante",
+            "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo", "Posseduto", "Prete", "Sensitiva", "Sidhe", "Spia",
+            "Strega", "Templare", "Traditore", "Vampiro", "Veggente", "Viaggiatore"
+        }
+    )
+    public void testAttaccoAssassinoAmatoAngeloCustodeRomeo(String nomeRuolo)
+    {
+        String nomeAmato = "Cristian", nomeAngeloCustode = "Gabriele";
+        String[][] giocatori = new String[][]
+        {
+            { nomeAmato, nomeRuolo }, { "Carmine", "Assassino" }, { nomeAngeloCustode, "Angelo custode" }, { "Paola", "Giulietta" }
+        };
+        inizializzaPartita(giocatori);
+        segnalazioneAngeloCustode(nomeAmato);
+        romeizzazione(nomeAngeloCustode);
+        String messaggio =
+            "L'attacco dell'amato (Cristian) da parte dell'Assassino (Carmine) causa la morte del suo Angelo custode (Gabriele).\nAvvisa " +
+            "Gabriele dell'attacco subito.";
+        verificaEccezioneAttaccoAssassino(nomeAmato, messaggio);
+        terminaNotte();
+        verificaEliminati(nomeAngeloCustode);
+    }
+
     @ParameterizedTest @CsvSource({ "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" })
     public void testAttaccoLupoAmatoContadinoEroe(String tipoLupo)
     {
