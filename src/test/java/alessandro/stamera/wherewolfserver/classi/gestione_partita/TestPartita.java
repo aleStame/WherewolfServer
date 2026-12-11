@@ -637,8 +637,8 @@ public final class TestPartita
         {
             "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Becchino", "Borgomastro", "Bracconiere", "Cacciatore", "Cacciatore di vampiri",
             "Capo gilda", "Cappuccetto rosso", "Contadino discendente dei lupi", "Contadino eroe", "Contadino normale", "Eremita", "Ghoul",
-            "Giulietta", "Giullare", "Guardia", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Mago", "Medium", "Monaco", "Nonna", "Oratore",
-            "Oste", "Pazzo", "Prete"
+            "Giulietta", "Giullare", "Guardia", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Mago", "Medium", "Mercante", "Monaco",
+            "Nonna", "Oratore", "Oste", "Pazzo", "Prete"
         }
     )
     public void testPotereBardoAuraChiara(String nomeRuolo)
@@ -653,7 +653,7 @@ public final class TestPartita
     (
         {
             "Assassino", "Bocca di rosa", "Boia", "Capo branco", "Giovane lupo", "Guardia corrotta", "Lupo del branco", "Lupo reietto",
-            "Lupo solitario", "Posseduto"
+            "Lupo solitario", "Megera", "Negromante", "Nosferatu", "Peccatore", "Posseduto"
         }
     )
     public void testPotereBardoAuraOscura(String nomeRuolo)
