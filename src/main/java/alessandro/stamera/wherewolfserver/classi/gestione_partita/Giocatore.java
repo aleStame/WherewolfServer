@@ -305,12 +305,7 @@ public final class Giocatore
 
     public void annullaSegnalazioneOratore() { setSegnalatoOratore(false); }
 
-    public Misticismo controlloMago()
-    {
-        Misticismo esito = NON_MISTICO;
-        if(ruolo.isMistico()) esito = MISTICO;
-        return esito;
-    }
+    public Misticismo controlloMago() { return ruolo.controlloMago(); }
 
     private EsitoPartita getEsitoPartitaFazioniRimaste(Partita partita)
     {
