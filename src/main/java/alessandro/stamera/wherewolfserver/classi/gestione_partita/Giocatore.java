@@ -8,6 +8,8 @@ import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.NER
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoAttacco.*;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.*;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Fazione.*;
+import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Misticismo.MISTICO;
+import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Misticismo.NON_MISTICO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Tratto.*;
 import static alessandro.stamera.wherewolfserver.classi.gestione_partita.Partita.FACTORY;
 
@@ -303,7 +305,12 @@ public final class Giocatore
 
     public void annullaSegnalazioneOratore() { setSegnalatoOratore(false); }
 
-    public Misticismo controlloMago() { return null; }
+    public Misticismo controlloMago()
+    {
+        Misticismo esito = NON_MISTICO;
+        if(ruolo.isMistico()) esito = MISTICO;
+        return esito;
+    }
 
     private EsitoPartita getEsitoPartitaFazioniRimaste(Partita partita)
     {
