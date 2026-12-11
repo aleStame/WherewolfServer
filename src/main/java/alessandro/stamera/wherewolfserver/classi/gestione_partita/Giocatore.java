@@ -303,6 +303,8 @@ public final class Giocatore
 
     public void annullaSegnalazioneOratore() { setSegnalatoOratore(false); }
 
+    public Misticismo controlloMago() { return null; }
+
     private EsitoPartita getEsitoPartitaFazioniRimaste(Partita partita)
     {
         EsitoPartita esito;
