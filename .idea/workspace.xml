@@ -4,8 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="ROSSO: testControlloMago non riuscito">
-      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/ruoli/classi_generiche/Ruolo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/ruoli/classi_generiche/Ruolo.java" afterDir="false" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE: testControlloMago riuscito">
+      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/ruoli/TestGuaritore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/ruoli/TestGuaritore.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -315,14 +315,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00861" summary="VERDE DIRETTO: testInquisitore riuscito">
-      <option name="closed" value="true" />
-      <created>1796763303702</created>
-      <option name="number" value="00861" />
-      <option name="presentableId" value="LOCAL-00861" />
-      <option name="project" value="LOCAL" />
-      <updated>1796763303703</updated>
     </task>
     <task id="LOCAL-00862" summary="VERDE DIRETTO: testGuardia riuscito">
       <option name="closed" value="true" />
@@ -708,7 +700,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797002480894</updated>
     </task>
-    <option name="localTasksCounter" value="910" />
+    <task id="LOCAL-00910" summary="VERDE: testControlloMago riuscito">
+      <option name="closed" value="true" />
+      <created>1797002705834</created>
+      <option name="number" value="00910" />
+      <option name="presentableId" value="LOCAL-00910" />
+      <option name="project" value="LOCAL" />
+      <updated>1797002705834</updated>
+    </task>
+    <option name="localTasksCounter" value="911" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -749,9 +749,9 @@
     <MESSAGE value="VERDE DIRETTO: testAttaccoLupoReietto riuscito" />
     <MESSAGE value="VERDE DIRETTO: testAttaccoLupoSolitario riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPotereBardoAuraOscura riuscito" />
-    <MESSAGE value="VERDE: testControlloMago riuscito" />
     <MESSAGE value="ROSSO: testControlloMago non riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="ROSSO: testControlloMago non riuscito" />
+    <MESSAGE value="VERDE: testControlloMago riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="VERDE: testControlloMago riuscito" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
