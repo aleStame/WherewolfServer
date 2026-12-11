@@ -294,6 +294,8 @@ public class Ruolo
 
     public boolean isFazioneVampiro() { return getFazione() == VAMPIRO; }
 
+    public Misticismo controlloMago() { return null; }
+
     private boolean controlloTrattiOscuri()
     {
         return isTrattoPresente(CREATURA_OMBRA) || isTrattoPresente(LUPO_MANNARO) || isTrattoPresente(NON_MORTO) || isMaledetto();
