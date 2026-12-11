@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.NERA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoAttacco.MEGERA_BECCATA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoGuarigione.GUARITORE_MALEDETTO;
+import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Misticismo.MISTICO;
 import static alessandro.stamera.wherewolfserver.classi.gestione_partita.Partita.FACTORY;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -81,6 +82,8 @@ public final class TestMegera
     @Test public void testGuarigione() { assertThat(ruolo.guarigione()).isEqualTo(GUARITORE_MALEDETTO); }
 
     @Test public void testAttaccoNegromante() { assertThat(ruolo.attaccoNegromante()).isEqualTo(MEGERA_BECCATA); }
+
+    @Test public void testControlloMago() { assertThat(ruolo.controlloMago()).isEqualTo(MISTICO); }
 
     private void verificaStringa(String valore, String risultato) { assertThat(valore).isEqualTo(risultato); }
 
