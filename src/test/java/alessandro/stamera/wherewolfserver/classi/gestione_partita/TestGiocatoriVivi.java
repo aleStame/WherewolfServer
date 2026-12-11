@@ -2035,7 +2035,10 @@ public final class TestGiocatoriVivi
 
     @ParameterizedTest @CsvSource
     (
-        { "Altra guardia", "Assassino", "Azzeccagarbugli", "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi" }
+        {
+            "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Cacciatore", "Capo branco", "Cappuccetto rosso",
+            "Contadino discendente dei lupi"
+        }
     )
     public void testPassaPossedutoCorretto(String nomeRuolo)
     {
