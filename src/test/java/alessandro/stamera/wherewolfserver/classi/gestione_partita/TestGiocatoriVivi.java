@@ -2163,7 +2163,8 @@ public final class TestGiocatoriVivi
         verificaAttaccoAssassino(nomeVittima, GHOUL_MORTO);
     }
 
-    @ParameterizedTest @CsvSource({ "Angelo custode", "Ghoul", "Pazzo", "Giullare", "Peccatore" })
+    @ParameterizedTest
+    @CsvSource({ "Altra guardia", "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Ghoul", "Pazzo", "Giullare", "Peccatore" })
     public void testVittoriaPosseduto(String nomeAltroRuolo)
     {
         String[][] giocatori = new String[][] { { "Alessandro", "Posseduto" }, { "Marco", nomeAltroRuolo } };
