@@ -54,12 +54,15 @@ public final class Posseduto extends CreatureOmbra
 
     private EsitoPartita getEsitoPartitaNonPersa(Partita partita, EsitoPartita esito)
     {
-        if(partita.getNumeroGiocatoriVivi() <= 2)
-        {
-            if(partita.isPossedutoPresente() && partita.getNumeroCreatureOmbraVive() == 1) esito = VITTORIA;
-            else esito = SCONFITTA;
-        }
+        if(partita.getNumeroGiocatoriVivi() <= 2) esito = getEsitoFinale(partita);
         else esito = NON_FINITO;
+        return esito;
+    }
+
+    private EsitoPartita getEsitoFinale(Partita partita)
+    {
+        EsitoPartita esito = SCONFITTA;
+        if(partita.isPossedutoPresente() && partita.getNumeroCreatureOmbraVive() == 1) esito = VITTORIA;
         return esito;
     }
 
