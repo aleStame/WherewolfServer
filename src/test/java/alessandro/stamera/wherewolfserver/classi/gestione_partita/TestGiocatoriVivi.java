@@ -491,10 +491,11 @@ public final class TestGiocatoriVivi
         verificaNonAmato(nomeVittima);
     }
 
-    @Test public void testPossedutoAngeloCustode()
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Templare" })
+    public void testPossedutoAngeloCustode(String nomeRuolo)
     {
         String nomeAngeloCustode = "Marco", nomeAmato = "Giorgia";
-        inizializzaGiocatori(new String[][] { { nomeAngeloCustode, "Angelo custode" }, { nomeAmato, "Templare" } });
+        inizializzaGiocatori(new String[][] { { nomeAngeloCustode, "Angelo custode" }, { nomeAmato, nomeRuolo } });
         segnalazioneAngeloCustode(nomeAmato);
         verificaEsitoPassaggioPosseduto(nomeAngeloCustode, RIUSCITO);
         verificaVero(giocatori.isPosseduto(nomeAngeloCustode));

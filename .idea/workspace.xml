@@ -4,7 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testPassaPossedutoFallitoRomeo riuscito">
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testPassaPossedutoFallitoStregato riuscito">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -315,14 +316,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00875" summary="REFACTORING: definizione del metodo getEsitoPartitaConGiocatori">
-      <option name="closed" value="true" />
-      <created>1796853474909</created>
-      <option name="number" value="00875" />
-      <option name="presentableId" value="LOCAL-00875" />
-      <option name="project" value="LOCAL" />
-      <updated>1796853474910</updated>
     </task>
     <task id="LOCAL-00876" summary="VERDE DIRETTO: testAmatoPresente riuscito">
       <option name="closed" value="true" />
@@ -708,7 +701,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797011916747</updated>
     </task>
-    <option name="localTasksCounter" value="924" />
+    <task id="LOCAL-00924" summary="VERDE DIRETTO: testPassaPossedutoFallitoStregato riuscito">
+      <option name="closed" value="true" />
+      <created>1797012127142</created>
+      <option name="number" value="00924" />
+      <option name="presentableId" value="LOCAL-00924" />
+      <option name="project" value="LOCAL" />
+      <updated>1797012127142</updated>
+    </task>
+    <option name="localTasksCounter" value="925" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -726,7 +727,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE: testSconfitta riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo getEsitoPartitaConCreatureOmbra" />
     <MESSAGE value="REFACTORING: definizione del metodo getEsitoPartitaConGiocatori" />
     <MESSAGE value="VERDE DIRETTO: testAmatoPresente riuscito" />
@@ -751,7 +751,8 @@
     <MESSAGE value="VERDE DIRETTO: testPotereBardoAuraOscura riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPassaPossedutoCorretto riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPassaPossedutoFallitoRomeo riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testPassaPossedutoFallitoRomeo riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testPassaPossedutoFallitoStregato riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testPassaPossedutoFallitoStregato riuscito" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
