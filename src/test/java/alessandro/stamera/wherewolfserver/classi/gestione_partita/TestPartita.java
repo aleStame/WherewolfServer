@@ -4592,17 +4592,16 @@ public final class TestPartita
     private static Stream<Arguments> getCombinazioniPosseduto()
     {
         String[] tipiLupo = { "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" };
-        String[] nomiRuoli = { "Assassino", "Altra guardia" };
+        String[] nomiRuoli = { "Assassino", "Altra guardia", "Azzeccagarbugli", "Bardo" };
         String[] nomiAltriRuoliVittoria =
-            { "Angelo custode", "Ghoul", "Giullare", "Goblin", "Leprecauno", "Pazzo", "Peccatore", "Sidhe", "Traditore" };
-        String[] nomiAltriRuoliSconfitta =
         {
             "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere",
-            "Cacciatore", "Cacciatore di vampiri", "Capo gilda", "Cappuccetto rosso", "Contadino eroe", "Contadino discendente dei lupi",
-            "Contadino mostro", "Contadino mostro", "Eremita", "Giovane lupo", "Giulietta", "Guardia", "Guardia corrotta", "Guaritore",
-            "Inquisitore", "Ladra", "Mago", "Medium", "Mercante", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Prete",
-            "Spia", "Strega", "Sensitiva", "Templare", "Vampiro", "Veggente"
+            "Cacciatore", "Cacciatore di vampiri", "Capo gilda", "Cappuccetto rosso", "Contadino discendente dei lupi", "Contadino eroe",
+            "Contadino normale", "Eremita", "Ghoul", "Giulietta", "Giullare", "Goblin", "Guardia", "Guardia corrotta", "Guaritore", "Inquisitore",
+            "Ladra", "Leprecauno", "Mago", "Medium", "Mercante", "Monaco", "Nonna", "Oratore", "Oste", "Prete", "Spia", "Strega", "Sensitiva",
+            "Templare", "Pazzo", "Peccatore", "Sidhe", "Traditore", "Veggente"
         };
+        String[] nomiAltriRuoliSconfitta = { "Contadino mostro", "Giovane lupo", "Negromante", "Nosferatu", "Vampiro" };
         List<Arguments> argomenti = new ArrayList<>();
         for(String tipoLupo : tipiLupo) for(String nomeRuoloVittima : nomiRuoli) for(String nomeAltroRuolo : nomiAltriRuoliVittoria)
             argomenti.add(Arguments.of(tipoLupo, nomeRuoloVittima, nomeAltroRuolo, VITTORIA));

@@ -245,7 +245,7 @@ public final class Giocatore
 
     public void protezioneStrega() { stregato = true; }
 
-    public boolean isCreaturaOmbra() { return ruolo.isCreaturaOmbra() || isTrattoPresente(CREATURA_OMBRA); }
+    public boolean isCreaturaOmbra() { System.out.println(this.getNomeRuolo() + " " + isTrattoPresente(CREATURA_OMBRA)); return ruolo.isCreaturaOmbra() || isTrattoPresente(CREATURA_OMBRA); }
 
     public boolean isVampiro() { return ruolo.isVampiro(); }
 
