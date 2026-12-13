@@ -4,8 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo getEsitoPartitaNonPersa">
-      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/ruoli/Posseduto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/ruoli/Posseduto.java" afterDir="false" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo getEsitoFinale">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -315,14 +316,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00880" summary="VERDE DIRETTO: testPotereBardoAuraChiara riuscito">
-      <option name="closed" value="true" />
-      <created>1796896999566</created>
-      <option name="number" value="00880" />
-      <option name="presentableId" value="LOCAL-00880" />
-      <option name="project" value="LOCAL" />
-      <updated>1796896999566</updated>
     </task>
     <task id="LOCAL-00881" summary="ROSSO: testPotereBardoAuraOscuraBecchinoConNegromante riuscito">
       <option name="closed" value="true" />
@@ -708,7 +701,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797093341111</updated>
     </task>
-    <option name="localTasksCounter" value="929" />
+    <task id="LOCAL-00929" summary="REFACTORING: definizione del metodo getEsitoFinale">
+      <option name="closed" value="true" />
+      <created>1797095807180</created>
+      <option name="number" value="00929" />
+      <option name="presentableId" value="LOCAL-00929" />
+      <option name="project" value="LOCAL" />
+      <updated>1797095807180</updated>
+    </task>
+    <option name="localTasksCounter" value="930" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -726,7 +727,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="ROSSO: testPotereBardoAuraOscuraBecchinoConNegromante non riuscito" />
     <MESSAGE value="VERDE: testPotereBardoAuraOscuraBecchinoConNegromante riuscito" />
     <MESSAGE value="ROSSO: testPotereBardoAuraOscuraBecchinoConNegromante non riuscito" />
     <MESSAGE value="VERDE DIRETTO: testSegnalazioneBoia riuscito" />
@@ -751,7 +751,8 @@
     <MESSAGE value="ROSSO: testVittoriaPosseduto non riuscito" />
     <MESSAGE value="VERDE: testVittoriaPosseduto riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo getEsitoPartitaNonPersa" />
-    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo getEsitoPartitaNonPersa" />
+    <MESSAGE value="REFACTORING: definizione del metodo getEsitoFinale" />
+    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo getEsitoFinale" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
