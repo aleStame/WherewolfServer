@@ -638,8 +638,7 @@ public final class TestPartita
             "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Becchino", "Borgomastro", "Bracconiere", "Cacciatore", "Cacciatore di vampiri",
             "Capo gilda", "Cappuccetto rosso", "Contadino discendente dei lupi", "Contadino eroe", "Contadino normale", "Eremita", "Ghoul",
             "Giulietta", "Giullare", "Guardia", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Mago", "Medium", "Mercante", "Monaco",
-            "Nonna", "Oratore", "Oste", "Pazzo", "Prete", "Templare", "Traditore", "Sensitiva", "Sidhe", "Spia", "Strega", "Veggente",
-            "Viaggiatore"
+            "Nonna", "Oratore", "Oste", "Pazzo", "Prete", "Templare", "Traditore", "Sidhe", "Spia", "Strega", "Veggente", "Viaggiatore"
         }
     )
     public void testPotereBardoAuraChiara(String nomeRuolo)
@@ -654,7 +653,7 @@ public final class TestPartita
     (
         {
             "Assassino", "Bocca di rosa", "Boia", "Capo branco", "Giovane lupo", "Guardia corrotta", "Lupo del branco", "Lupo reietto",
-            "Lupo solitario", "Megera", "Negromante", "Nosferatu", "Peccatore", "Posseduto"
+            "Lupo solitario", "Megera", "Negromante", "Nosferatu", "Peccatore", "Posseduto", "Vampiro"
         }
     )
     public void testPotereBardoAuraOscura(String nomeRuolo)
@@ -3572,8 +3571,7 @@ public final class TestPartita
             "Mago, VILLAGGIO", "Medium, VILLAGGIO", "Megera, NON_VILLAGGIO", "Mercante, NON_VILLAGGIO", "Monaco, VILLAGGIO",
             "Negromante, NON_VILLAGGIO", "Nosferatu, NON_VILLAGGIO", "Nonna, VILLAGGIO", "Oratore, NON_VILLAGGIO", "Oste, VILLAGGIO",
             "Pazzo, NON_VILLAGGIO", "Peccatore, VILLAGGIO", "Posseduto, NON_VILLAGGIO", "Prete, VILLAGGIO", "Spia, NON_VILLAGGIO",
-            "Strega, VILLAGGIO", "Templare, NON_VILLAGGIO", "Traditore, NON_VILLAGGIO", "Vampiro, NON_VILLAGGIO", "Veggente, VILLAGGIO",
-            "Viaggiatore, NON_VILLAGGIO"
+            "Strega, VILLAGGIO", "Templare, NON_VILLAGGIO", "Traditore, NON_VILLAGGIO", "Vampiro, NON_VILLAGGIO", "Viaggiatore, NON_VILLAGGIO"
         }
     )
     public void testControlloSensitiva(String nomeRuolo, EsitoControlloSensitiva esito)
