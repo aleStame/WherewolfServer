@@ -1576,7 +1576,7 @@ public final class TestPartita
         verificaAmatoNonVivo();
     }
 
-    @ParameterizedTest @CsvSource({ "Assassino", "Azzeccagarbugli", "Bardo", "Prete" })
+    @ParameterizedTest @CsvSource({ "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Prete" })
     public void testGuarigioneAmatoMorto(String nomeRuolo)
     {
         String nome = "Maria", tipoLupo = "Capo branco";
