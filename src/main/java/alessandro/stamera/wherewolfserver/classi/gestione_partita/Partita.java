@@ -180,7 +180,12 @@ public final class Partita
         return risultato;
     }
 
-    public boolean getCantoBardo() { return cantoBardo; }
+    public boolean getCantoBardo()
+    {
+        boolean risultato = cantoBardo;
+        cantoBardo = false;
+        return risultato;
+    }
 
     public int getNumeroCriminali() { return vivi.getNumeroCriminali(); }
 
