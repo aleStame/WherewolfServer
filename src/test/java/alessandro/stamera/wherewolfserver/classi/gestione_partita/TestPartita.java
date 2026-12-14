@@ -726,6 +726,27 @@ public final class TestPartita
         verificaNienteCantoBardo();
     }
 
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Angelo custode", "Assassino", "Azzeccagarbugli", "Bocca di rosa", "Boia", "Borgomastro", "Capo branco", "Capo gilda", "Ghoul",
+            "Giovane lupo", "Giullare", "Guardia corrotta", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto",
+            "Lupo solitario", "Megera", "Mercante", "Negromante", "Nosferatu", "Oratore", "Pazzo", "Posseduto", "Templare", "Traditore", "Sidhe",
+            "Spia", "Vampiro", "Viaggiatore"
+        }
+    )
+    public void testPotereBardoNonVillaggioUltimoControlloSensitiva(String nomeRuolo)
+    {
+        String nome = "Ezio";
+        inizializzaPartita(new String[][] { { nome, nomeRuolo }, { "Virginio", "Bardo" }, { "Odessa", "Sensitiva" }, { "Jack", "Assassino" } });
+        verificaControlloSensitiva(nome, NON_VILLAGGIO);
+        attaccoAssassino(nome);
+        terminaNotte();
+        verificaNienteCantoBardo();
+        terminaNotte();
+        verificaNienteCantoBardo();
+    }
+
     @Test public void testPotereBardoAuraOscuraBecchinoConNegromante()
     {
         String nomeBecchino = "Elizabeth";
