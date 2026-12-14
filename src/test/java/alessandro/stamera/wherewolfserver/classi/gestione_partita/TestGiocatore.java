@@ -1009,7 +1009,8 @@ public final class TestGiocatore
     @ParameterizedTest @CsvSource
     (
         {
-            "Altra guardia", "Assassino", "Azzeccagarbugli", "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi"
+            "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Cacciatore", "Capo branco", "Cappuccetto rosso",
+            "Contadino discendente dei lupi"
         }
     )
     public void testPassaPossedutoCorretto(String nomeRuolo)
@@ -1084,8 +1085,7 @@ public final class TestGiocatore
             "Mago, VILLAGGIO", "Medium, VILLAGGIO", "Megera, NON_VILLAGGIO", "Mercante, NON_VILLAGGIO", "Monaco, VILLAGGIO",
             "Negromante, NON_VILLAGGIO", "Nosferatu, NON_VILLAGGIO", "Nonna, VILLAGGIO", "Oratore, NON_VILLAGGIO", "Oste, VILLAGGIO",
             "Pazzo, NON_VILLAGGIO", "Peccatore, VILLAGGIO", "Posseduto, NON_VILLAGGIO", "Prete, VILLAGGIO", "Spia, NON_VILLAGGIO",
-            "Strega, VILLAGGIO", "Templare, NON_VILLAGGIO", "Traditore, NON_VILLAGGIO", "Vampiro, NON_VILLAGGIO", "Veggente, VILLAGGIO",
-            "Viaggiatore, NON_VILLAGGIO"
+            "Strega, VILLAGGIO", "Templare, NON_VILLAGGIO", "Traditore, NON_VILLAGGIO", "Vampiro, NON_VILLAGGIO", "Viaggiatore, NON_VILLAGGIO"
         }
     )
     public void testControlloSensitiva(String nomeRuolo, EsitoControlloSensitiva esito)
@@ -1153,7 +1153,7 @@ public final class TestGiocatore
     @ParameterizedTest @CsvSource
     (
         {
-            "Altra guardia, RIUSCITO", "Assassino, RIUSCITO", "Angelo custode, RIUSCITO", "Azzeccagarbugli, RIUSCITO",
+            "Altra guardia, RIUSCITO", "Assassino, RIUSCITO", "Angelo custode, RIUSCITO", "Azzeccagarbugli, RIUSCITO", "Bardo, RIUSCITO",
             "Giulietta, GIULIETTA_BECCATA"
         }
     )
@@ -1165,7 +1165,7 @@ public final class TestGiocatore
     @ParameterizedTest @CsvSource
     (
         {
-            "Altra guardia, RIUSCITO", "Angelo custode, RIUSCITO", "Assassino, RIUSCITO", "Azzeccagarbugli, RIUSCITO",
+            "Altra guardia, RIUSCITO", "Angelo custode, RIUSCITO", "Assassino, RIUSCITO", "Azzeccagarbugli, RIUSCITO", "Bardo, RIUSCITO",
             "Giulietta, GIULIETTA_BECCATA"
         }
     )
@@ -1174,13 +1174,25 @@ public final class TestGiocatore
         verificaAttaccoLupo(nomeRuolo, "Lupo del branco", esito);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia, RIUSCITO", "Assassino, RIUSCITO" })
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia, RIUSCITO", "Angelo custode, RIUSCITO", "Assassino, RIUSCITO", "Azzeccagarbugli, RIUSCITO", "Bardo, RIUSCITO",
+            "Giulietta, GIULIETTA_BECCATA"
+        }
+    )
     public void testAttaccoLupoReietto(String nomeRuolo, EsitoAttacco esito)
     {
         verificaAttaccoLupo(nomeRuolo, "Lupo reietto", esito);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia, RIUSCITO", "Assassino, RIUSCITO" })
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia, RIUSCITO", "Angelo custode, RIUSCITO", "Assassino, RIUSCITO", "Azzeccagarbugli, RIUSCITO", "Bardo, RIUSCITO",
+            "Giulietta, GIULIETTA_BECCATA"
+        }
+    )
     public void testAttaccoLupoSolitario(String nomeRuolo, EsitoAttacco esito)
     {
         verificaAttaccoLupo(nomeRuolo, "Lupo solitario", esito);
@@ -1200,6 +1212,48 @@ public final class TestGiocatore
         Ruolo ruolo = getRuolo(tipoLupo);
         giocatore.aggiungiProtezione(ruolo);
         verificaAttaccoLupi(tipoLupo, FALLITO);
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia, NON_MISTICO", "Angelo custode, NON_MISTICO", "Assassino, NON_MISTICO", "Azzeccagarbugli, NON_MISTICO",
+            "Bardo, NON_MISTICO", "Becchino, NON_MISTICO", "Bocca di rosa, NON_MISTICO", "Boia, NON_MISTICO", "Borgomastro, NON_MISTICO",
+            "Bracconiere, NON_MISTICO", "Cacciatore, NON_MISTICO", "Cacciatore di vampiri, NON_MISTICO", "Capo branco, NON_MISTICO",
+            "Capo gilda, NON_MISTICO", "Cappuccetto rosso, NON_MISTICO", "Contadino eroe, NON_MISTICO",
+            "Contadino discendente dei lupi, NON_MISTICO", "Contadino mostro, NON_MISTICO", "Contadino normale, NON_MISTICO",
+            "Eremita, NON_MISTICO", "Ghoul, NON_MISTICO", "Giovane lupo, NON_MISTICO", "Giulietta, NON_MISTICO", "Giullare, NON_MISTICO",
+            "Goblin, MISTICO", "Guardia, NON_MISTICO", "Guardia corrotta, NON_MISTICO", "Guaritore, MISTICO", "Inquisitore, NON_MISTICO",
+            "Ladra, NON_MISTICO", "Leprecauno, MISTICO", "Lupo del branco, NON_MISTICO", "Lupo reietto, NON_MISTICO",
+            "Lupo solitario, NON_MISTICO", "Medium, MISTICO", "Megera, MISTICO", "Mercante, NON_MISTICO", "Monaco, NON_MISTICO",
+            "Negromante, MISTICO", "Nonna, NON_MISTICO", "Nosferatu, NON_MISTICO", "Oratore, NON_MISTICO", "Oste, NON_MISTICO",
+            "Pazzo, NON_MISTICO", "Peccatore, NON_MISTICO", "Posseduto, NON_MISTICO", "Prete, NON_MISTICO", "Sidhe, MISTICO",
+            "Spia, NON_MISTICO", "Sensitiva, MISTICO", "Strega, MISTICO", "Templare, NON_MISTICO", "Traditore, NON_MISTICO",
+            "Vampiro, NON_MISTICO", "Veggente, MISTICO", "Viaggiatore, NON_MISTICO"
+        }
+    )
+    public void testControlloMago(String nomeRuolo, Misticismo misticismo)
+    {
+        cambiaRuolo(nomeRuolo);
+        assertThat(giocatore.controlloMago()).isEqualTo(misticismo);
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro",
+            "Bracconiere", "Cacciatore", "Cacciatore di vampiri", "Capo gilda", "Cappuccetto rosso", "Contadino eroe",
+            "Contadino discendente dei lupi", "Contadino mostro", "Contadino normale", "Eremita", "Ghoul", "Giullare", "Goblin", "Guardia",
+            "Guardia corrotta", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Mago", "Medium", "Megera", "Mercante", "Monaco",
+            "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo", "Peccatore", "Posseduto", "Prete", "Sidhe", "Spia", "Sensitiva",
+            "Strega", "Templare", "Traditore", "Veggente", "Viaggiatore"
+        }
+    )
+    public void testVampirizzazioneFallitaGiocatoreProtetto(String nomeRuolo)
+    {
+        cambiaRuolo(nomeRuolo);
+        giocatore.aggiungiProtezione(getRuolo("Vampiro"));
+        verificaAttaccoVampiro(FALLITO);
     }
 
     private void verificaAttaccoFallito(EsitoAttacco valore) { verificaAttacco(valore, FALLITO); }

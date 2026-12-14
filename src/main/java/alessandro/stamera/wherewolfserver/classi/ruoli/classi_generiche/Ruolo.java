@@ -9,6 +9,8 @@ import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoAtt
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoControlloSensitiva.NON_VILLAGGIO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.*;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Fazione.*;
+import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Misticismo.MISTICO;
+import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Misticismo.NON_MISTICO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Tratto.CREATURA_OMBRA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Tratto.LUPO_MANNARO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Tratto.MALEDETTO;
@@ -293,6 +295,13 @@ public class Ruolo
     public boolean isFazionePosseduto() { return getFazione() == POSSEDUTO; }
 
     public boolean isFazioneVampiro() { return getFazione() == VAMPIRO; }
+
+    public Misticismo controlloMago()
+    {
+        Misticismo esito = NON_MISTICO;
+        if(isMistico()) esito = MISTICO;
+        return esito;
+    }
 
     private boolean controlloTrattiOscuri()
     {

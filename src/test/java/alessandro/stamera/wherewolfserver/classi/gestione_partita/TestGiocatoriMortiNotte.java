@@ -113,7 +113,7 @@ public final class TestGiocatoriMortiNotte
     @ParameterizedTest @CsvSource
     (
         {
-            "Altra guardia, RIUSCITO", "Assassino, RIUSCITO", "Azzeccagarbugli, RIUSCITO", "Contadino mostro, GUARITORE_MORTO",
+            "Altra guardia, RIUSCITO", "Assassino, RIUSCITO", "Azzeccagarbugli, RIUSCITO", "Bardo, RIUSCITO", "Contadino mostro, GUARITORE_MORTO",
             "Megera, GUARITORE_MALEDETTO"
         }
     )

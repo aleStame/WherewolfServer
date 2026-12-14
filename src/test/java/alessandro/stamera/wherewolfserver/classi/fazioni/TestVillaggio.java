@@ -36,19 +36,29 @@ public final class TestVillaggio
 
     @Test public void testCriminale() { verificaFalso(ruolo.isCriminale()); }
 
-    @Test public void testLupo() { verificaFalso(ruolo.isLupo()); }
+    @Test public void testContadino() { verificaFalso(ruolo.isContadino()); }
 
-    @Test public void testNosferatu() { verificaFalso(ruolo.isNosferatu()); }
+    @Test public void testInquisizione() { verificaFalso(ruolo.isInquisizione()); }
+
+    @Test public void testLupo() { verificaFalso(ruolo.isLupo()); }
 
     @Test public void testPazzo() { verificaFalso(ruolo.isPazzo()); }
 
     @Test public void testPiccoloPopolo() { verificaFalso(ruolo.isPiccoloPopolo()); }
 
-    @Test public void testPosseduto() { verificaFalso(ruolo.isPosseduto()); }
+    @Test public void testPosseduto() { verificaFalso(ruolo.isFazionePosseduto()); }
 
-    @Test public void testVampiro() { verificaFalso(ruolo.isVampiro()); }
+    @Test public void testVampiro() { verificaFalso(ruolo.isFazioneVampiro()); }
 
     @Test public void testVillaggio() { assertThat(ruolo.isVillaggio()).isTrue(); }
+
+    @Test public void testGuardia() { verificaFalso(ruolo.isGuardia()); }
+
+    @Test public void testNosferatu() { verificaFalso(ruolo.isFazioneNosferatu()); }
+
+    @Test public void testSenzaFazione() { verificaFalso(ruolo.isSenzaFazione()); }
+
+    @Test public void testNegromante() { verificaFalso(ruolo.isFazioneNegromante()); }
 
     @ParameterizedTest @MethodSource("getEsempiEsitiPartita")
     public void testEsitoPartita(Partita partita, EsitoPartita esito) { assertThat(ruolo.getEsitoPartita(partita)).isEqualTo(esito); }
@@ -119,10 +129,13 @@ public final class TestVillaggio
             new Partita(new String[][] { { "Joseph", "Altra guardia" }, { "Morgane", "Nosferatu" } }),
             new Partita(new String[][] { { "Anthony", "Altra guardia" }, { "Dalia", "Posseduto" } }),
             new Partita(new String[][] { { "James", "Altra guardia" }, { "Anna Maria", "Vampiro" } }),
-            getPartitaContadinoLupizzato("Altra guardia", "Capo branco"),
-            getPartitaContadinoLupizzato("Altra guardia", "Lupo del branco"),
-            getPartitaContadinoLupizzato("Altra guardia", "Lupo reietto"),
-            getPartitaContadinoLupizzato("Altra guardia", "Lupo solitario")
+            getPartitaContadinoLupizzato("Capo branco"), getPartitaContadinoLupizzato("Lupo del branco"),
+            getPartitaContadinoLupizzato("Lupo reietto"), getPartitaContadinoLupizzato("Lupo solitario"),
+            new Partita(new String[][] { { "Romina", "Bardo" }, { "Romano", "Assassino" } }),
+            new Partita(new String[][] { { "Marina", "Bardo" }, { "Marino", "Capo gilda" } }),
+            new Partita(new String[][] { { "Gigliola", "Bardo" }, { "Geronimo", "Guardia corrotta" } }),
+            new Partita(new String[][] { { "Gianni", "Bardo" }, { "Nanni", "Ladra" } }),
+            new Partita(new String[][] { { "Gino", "Bardo" }, { "Nino", "Spia" } })
         };
         return
             Stream.of
@@ -147,16 +160,18 @@ public final class TestVillaggio
                 Arguments.of(partite[49], SCONFITTA), Arguments.of(partite[50], SCONFITTA), Arguments.of(partite[51], SCONFITTA),
                 Arguments.of(partite[52], SCONFITTA), Arguments.of(partite[53], SCONFITTA), Arguments.of(partite[54], SCONFITTA),
                 Arguments.of(partite[55], SCONFITTA), Arguments.of(partite[56], SCONFITTA), Arguments.of(partite[57], SCONFITTA),
-                Arguments.of(partite[58], SCONFITTA), Arguments.of(partite[59], SCONFITTA), Arguments.of(partite[60], SCONFITTA)
+                Arguments.of(partite[58], SCONFITTA), Arguments.of(partite[59], SCONFITTA), Arguments.of(partite[60], SCONFITTA),
+                Arguments.of(partite[61], SCONFITTA), Arguments.of(partite[62], SCONFITTA), Arguments.of(partite[63], SCONFITTA),
+                Arguments.of(partite[64], SCONFITTA), Arguments.of(partite[65], SCONFITTA)
             );
     }
 
     private void verificaFalso(boolean valore) { assertThat(valore).isFalse(); }
 
-    private static Partita getPartitaContadinoLupizzato(String nomeRuolo, String tipoLupo)
+    private static Partita getPartitaContadinoLupizzato(String tipoLupo)
     {
         String nomeContadino = "Pino", nomeLupo = "Lucio";
-        String[][] giocatori = { { "Anna", nomeRuolo }, { nomeLupo, tipoLupo }, { nomeContadino, "Contadino discendente dei lupi" } };
+        String[][] giocatori = { { "Anna", "Altra guardia"}, { nomeLupo, tipoLupo }, { nomeContadino, "Contadino discendente dei lupi" } };
         Partita partita = new Partita(giocatori);
         assertThatIllegalArgumentException().isThrownBy(() -> partita.attaccoLupi(tipoLupo, nomeContadino));
         partita.incrementaVoti(nomeLupo, 2);

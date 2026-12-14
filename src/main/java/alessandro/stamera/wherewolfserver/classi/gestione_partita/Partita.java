@@ -8,7 +8,6 @@ import alessandro.stamera.wherewolfserver.classi.ruoli.classi_generiche.RuoloNul
 import java.util.ArrayList;
 import java.util.List;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.BIANCA;
-import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.NERA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoAttacco.*;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoControlloSensitiva.VILLAGGIO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.*;
@@ -28,13 +27,11 @@ public final class Partita
 
     private final GiocatoriMortiNotte mortiNotte;
 
-    private Aura ultimoControllo;
-
     private final List<String> votantiContadinoMostro;
 
     private final String[] maledettiNegromante;
 
-    private boolean pazzoUcciso, crociataAvviata, viaggioPartito, giullareEliminato;
+    private boolean pazzoUcciso, crociataAvviata, viaggioPartito, giullareEliminato, cantoBardo;
 
     private int numeroNotte;
 
@@ -43,7 +40,7 @@ public final class Partita
         vivi = new GiocatoriVivi();
         eliminati = new GiocatoriEliminati();
         inizializzaGiocatori(giocatori);
-        ultimoControllo = NERA;
+        cantoBardo = false;
         ballottaggio = new Ballottaggio();
         mortiNotte = new GiocatoriMortiNotte();
         setPazzoUcciso(false);
@@ -178,15 +175,16 @@ public final class Partita
 
     public Aura controlloVeggente(String nome)
     {
-        ultimoControllo = vivi.controlloVeggente(nome);
-        return ultimoControllo;
+        Aura risultato = vivi.controlloVeggente(nome);
+        cantoBardo = (vivi.isBardoPresente() && risultato == BIANCA);
+        return risultato;
     }
 
     public boolean getCantoBardo()
     {
-        boolean esito = !eliminati.isBardoPresente();
-        if(esito) esito = (ultimoControllo == BIANCA);
-        return esito;
+        boolean risultato = cantoBardo;
+        cantoBardo = false;
+        return risultato;
     }
 
     public int getNumeroCriminali() { return vivi.getNumeroCriminali(); }
@@ -508,7 +506,11 @@ public final class Partita
     public EsitoControlloSensitiva controlloSensitiva(String nome)
     {
         EsitoControlloSensitiva esito = vivi.controlloSensitiva(nome);
-        if(esito == VILLAGGIO) conseguenzeControlloMegera(nome);
+        if(esito == VILLAGGIO)
+        {
+            cantoBardo = (vivi.isBardoPresente());
+            conseguenzeControlloMegera(nome);
+        }
         return esito;
     }
 

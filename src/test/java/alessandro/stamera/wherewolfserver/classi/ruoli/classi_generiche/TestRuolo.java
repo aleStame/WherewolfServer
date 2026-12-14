@@ -12,6 +12,7 @@ import java.util.stream.Stream;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoAttacco.RIUSCITO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoControlloSensitiva.NON_VILLAGGIO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.*;
+import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Misticismo.NON_MISTICO;
 import static alessandro.stamera.wherewolfserver.classi.gestione_partita.Partita.FACTORY;
 import static java.util.Arrays.stream;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -73,6 +74,8 @@ public final class TestRuolo
     @Test public void testFazionePosseduto() { verificaFalso(ruolo.isFazionePosseduto()); }
 
     @Test public void testFazioneVampiro() { verificaFalso(ruolo.isFazioneVampiro()); }
+
+    @Test public void testControlloMago() { assertThat(ruolo.controlloMago()).isEqualTo(NON_MISTICO); }
 
     private static Stream<Arguments> getEsempiPartita() { return stream(getArgomentiTest()); }
 

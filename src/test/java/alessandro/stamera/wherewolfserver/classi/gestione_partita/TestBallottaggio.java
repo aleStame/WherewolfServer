@@ -50,7 +50,7 @@ public final class TestBallottaggio
     @ParameterizedTest @CsvSource
     (
         {
-            "Angelo custode, 2", "Altra guardia, 2", "Assassino, 2", "Azzeccagarbugli, 2", "Cacciatore, 2", "Capo branco, 0",
+            "Angelo custode, 2", "Altra guardia, 2", "Assassino, 2", "Azzeccagarbugli, 2", "Bardo, 2", "Cacciatore, 2", "Capo branco, 0",
             "Cappuccetto rosso, 2", "Contadino eroe, 2", "Contadino discendente dei lupi, 2", "Contadino mostro, 2", "Eremita, 2", "Guaritore, 0",
             "Lupo del branco, 0", "Peccatore, 2"
         }
