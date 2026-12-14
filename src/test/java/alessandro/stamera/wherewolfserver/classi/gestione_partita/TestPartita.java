@@ -653,6 +653,22 @@ public final class TestPartita
     @ParameterizedTest @CsvSource
     (
         {
+            "Altra guardia", "Becchino", "Bracconiere", "Cacciatore", "Cacciatore di vampiri", "Cappuccetto rosso",
+            "Contadino discendente dei lupi", "Contadino eroe", "Contadino normale", "Eremita", "Ghoul", "Guardia", "Guaritore", "Mago", "Medium",
+            "Monaco", "Nonna", "Oste", "Peccatore", "Prete", "Strega", "Veggente",
+        }
+    )
+    public void testPotereBardoVillaggio(String nomeRuolo)
+    {
+        String nome = "Otello";
+        inizializzaPartita(new String[][] { { "Isabella", "Bardo" }, { nome, nomeRuolo }, { "Pierfrancesco", "Sensitiva" } });
+        verificaControlloSensitiva(nome, VILLAGGIO);
+        verificaVero(getCantoBardo());
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
             "Assassino", "Bocca di rosa", "Boia", "Capo branco", "Giovane lupo", "Guardia corrotta", "Lupo del branco", "Lupo reietto",
             "Lupo solitario", "Megera", "Negromante", "Nosferatu", "Peccatore", "Posseduto", "Vampiro"
         }

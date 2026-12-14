@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testPotereBardoAuraOscura riuscito">
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE DIRETTO: testPotereBardoNonVillaggio riuscito">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" afterDir="false" />
     </list>
@@ -316,14 +316,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00883" summary="VERDE DIRETTO: testPotereBardoAuraOscura riuscito">
-      <option name="closed" value="true" />
-      <created>1796898283471</created>
-      <option name="number" value="00883" />
-      <option name="presentableId" value="LOCAL-00883" />
-      <option name="project" value="LOCAL" />
-      <updated>1796898283471</updated>
     </task>
     <task id="LOCAL-00884" summary="VERDE DIRETTO: testSegnalazioneBoia riuscito">
       <option name="closed" value="true" />
@@ -709,7 +701,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797197853703</updated>
     </task>
-    <option name="localTasksCounter" value="932" />
+    <task id="LOCAL-00932" summary="VERDE DIRETTO: testPotereBardoNonVillaggio riuscito">
+      <option name="closed" value="true" />
+      <created>1797239971839</created>
+      <option name="number" value="00932" />
+      <option name="presentableId" value="LOCAL-00932" />
+      <option name="project" value="LOCAL" />
+      <updated>1797239971839</updated>
+    </task>
+    <option name="localTasksCounter" value="933" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -727,7 +727,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE: testPotereBardoAuraOscuraBecchinoConNegromante riuscito" />
     <MESSAGE value="ROSSO: testPotereBardoAuraOscuraBecchinoConNegromante non riuscito" />
     <MESSAGE value="VERDE DIRETTO: testSegnalazioneBoia riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPotereBardoContadinoLupizzato riuscito" />
@@ -752,7 +751,8 @@
     <MESSAGE value="REFACTORING: definizione del metodo getEsitoFinale" />
     <MESSAGE value="VERDE DIRETTO: testPotereBardoAuraChiara riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPotereBardoAuraOscura riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testPotereBardoAuraOscura riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testPotereBardoNonVillaggio riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="VERDE DIRETTO: testPotereBardoNonVillaggio riuscito" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
