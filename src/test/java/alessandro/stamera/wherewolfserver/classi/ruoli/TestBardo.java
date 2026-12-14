@@ -44,11 +44,7 @@ public final class TestBardo
 
     @Test public void testCappuccettoRosso() { verificaFalso(ruolo.isCappuccettoRosso()); }
 
-    @Test public void testContadino() { verificaFalso(ruolo.isContadino()); }
-
     @Test public void testEremita() { verificaFalso(ruolo.isEremita()); }
-
-    @Test public void testGuardia() { verificaFalso(ruolo.isGuardia()); }
 
     @Test public void testGuaritore() { verificaFalso(ruolo.isGuaritore()); }
 
@@ -67,6 +63,10 @@ public final class TestBardo
     @Test public void testPrete() { verificaFalso(ruolo.isPrete()); }
 
     @Test public void testSensitiva() { verificaFalso(ruolo.isSensitiva()); }
+
+    @Test public void testStrega() { verificaFalso(ruolo.isStrega()); }
+
+    @Test public void testVeggente() { verificaFalso(ruolo.isVeggente()); }
 
     @Test public void testVillaggio() { verificaVero(ruolo.isVillaggio()); }
 

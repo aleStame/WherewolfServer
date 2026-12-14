@@ -7,8 +7,6 @@ import java.util.List;
 import java.util.function.Predicate;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoAttacco.*;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Fazione.*;
-import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Misticismo.MISTICO;
-import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Misticismo.NON_MISTICO;
 import static java.util.Arrays.stream;
 
 public final class GiocatoriVivi extends Giocatori
@@ -178,12 +176,7 @@ public final class GiocatoriVivi extends Giocatori
 
     public String getNomeGuaritore() { return getNomeGiocatore(getPosizioneGuaritore()); }
 
-    public Misticismo controlloMago(String nome)
-    {
-        Misticismo misticismo = NON_MISTICO;
-        if(isMistico(nome)) misticismo = MISTICO;
-        return misticismo;
-    }
+    public Misticismo controlloMago(String nome) { return getGiocatore(nome).controlloMago(); }
 
     public boolean isMagoPresente() { return getPosizioneMago() != NON_TROVATO; }
 
@@ -409,6 +402,13 @@ public final class GiocatoriVivi extends Giocatori
     {
         boolean trovato = false;
         for(int i = 0; i < getNumeroGiocatori() && !trovato; i++) if(isPosseduto(getNomeGiocatore(i))) trovato = true;
+        return trovato;
+    }
+
+    public boolean isBardoPresente()
+    {
+        boolean trovato = false;
+        for(int i = 0; i < getNumeroGiocatori() && !trovato; i++) if(getGiocatore(i).getRuolo().isBardo()) trovato = true;
         return trovato;
     }
 

@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.BIANCA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.NERA;
+import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoControlloSensitiva.NON_VILLAGGIO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoControlloSensitiva.VILLAGGIO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.*;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Fazione.POSSEDUTO;
@@ -620,31 +621,160 @@ public final class TestPartita
         verificaVero(partita.isNoCreatureOmbra());
     }
 
-    @Test public void testPotereBardoNienteBardo()
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Becchino", "Borgomastro", "Bracconiere", "Cacciatore", "Cacciatore di vampiri",
+            "Capo gilda", "Cappuccetto rosso", "Contadino discendente dei lupi", "Contadino eroe", "Contadino normale", "Eremita", "Ghoul",
+            "Giulietta", "Giullare", "Guardia", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Mago", "Medium", "Mercante", "Monaco",
+            "Nonna", "Oratore", "Oste", "Pazzo", "Prete", "Templare", "Traditore", "Sidhe", "Spia", "Strega", "Veggente", "Viaggiatore"
+        }
+    )
+    public void testPotereBardoAuraChiara(String nomeRuolo)
     {
-        String tipoLupo = "Lupo del branco";
-        String[][] giocatori =
-            new String[][] { { "Stefano", "Bardo" }, { "Francesco", "Guaritore" }, { "Adriano", "Mago" }, { "Cristian", tipoLupo } };
-        inizializzaPartita(giocatori);
-        verificaControlloVeggente(giocatori[2][0], BIANCA);
-        attaccoLupi(tipoLupo, giocatori[0][0]);
+        String nome = "Otello";
+        inizializzaPartita(new String[][] { { "Isabella", "Bardo" }, { nome, nomeRuolo } });
+        verificaControlloVeggente(nome, BIANCA);
+        verificaVero(getCantoBardo());
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Becchino", "Borgomastro", "Bracconiere", "Cacciatore", "Cacciatore di vampiri",
+            "Capo gilda", "Cappuccetto rosso", "Contadino discendente dei lupi", "Contadino eroe", "Contadino normale", "Eremita", "Ghoul",
+            "Giulietta", "Giullare", "Guardia", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Mago", "Medium", "Mercante", "Monaco",
+            "Nonna", "Oratore", "Oste", "Pazzo", "Prete", "Templare", "Traditore", "Sidhe", "Spia", "Strega", "Veggente"
+        }
+    )
+    public void testUltimoCantoBardoVeggenteAuraChiara(String nomeRuolo)
+    {
+        String nomeVeggente = "Sibilla", nome = "Otello";
+        inizializzaPartita(new String[][] { { "Isabella", "Bardo" }, { nome, nomeRuolo }, { nomeVeggente, "Veggente" } });
+        verificaControlloVeggente(nome, BIANCA);
+        attaccoAssassino(nomeVeggente);
+        terminaNotte();
+        verificaVero(getCantoBardo());
+        terminaNotte();
+        verificaFalso(getCantoBardo());
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Becchino", "Bracconiere", "Cacciatore", "Cacciatore di vampiri", "Cappuccetto rosso",
+            "Contadino discendente dei lupi", "Contadino eroe", "Contadino normale", "Eremita", "Guardia", "Guaritore", "Mago", "Medium", "Monaco",
+            "Nonna", "Oste", "Peccatore", "Prete", "Strega", "Veggente",
+        }
+    )
+    public void testPotereBardoVillaggio(String nomeRuolo)
+    {
+        String nome = "Otello";
+        inizializzaPartita(new String[][] { { "Isabella", "Bardo" }, { nome, nomeRuolo }, { "Pierfrancesco", "Sensitiva" } });
+        verificaControlloSensitiva(nome, VILLAGGIO);
+        verificaVero(getCantoBardo());
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Becchino", "Bracconiere", "Cacciatore", "Cacciatore di vampiri", "Cappuccetto rosso",
+            "Contadino discendente dei lupi", "Contadino eroe", "Contadino normale", "Eremita", "Guardia", "Guaritore", "Mago", "Medium",
+            "Monaco", "Nonna", "Oste", "Peccatore", "Prete", "Strega", "Veggente"
+        }
+    )
+    public void testPotereBardoVillaggioUltimoControlloSensitiva(String nomeRuolo)
+    {
+        String nome = "Otello";
+        inizializzaPartita(new String[][] { { "Isabella", "Bardo" }, { nome, nomeRuolo }, { "Pierfrancesco", "Sensitiva" } });
+        verificaControlloSensitiva(nome, VILLAGGIO);
+        attaccoAssassino(nome);
+        terminaNotte();
+        verificaVero(getCantoBardo());
         terminaNotte();
         verificaNienteCantoBardo();
     }
 
-    @Test public void testPotereBardoAuraChiara()
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Assassino", "Bocca di rosa", "Boia", "Capo branco", "Giovane lupo", "Guardia corrotta", "Lupo del branco", "Lupo reietto",
+            "Lupo solitario", "Megera", "Negromante", "Nosferatu", "Peccatore", "Posseduto", "Vampiro"
+        }
+    )
+    public void testPotereBardoAuraOscura(String nomeRuolo)
     {
-        String[][] giocatori = new String[][] { { "Isabella", "Bardo" }, { "Otello", "Mago" } };
-        inizializzaPartita(giocatori);
-        verificaControlloVeggente(giocatori[1][0], BIANCA);
-        verificaVero(getCantoBardo());
+        String nome = "Ezio";
+        inizializzaPartita(new String[][] { { nome, nomeRuolo }, { "Virginio", "Bardo" } });
+        verificaControlloVeggente(nome, NERA);
+        verificaNienteCantoBardo();
     }
 
-    @Test public void testPotereBardoAuraOscura()
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Assassino", "Bocca di rosa", "Boia", "Capo branco", "Giovane lupo", "Guardia corrotta", "Lupo del branco", "Lupo reietto",
+            "Lupo solitario", "Megera", "Negromante", "Nosferatu", "Peccatore", "Posseduto", "Vampiro"
+        }
+    )
+    public void testUltimoCantoBardoVeggenteAuraOscura(String nomeRuolo)
     {
-        String[][] giocatori = new String[][] { { "Ezio", "Posseduto" }, { "Virginio", "Bardo" } };
+        String nomeVeggente = "Sibilla", nome = "Otello";
+        inizializzaPartita(new String[][] { { "Isabella", "Bardo" }, { nome, nomeRuolo }, { nomeVeggente, "Veggente" } });
+        verificaControlloVeggente(nome, NERA);
+        attaccoAssassino(nomeVeggente);
+        terminaNotte();
+        verificaFalso(getCantoBardo());
+        terminaNotte();
+        verificaFalso(getCantoBardo());
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Angelo custode", "Assassino", "Azzeccagarbugli", "Bocca di rosa", "Boia", "Borgomastro", "Capo branco", "Capo gilda", "Ghoul",
+            "Giovane lupo", "Giulietta", "Giullare", "Guardia corrotta", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto",
+            "Lupo solitario", "Megera", "Mercante", "Negromante", "Nosferatu", "Oratore", "Pazzo", "Posseduto", "Templare", "Traditore", "Sidhe",
+            "Spia", "Vampiro", "Viaggiatore"
+        }
+    )
+    public void testPotereBardoNonVillaggio(String nomeRuolo)
+    {
+        String nome = "Ezio";
+        inizializzaPartita(new String[][] { { nome, nomeRuolo }, { "Virginio", "Bardo" }, { "Odessa", "Sensitiva" } });
+        verificaControlloSensitiva(nome, NON_VILLAGGIO);
+        verificaNienteCantoBardo();
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Angelo custode", "Assassino", "Azzeccagarbugli", "Bocca di rosa", "Boia", "Borgomastro", "Capo branco", "Capo gilda", "Ghoul",
+            "Giovane lupo", "Giullare", "Guardia corrotta", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto",
+            "Lupo solitario", "Megera", "Mercante", "Negromante", "Nosferatu", "Oratore", "Pazzo", "Posseduto", "Templare", "Traditore", "Sidhe",
+            "Spia", "Vampiro", "Viaggiatore"
+        }
+    )
+    public void testPotereBardoNonVillaggioUltimoControlloSensitiva(String nomeRuolo)
+    {
+        String nome = "Ezio";
+        inizializzaPartita(new String[][] { { nome, nomeRuolo }, { "Virginio", "Bardo" }, { "Odessa", "Sensitiva" }, { "Jack", "Assassino" } });
+        verificaControlloSensitiva(nome, NON_VILLAGGIO);
+        attaccoAssassino(nome);
+        terminaNotte();
+        verificaNienteCantoBardo();
+        terminaNotte();
+        verificaNienteCantoBardo();
+    }
+
+    @Test public void testPotereBardoAuraOscuraBecchinoConNegromante()
+    {
+        String nomeBecchino = "Elizabeth";
+        String[][] giocatori =
+            new String[][] { { "Paul", "Negromante" }, { nomeBecchino, "Becchino" }, { "Tommy", "Bardo" }, { "Elio", "Veggente" } };
         inizializzaPartita(giocatori);
-        verificaControlloVeggente(giocatori[0][0], NERA);
+        partita.riconosciNegromante();
+        verificaControlloVeggente(nomeBecchino, NERA);
         verificaNienteCantoBardo();
     }
 
@@ -1446,13 +1576,14 @@ public final class TestPartita
         verificaAmatoNonVivo();
     }
 
-    @Test public void testGuarigioneAmatoMorto()
+    @ParameterizedTest @CsvSource({ "Assassino", "Azzeccagarbugli", "Bardo", "Prete" })
+    public void testGuarigioneAmatoMorto(String nomeRuolo)
     {
         String nome = "Maria", tipoLupo = "Capo branco";
-        inizializzaPartita(new String[][] { { "Carlo", "Angelo custode" }, { nome, "Prete" }, { "Virginio", tipoLupo } });
+        inizializzaPartita(new String[][] { { "Carlo", "Angelo custode" }, { nome, nomeRuolo }, { "Virginio", tipoLupo } });
         segnalazioneAngeloCustode(nome);
         String messaggio =
-            "Il Capo branco (Virginio) non può attaccare il Prete amato (Maria).\nAvvisa l'Angelo custode (Carlo) della sua morte.";
+            "Il Capo branco (Virginio) non può attaccare il " + nomeRuolo + " amato (Maria).\nAvvisa l'Angelo custode (Carlo) della sua morte.";
         assertThatIllegalStateException().isThrownBy(() -> attaccoLupi(tipoLupo, nome)).withMessage(messaggio);
         terminaNotte();
         attaccoLupi(tipoLupo, nome);
@@ -1461,10 +1592,11 @@ public final class TestPartita
         verificaNonEliminati(nome);
     }
 
-    @Test public void testAmatoPresente()
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Peccatore" })
+    public void testAmatoPresente(String nomeRuolo)
     {
         String nome = "Pina";
-        inizializzaPartita(new String[][] { { "Francesco", "Angelo custode" }, { nome, "Peccatore" } });
+        inizializzaPartita(new String[][] { { "Francesco", "Angelo custode" }, { nome, nomeRuolo } });
         segnalazioneAngeloCustode(nome);
         verificaVero(isAmatoVivo());
     }
@@ -2585,6 +2717,32 @@ public final class TestPartita
             "lui diventa tale.\nSveglia Mario e fagli riconoscere il Lupo solitario che lo ha attaccato.'"
         }
     )
+    public void testPotereBardoContadinoLupizzato(String tipoLupo, Fazione fazione, String messaggio)
+    {
+        String nomeContadino = "Mario";
+        String[][] giocatori = new String[][]
+        {
+            { nomeContadino, "Contadino discendente dei lupi" }, { "Piera", tipoLupo }, { "Maso", "Veggente" }, { "Tommi", "Bardo" }
+        };
+        inizializzaPartita(giocatori);
+        verificaLupizzazioneContadino(tipoLupo, fazione, messaggio, nomeContadino);
+        verificaControlloVeggenteAuraOscura(nomeContadino);
+        verificaNienteCantoBardo();
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Capo branco, LUPO_BRANCO, 'Il Contadino discendente dei lupi (Mario) è stato attaccato dai Lupi del branco, pertanto adesso fa " +
+            "parte della loro fazione.\nSveglia Mario e fagli riconoscere gli altri lupi.'",
+            "Lupo del branco, LUPO_BRANCO, 'Il Contadino discendente dei lupi (Mario) è stato attaccato dai Lupi del branco, pertanto adesso " +
+            "fa parte della loro fazione.\nSveglia Mario e fagli riconoscere gli altri lupi.'",
+            "Lupo reietto, LUPO_BRANCO, 'Il Contadino discendente dei lupi (Mario) è stato attaccato dai Lupi del branco, pertanto adesso fa " +
+            "parte della loro fazione.\nSveglia Mario e fagli riconoscere gli altri lupi.'",
+            "Lupo solitario, LUPO_SOLITARIO, 'Il Contadino discendente dei lupi (Mario) è stato attaccato dal Lupo solitario, pertanto anche " +
+            "lui diventa tale.\nSveglia Mario e fagli riconoscere il Lupo solitario che lo ha attaccato.'"
+        }
+    )
     public void testLupizzazioneContadinoAmato(String tipoLupo, Fazione fazione, String messaggio)
     {
         String nomeContadino = "Mario";
@@ -2904,7 +3062,7 @@ public final class TestPartita
     }
 
     @ParameterizedTest
-    @CsvSource({ "Altra guardia", "Angelo custode", "Assassino", "Azzeccagarbugli", "Cacciatore", "Lupo del branco" })
+    @CsvSource({ "Altra guardia", "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Cacciatore", "Lupo del branco" })
     public void testAttaccoCapoBranco(String nomeRuolo)
     {
         String tipoLupo = "Capo branco", nomeVittima = "Damiano";
@@ -3516,8 +3674,7 @@ public final class TestPartita
             "Mago, VILLAGGIO", "Medium, VILLAGGIO", "Megera, NON_VILLAGGIO", "Mercante, NON_VILLAGGIO", "Monaco, VILLAGGIO",
             "Negromante, NON_VILLAGGIO", "Nosferatu, NON_VILLAGGIO", "Nonna, VILLAGGIO", "Oratore, NON_VILLAGGIO", "Oste, VILLAGGIO",
             "Pazzo, NON_VILLAGGIO", "Peccatore, VILLAGGIO", "Posseduto, NON_VILLAGGIO", "Prete, VILLAGGIO", "Spia, NON_VILLAGGIO",
-            "Strega, VILLAGGIO", "Templare, NON_VILLAGGIO", "Traditore, NON_VILLAGGIO", "Vampiro, NON_VILLAGGIO", "Veggente, VILLAGGIO",
-            "Viaggiatore, NON_VILLAGGIO"
+            "Strega, VILLAGGIO", "Templare, NON_VILLAGGIO", "Traditore, NON_VILLAGGIO", "Vampiro, NON_VILLAGGIO", "Viaggiatore, NON_VILLAGGIO"
         }
     )
     public void testControlloSensitiva(String nomeRuolo, EsitoControlloSensitiva esito)
@@ -3634,8 +3791,13 @@ public final class TestPartita
         assertThatIllegalStateException().isThrownBy(() -> progenizzazioneNosferatu(nomeRomeo)).withMessage(messaggioNosferatu);
     }
 
-    @ParameterizedTest
-    @CsvSource({ "Cacciatore", "Capo branco", "Contadino discendente dei lupi", "Contadino eroe", "Contadino mostro", "Eremita" })
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Bardo", "Cacciatore", "Capo branco", "Contadino discendente dei lupi",
+            "Contadino eroe", "Contadino mostro", "Eremita"
+        }
+    )
     public void testGuarigioneVittimeAssassino(String nomeRuolo)
     {
         String nome = "Carlo";
@@ -4008,10 +4170,11 @@ public final class TestPartita
         verificaFalso(isNosferatuVincitore());
     }
 
-    @Test public void testPresenzaRomeoGiulietta()
+    @ParameterizedTest @CsvSource({ "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Giullare" })
+    public void testPresenzaRomeoGiulietta(String nomeRuolo)
     {
         String nome = "Arturo";
-        inizializzaPartita(new String[][] { { "Tommaso", "Giulietta" }, { nome, "Giullare" } });
+        inizializzaPartita(new String[][] { { "Tommaso", "Giulietta" }, { nome, nomeRuolo } });
         romeizzazione(nome);
         verificaVero(partita.isRomeoGiuliettaPresenti());
     }
@@ -4169,6 +4332,35 @@ public final class TestPartita
         inizializzaPartita(giocatori);
         segnalazioneAngeloCustode(nomeAmato);
         protezioneStrega(nomeAngeloCustode);
+        String messaggio =
+            "L'attacco dell'amato (Cristian) da parte dell'Assassino (Carmine) causa la morte del suo Angelo custode (Gabriele).\nAvvisa " +
+            "Gabriele dell'attacco subito.";
+        verificaEccezioneAttaccoAssassino(nomeAmato, messaggio);
+        terminaNotte();
+        verificaEliminati(nomeAngeloCustode);
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere", "Cacciatore",
+            "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino discendente dei lupi", "Contadino eroe",
+            "Contadino mostro", "Eremita", "Ghoul", "Giovane lupo", "Giullare", "Goblin", "Guardia", "Guardia corrotta", "Guaritore",
+            "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto", "Lupo solitario", "Mago", "Medium", "Megera", "Mercante",
+            "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo", "Posseduto", "Prete", "Sensitiva", "Sidhe", "Spia",
+            "Strega", "Templare", "Traditore", "Vampiro", "Veggente", "Viaggiatore"
+        }
+    )
+    public void testAttaccoAssassinoAmatoAngeloCustodeRomeo(String nomeRuolo)
+    {
+        String nomeAmato = "Cristian", nomeAngeloCustode = "Gabriele";
+        String[][] giocatori = new String[][]
+        {
+            { nomeAmato, nomeRuolo }, { "Carmine", "Assassino" }, { nomeAngeloCustode, "Angelo custode" }, { "Paola", "Giulietta" }
+        };
+        inizializzaPartita(giocatori);
+        segnalazioneAngeloCustode(nomeAmato);
+        romeizzazione(nomeAngeloCustode);
         String messaggio =
             "L'attacco dell'amato (Cristian) da parte dell'Assassino (Carmine) causa la morte del suo Angelo custode (Gabriele).\nAvvisa " +
             "Gabriele dell'attacco subito.";
@@ -4502,17 +4694,16 @@ public final class TestPartita
     private static Stream<Arguments> getCombinazioniPosseduto()
     {
         String[] tipiLupo = { "Capo branco", "Lupo del branco", "Lupo reietto", "Lupo solitario" };
-        String[] nomiRuoli = { "Assassino", "Altra guardia" };
+        String[] nomiRuoli = { "Assassino", "Altra guardia", "Azzeccagarbugli", "Bardo" };
         String[] nomiAltriRuoliVittoria =
-            { "Angelo custode", "Ghoul", "Giullare", "Goblin", "Leprecauno", "Pazzo", "Peccatore", "Sidhe", "Traditore" };
-        String[] nomiAltriRuoliSconfitta =
         {
             "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere",
-            "Cacciatore", "Cacciatore di vampiri", "Capo gilda", "Cappuccetto rosso", "Contadino eroe", "Contadino discendente dei lupi",
-            "Contadino mostro", "Contadino mostro", "Eremita", "Giovane lupo", "Giulietta", "Guardia", "Guardia corrotta", "Guaritore",
-            "Inquisitore", "Ladra", "Mago", "Medium", "Mercante", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Prete",
-            "Spia", "Strega", "Sensitiva", "Templare", "Vampiro", "Veggente"
+            "Cacciatore", "Cacciatore di vampiri", "Capo gilda", "Cappuccetto rosso", "Contadino discendente dei lupi", "Contadino eroe",
+            "Contadino normale", "Eremita", "Ghoul", "Giulietta", "Giullare", "Goblin", "Guardia", "Guardia corrotta", "Guaritore", "Inquisitore",
+            "Ladra", "Leprecauno", "Mago", "Medium", "Mercante", "Monaco", "Nonna", "Oratore", "Oste", "Prete", "Spia", "Strega", "Sensitiva",
+            "Templare", "Pazzo", "Peccatore", "Sidhe", "Traditore", "Veggente"
         };
+        String[] nomiAltriRuoliSconfitta = { "Contadino mostro", "Giovane lupo", "Negromante", "Nosferatu", "Vampiro" };
         List<Arguments> argomenti = new ArrayList<>();
         for(String tipoLupo : tipiLupo) for(String nomeRuoloVittima : nomiRuoli) for(String nomeAltroRuolo : nomiAltriRuoliVittoria)
             argomenti.add(Arguments.of(tipoLupo, nomeRuoloVittima, nomeAltroRuolo, VITTORIA));
