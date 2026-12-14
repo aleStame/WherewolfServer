@@ -70,6 +70,8 @@ public final class TestBecchino
 
     @Test public void testStrega() { verificaFalso(ruolo.isStrega()); }
 
+    @Test public void testVeggente() { verificaFalso(ruolo.isVeggente()); }
+
     @Test public void testVillaggio() { verificaVero(ruolo.isVillaggio()); }
 
     @Test public void testControlloMedium() { verificaAuraBianca(ruolo.controlloMedium()); }
