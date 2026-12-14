@@ -58,8 +58,6 @@ public final class TestBecchino
 
     @Test public void testMonaco() { verificaFalso(ruolo.isMonaco()); }
 
-    @Test public void testNegromante() { verificaFalso(ruolo.isNegromante()); }
-
     @Test public void testNonna() { verificaFalso(ruolo.isNonna()); }
 
     @Test public void testOste() { verificaFalso(ruolo.isOste()); }
@@ -69,6 +67,8 @@ public final class TestBecchino
     @Test public void testPrete() { verificaFalso(ruolo.isPrete()); }
 
     @Test public void testSensitiva() { verificaFalso(ruolo.isSensitiva()); }
+
+    @Test public void testStrega() { verificaFalso(ruolo.isStrega()); }
 
     @Test public void testVillaggio() { verificaVero(ruolo.isVillaggio()); }
 
