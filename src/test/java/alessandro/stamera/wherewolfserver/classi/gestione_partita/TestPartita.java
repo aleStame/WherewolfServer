@@ -1592,7 +1592,7 @@ public final class TestPartita
         verificaNonEliminati(nome);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Peccatore" })
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Peccatore" })
     public void testAmatoPresente(String nomeRuolo)
     {
         String nome = "Pina";
