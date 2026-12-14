@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.BIANCA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.NERA;
+import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoControlloSensitiva.NON_VILLAGGIO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoControlloSensitiva.VILLAGGIO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.*;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Fazione.POSSEDUTO;
@@ -661,6 +662,23 @@ public final class TestPartita
         String nome = "Ezio";
         inizializzaPartita(new String[][] { { nome, nomeRuolo }, { "Virginio", "Bardo" } });
         verificaControlloVeggente(nome, NERA);
+        verificaNienteCantoBardo();
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Angelo custode", "Assassino", "Azzeccagarbugli", "Bocca di rosa", "Boia", "Borgomastro", "Capo branco", "Capo gilda", "Ghoul",
+            "Giovane lupo", "Giulietta", "Giullare", "Guardia corrotta", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto",
+            "Lupo solitario", "Megera", "Mercante", "Negromante", "Nosferatu", "Oratore", "Pazzo", "Posseduto", "Templare", "Traditore", "Sidhe",
+            "Spia", "Vampiro", "Viaggiatore"
+        }
+    )
+    public void testPotereBardoNonVillaggio(String nomeRuolo)
+    {
+        String nome = "Ezio";
+        inizializzaPartita(new String[][] { { nome, nomeRuolo }, { "Virginio", "Bardo" }, { "Odessa", "Sensitiva" } });
+        verificaControlloSensitiva(nome, NON_VILLAGGIO);
         verificaNienteCantoBardo();
     }
 
