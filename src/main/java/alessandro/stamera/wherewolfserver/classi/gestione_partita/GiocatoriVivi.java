@@ -405,6 +405,13 @@ public final class GiocatoriVivi extends Giocatori
         return trovato;
     }
 
+    public boolean isBardoPresente()
+    {
+        boolean trovato = false;
+        for(int i = 0; i < getNumeroGiocatori() && !trovato; i++) if(getGiocatore(i).getRuolo().isBardo()) trovato = true;
+        return trovato;
+    }
+
     private void annullaProtezioneAngeloCustode() { getGiocatoreAmato().annullaProtezioneAngeloCustode(); }
 
     private EsitoAttacco gestioneFallimentoAttacco(Ruolo attaccante, String nome)

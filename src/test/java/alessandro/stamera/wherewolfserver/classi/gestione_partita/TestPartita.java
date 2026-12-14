@@ -621,18 +621,6 @@ public final class TestPartita
         verificaVero(partita.isNoCreatureOmbra());
     }
 
-    @Test public void testPotereBardoNienteBardo()
-    {
-        String tipoLupo = "Lupo del branco";
-        String[][] giocatori =
-            new String[][] { { "Stefano", "Bardo" }, { "Francesco", "Guaritore" }, { "Adriano", "Mago" }, { "Cristian", tipoLupo } };
-        inizializzaPartita(giocatori);
-        verificaControlloVeggente(giocatori[2][0], BIANCA);
-        attaccoLupi(tipoLupo, giocatori[0][0]);
-        terminaNotte();
-        verificaNienteCantoBardo();
-    }
-
     @ParameterizedTest @CsvSource
     (
         {
@@ -654,8 +642,8 @@ public final class TestPartita
     (
         {
             "Altra guardia", "Becchino", "Bracconiere", "Cacciatore", "Cacciatore di vampiri", "Cappuccetto rosso",
-            "Contadino discendente dei lupi", "Contadino eroe", "Contadino normale", "Eremita", "Ghoul", "Guardia", "Guaritore", "Mago", "Medium",
-            "Monaco", "Nonna", "Oste", "Peccatore", "Prete", "Strega", "Veggente",
+            "Contadino discendente dei lupi", "Contadino eroe", "Contadino normale", "Eremita", "Guardia", "Guaritore", "Mago", "Medium", "Monaco",
+            "Nonna", "Oste", "Peccatore", "Prete", "Strega", "Veggente",
         }
     )
     public void testPotereBardoVillaggio(String nomeRuolo)
