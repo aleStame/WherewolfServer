@@ -641,6 +641,27 @@ public final class TestPartita
     @ParameterizedTest @CsvSource
     (
         {
+            "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Becchino", "Borgomastro", "Bracconiere", "Cacciatore", "Cacciatore di vampiri",
+            "Capo gilda", "Cappuccetto rosso", "Contadino discendente dei lupi", "Contadino eroe", "Contadino normale", "Eremita", "Ghoul",
+            "Giulietta", "Giullare", "Guardia", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Mago", "Medium", "Mercante", "Monaco",
+            "Nonna", "Oratore", "Oste", "Pazzo", "Prete", "Templare", "Traditore", "Sidhe", "Spia", "Strega", "Veggente", "Viaggiatore"
+        }
+    )
+    public void testUltimoCantoBardoVeggenteAuraChiara(String nomeRuolo)
+    {
+        String nomeVeggente = "Sibilla", nome = "Otello";
+        inizializzaPartita(new String[][] { { "Isabella", "Bardo" }, { nome, nomeRuolo }, { nomeVeggente, "Veggente" } });
+        verificaControlloVeggente(nome, BIANCA);
+        attaccoAssassino(nomeVeggente);
+        terminaNotte();
+        verificaVero(getCantoBardo());
+        terminaNotte();
+        verificaFalso(getCantoBardo());
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
             "Altra guardia", "Becchino", "Bracconiere", "Cacciatore", "Cacciatore di vampiri", "Cappuccetto rosso",
             "Contadino discendente dei lupi", "Contadino eroe", "Contadino normale", "Eremita", "Guardia", "Guaritore", "Mago", "Medium", "Monaco",
             "Nonna", "Oste", "Peccatore", "Prete", "Strega", "Veggente",
