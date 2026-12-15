@@ -1285,6 +1285,12 @@ public final class TestGiocatore
         verificaFalso(giocatore.isBecchino());
     }
 
+    @Test public void testBecchino()
+    {
+        cambiaRuolo("Becchino");
+        verificaVero(giocatore.isBecchino());
+    }
+
     private void riconosciNegromante() { giocatore.riconosciNegromante(); }
 
     private void verificaAttaccoFallito(EsitoAttacco valore) { verificaAttacco(valore, FALLITO); }

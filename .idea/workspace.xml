@@ -4,8 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="ROSSO: testNonBecchino non riuscito">
-      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Giocatore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Giocatore.java" afterDir="false" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE: testNonBecchino riuscito">
+      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatore.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -315,14 +315,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00920" summary="VERDE DIRETTO: testPotereBardoAuraOscura riuscito">
-      <option name="closed" value="true" />
-      <created>1797006122776</created>
-      <option name="number" value="00920" />
-      <option name="presentableId" value="LOCAL-00920" />
-      <option name="project" value="LOCAL" />
-      <updated>1797006122776</updated>
     </task>
     <task id="LOCAL-00921" summary="VERDE DIRETTO: testPassaPossedutoCorretto riuscito">
       <option name="closed" value="true" />
@@ -708,7 +700,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797349586895</updated>
     </task>
-    <option name="localTasksCounter" value="969" />
+    <task id="LOCAL-00969" summary="VERDE: testNonBecchino riuscito">
+      <option name="closed" value="true" />
+      <created>1797349939839</created>
+      <option name="number" value="00969" />
+      <option name="presentableId" value="LOCAL-00969" />
+      <option name="project" value="LOCAL" />
+      <updated>1797349939839</updated>
+    </task>
+    <option name="localTasksCounter" value="970" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -726,7 +726,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE DIRETTO: testUltimoCantoBardoVeggenteAuraOscura riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPotereBardoNonVillaggioUltimoControlloSensitiva riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPotereBardoVillaggioUltimoControlloSensitiva riuscito" />
     <MESSAGE value="VERDE DIRETTO: testVampirizzazioneFallitaGiocatoreProtetto riuscito" />
@@ -751,7 +750,8 @@
     <MESSAGE value="VERDE DIRETTO: testRiconoscimentoNegromante riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo riconosciNegromante" />
     <MESSAGE value="ROSSO: testNonBecchino non riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="ROSSO: testNonBecchino non riuscito" />
+    <MESSAGE value="VERDE: testNonBecchino riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="VERDE: testNonBecchino riuscito" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
