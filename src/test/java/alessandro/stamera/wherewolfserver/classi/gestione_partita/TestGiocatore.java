@@ -1263,7 +1263,7 @@ public final class TestGiocatore
         cambiaRuolo("Becchino");
         riconosciNegromante();
         verificaFazione(NEGROMANTE);
-        verificaAura(giocatore.controlloMedium(), BIANCA);
+        verificaAuraMedium(BIANCA);
         verificaControlloVeggente(BIANCA);
     }
 
@@ -1312,7 +1312,9 @@ public final class TestGiocatore
         );
     }
 
-    private void controlloMediumAuraNera() { verificaAura(giocatore.controlloMedium(), NERA); }
+    private void controlloMediumAuraNera() { verificaAuraMedium(NERA); }
+
+    private void verificaAuraMedium(Aura aura) { verificaAura(giocatore.controlloMedium(), aura); }
 
     private boolean isPosseduto() { return giocatore.isPosseduto(); }
 
