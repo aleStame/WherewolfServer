@@ -1581,7 +1581,7 @@ public final class TestGiocatoriVivi
     {
         String nomeVittima = "Giulia";
         inizializzaGiocatori(new String[][] { { nomeVittima, "Becchino" }, { "Tania", "Capo gilda" } });
-        giocatori.riconosciNegromante();
+        riconosciNegromante();
         verificaEsitoGildata(nomeVittima, FALLITO);
     }
 
@@ -2283,10 +2283,12 @@ public final class TestGiocatoriVivi
     {
         String nomeBecchino = "Simone";
         inizializzaGiocatori(new String[][] { { "Alessandro", "Negromante" }, { nomeBecchino, "Becchino" } });
-        giocatori.riconosciNegromante();
+        riconosciNegromante();
         verificaFazione(nomeBecchino, NEGROMANTE);
         verificaAuraBiancaVeggente(nomeBecchino);
     }
+
+    private void riconosciNegromante() { giocatori.riconosciNegromante(); }
 
     private void verificaAuraBiancaVeggente(String nome) { verificaAuraControlloVeggente(nome, BIANCA); }
 
