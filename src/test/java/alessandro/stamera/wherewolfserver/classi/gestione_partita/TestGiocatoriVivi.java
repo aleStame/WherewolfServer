@@ -2048,8 +2048,13 @@ public final class TestGiocatoriVivi
         verificaCorrettoPassaggioPosseduto(nome);
     }
 
-    @ParameterizedTest
-    @CsvSource({ "Assassino", "Azzeccagarbugli", "Bardo", "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi" })
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Cacciatore", "Capo branco", "Cappuccetto rosso",
+            "Contadino discendente dei lupi"
+        }
+    )
     public void testPassaPossedutoFallitoRomeo(String nomeRuolo)
     {
         String nome = "Grazia", nomeGiulietta = "Maria Grazia", nomePosseduto = "Giancarlo";
