@@ -2297,6 +2297,27 @@ public final class TestGiocatoriVivi
         verificaVero(giocatori.isBecchinoPresente());
     }
 
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere",
+            "Cacciatore", "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino eroe",
+            "Contadino discendente dei lupi", "Contadino mostro", "Contadino normale", "Eremita", "Ghoul", "Giovane lupo", "Giulietta", "Giullare",
+            "Goblin", "Guardia", "Guardia corrotta", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto",
+            "Lupo solitario", "Mago", "Medium", "Megera", "Mercante", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo",
+            "Peccatore", "Posseduto", "Prete", "Sidhe", "Spia", "Strega", "Sensitiva", "Templare", "Traditore", "Vampiro", "Veggente",
+            "Viaggiatore"
+        }
+    )
+    public void testBecchinoAssente(String nomeRuolo)
+    {
+        String nome = "Andrea";
+        aggiungiGiocatore(nome, nomeRuolo);
+        verificaFalso(giocatori.isBecchinoPresente());
+        verificaFalso(giocatori.isBecchino(nome));
+        verificaFalso(giocatori.isBecchino("Gianmarco"));
+    }
+
     private void riconosciNegromante() { giocatori.riconosciNegromante(); }
 
     private void verificaAuraBiancaVeggente(String nome) { verificaAuraControlloVeggente(nome, BIANCA); }
