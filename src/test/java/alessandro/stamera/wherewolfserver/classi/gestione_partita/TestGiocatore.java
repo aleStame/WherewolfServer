@@ -11,6 +11,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import java.util.stream.Stream;
+
+import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.BIANCA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.NERA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoAttacco.*;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.*;
@@ -1254,6 +1256,15 @@ public final class TestGiocatore
         cambiaRuolo(nomeRuolo);
         giocatore.aggiungiProtezione(getRuolo("Vampiro"));
         verificaAttaccoVampiro(FALLITO);
+    }
+
+    @Test public void testRiconoscimentoNegromante()
+    {
+        cambiaRuolo("Becchino");
+        giocatore.riconosciNegromante();
+        verificaFazione(NEGROMANTE);
+        verificaAura(giocatore.controlloMedium(), BIANCA);
+        verificaControlloVeggente(BIANCA);
     }
 
     private void verificaAttaccoFallito(EsitoAttacco valore) { verificaAttacco(valore, FALLITO); }
