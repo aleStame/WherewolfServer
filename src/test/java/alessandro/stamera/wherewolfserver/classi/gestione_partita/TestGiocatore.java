@@ -154,7 +154,7 @@ public final class TestGiocatore
         verificaAttaccoAssassino(esito);
     }
 
-    @ParameterizedTest @CsvSource({ "Azzeccagarbugli", "Giullare" })
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Azzeccagarbugli", "Bardo", "Becchino", "Giullare" })
     public void testAttaccoAssassinoVittimaAmata(String nomeRuolo)
     {
         cambiaRuolo(nomeRuolo);
