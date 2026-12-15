@@ -412,7 +412,12 @@ public final class GiocatoriVivi extends Giocatori
         return trovato;
     }
 
-    public boolean isBecchino(String nome) { return getGiocatore(nome).isBecchino(); }
+    public boolean isBecchino(String nome)
+    {
+        boolean esito = this.isPresente(nome);
+        if(esito) esito = getGiocatore(nome).isBecchino();
+        return esito;
+    }
 
     public String getNomeBecchino() { return getNomeGiocatore(getPosizioneBecchino()); }
 
