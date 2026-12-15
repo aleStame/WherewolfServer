@@ -414,6 +414,10 @@ public final class GiocatoriVivi extends Giocatori
 
     public boolean isBecchino(String nome) { return getGiocatore(nome).isBecchino(); }
 
+    public String getNomeBecchino() { return null; }
+
+    public boolean isBecchinoPresente() { return false; }
+
     private void annullaProtezioneAngeloCustode() { getGiocatoreAmato().annullaProtezioneAngeloCustode(); }
 
     private EsitoAttacco gestioneFallimentoAttacco(Ruolo attaccante, String nome)

@@ -2293,6 +2293,8 @@ public final class TestGiocatoriVivi
         String nomeBecchino = "Stefano";
         aggiungiGiocatore(nomeBecchino, "Becchino");
         verificaVero(giocatori.isBecchino(nomeBecchino));
+        verificaStringa(giocatori.getNomeBecchino(), nomeBecchino);
+        verificaVero(giocatori.isBecchinoPresente());
     }
 
     private void riconosciNegromante() { giocatori.riconosciNegromante(); }
