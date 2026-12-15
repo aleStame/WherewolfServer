@@ -2292,7 +2292,7 @@ public final class TestGiocatoriVivi
     {
         String nomeBecchino = "Stefano";
         aggiungiGiocatore(nomeBecchino, "Becchino");
-        verificaVero(giocatori.isBecchino(nomeBecchino));
+        verificaVero(isBecchino(nomeBecchino));
         verificaStringa(giocatori.getNomeBecchino(), nomeBecchino);
         verificaVero(giocatori.isBecchinoPresente());
     }
@@ -2314,9 +2314,11 @@ public final class TestGiocatoriVivi
         String nome = "Andrea";
         aggiungiGiocatore(nome, nomeRuolo);
         verificaFalso(giocatori.isBecchinoPresente());
-        verificaFalso(giocatori.isBecchino(nome));
-        verificaFalso(giocatori.isBecchino("Gianmarco"));
+        verificaFalso(isBecchino(nome));
+        verificaFalso(isBecchino("Gianmarco"));
     }
+
+    private boolean isBecchino(String nome) { return giocatori.isBecchino(nome); }
 
     private void riconosciNegromante() { giocatori.riconosciNegromante(); }
 

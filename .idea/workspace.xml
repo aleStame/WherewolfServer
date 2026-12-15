@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="ROSSO: testBecchinoAssente non riuscito">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/GiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/GiocatoriVivi.java" afterDir="false" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE: testBecchinoAssente riuscito">
+      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -316,14 +315,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00928" summary="REFACTORING: definizione del metodo getEsitoPartitaNonPersa">
-      <option name="closed" value="true" />
-      <created>1797093341111</created>
-      <option name="number" value="00928" />
-      <option name="presentableId" value="LOCAL-00928" />
-      <option name="project" value="LOCAL" />
-      <updated>1797093341111</updated>
     </task>
     <task id="LOCAL-00929" summary="REFACTORING: definizione del metodo getEsitoFinale">
       <option name="closed" value="true" />
@@ -709,7 +700,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797353720056</updated>
     </task>
-    <option name="localTasksCounter" value="977" />
+    <task id="LOCAL-00977" summary="VERDE: testBecchinoAssente riuscito">
+      <option name="closed" value="true" />
+      <created>1797354740670</created>
+      <option name="number" value="00977" />
+      <option name="presentableId" value="LOCAL-00977" />
+      <option name="project" value="LOCAL" />
+      <updated>1797354740670</updated>
+    </task>
+    <option name="localTasksCounter" value="978" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -727,7 +726,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE DIRETTO: testVeggente riuscito" />
     <MESSAGE value="VERDE DIRETTO: testGuarigioneAmatoMorto riuscito" />
     <MESSAGE value="VERDE DIRETTO: testAmatoPresente riuscito" />
     <MESSAGE value="VERDE DIRETTO: testAttaccoAssassinoVittimaAmata riuscito" />
@@ -752,7 +750,8 @@
     <MESSAGE value="ROSSO: testBecchinoPresente non riuscito" />
     <MESSAGE value="VERDE: testBecchinoPresente riuscito" />
     <MESSAGE value="ROSSO: testBecchinoAssente non riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="ROSSO: testBecchinoAssente non riuscito" />
+    <MESSAGE value="VERDE: testBecchinoAssente riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="VERDE: testBecchinoAssente riuscito" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
