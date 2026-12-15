@@ -305,7 +305,7 @@ public final class Giocatore
 
     public Misticismo controlloMago() { return ruolo.controlloMago(); }
 
-    public boolean isBecchino() { return true; }
+    public boolean isBecchino() { return ruolo.isBecchino(); }
 
     private EsitoPartita getEsitoPartitaFazioniRimaste(Partita partita)
     {
