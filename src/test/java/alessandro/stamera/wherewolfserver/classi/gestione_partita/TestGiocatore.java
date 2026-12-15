@@ -1282,14 +1282,16 @@ public final class TestGiocatore
     public void testNonBecchino(String nomeRuolo)
     {
         cambiaRuolo(nomeRuolo);
-        verificaFalso(giocatore.isBecchino());
+        verificaFalso(isBecchino());
     }
 
     @Test public void testBecchino()
     {
         cambiaRuolo("Becchino");
-        verificaVero(giocatore.isBecchino());
+        verificaVero(isBecchino());
     }
+
+    private boolean isBecchino() { return giocatore.isBecchino(); }
 
     private void riconosciNegromante() { giocatore.riconosciNegromante(); }
 
