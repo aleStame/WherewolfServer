@@ -4,8 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo riconosciNegromante">
-      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatore.java" afterDir="false" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo verificaAuraMedium">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -315,14 +316,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00912" summary="VERDE DIRETTO: testControlloMago riuscito">
-      <option name="closed" value="true" />
-      <created>1797003714294</created>
-      <option name="number" value="00912" />
-      <option name="presentableId" value="LOCAL-00912" />
-      <option name="project" value="LOCAL" />
-      <updated>1797003714294</updated>
     </task>
     <task id="LOCAL-00913" summary="VERDE DIRETTO: testControlloMago riuscito">
       <option name="closed" value="true" />
@@ -708,7 +701,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797343224741</updated>
     </task>
-    <option name="localTasksCounter" value="961" />
+    <task id="LOCAL-00961" summary="REFACTORING: definizione del metodo verificaAuraMedium">
+      <option name="closed" value="true" />
+      <created>1797343586347</created>
+      <option name="number" value="00961" />
+      <option name="presentableId" value="LOCAL-00961" />
+      <option name="project" value="LOCAL" />
+      <updated>1797343586347</updated>
+    </task>
+    <option name="localTasksCounter" value="962" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -726,7 +727,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE DIRETTO: testPotereBardoNonVillaggio riuscito" />
     <MESSAGE value="ROSSO: testPotereBardoVillaggio riuscito" />
     <MESSAGE value="VERDE: testPotereBardoVillaggio riuscito" />
     <MESSAGE value="ROSSO: testUltimoCantoBardoVeggenteAuraChiara non riuscito" />
@@ -751,7 +751,8 @@
     <MESSAGE value="ROSSO: testRiconoscimentoNegromante non riuscito" />
     <MESSAGE value="VERDE: testRiconoscimentoNegromante riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo riconosciNegromante" />
-    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo riconosciNegromante" />
+    <MESSAGE value="REFACTORING: definizione del metodo verificaAuraMedium" />
+    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo verificaAuraMedium" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

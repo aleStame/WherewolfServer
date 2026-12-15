@@ -14,6 +14,7 @@ import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.NER
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoControlloSensitiva.NON_VILLAGGIO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoControlloSensitiva.VILLAGGIO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.*;
+import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Fazione.NEGROMANTE;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Fazione.POSSEDUTO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Misticismo.MISTICO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Misticismo.NON_MISTICO;
@@ -4596,6 +4597,15 @@ public final class TestPartita
         terminaVotazioni();
         verificaAccusati(nomeAzzeccagarbugli);
         verificaNonAccusato(nome);
+    }
+
+    @Test public void testRiconoscimentoNegromante()
+    {
+        String nomeBecchino = "Simone";
+        inizializzaPartita(new String[][] { { "Alessandro", "Negromante" }, { nomeBecchino, "Becchino" } });
+        partita.riconosciNegromante();
+        assertThat(partita.getFazione(nomeBecchino)).isEqualTo(NEGROMANTE);
+        verificaControlloVeggente(nomeBecchino, BIANCA);
     }
 
     private void segnalazioneBoia(String nome) { partita.segnalazioneBoia(nome); }
