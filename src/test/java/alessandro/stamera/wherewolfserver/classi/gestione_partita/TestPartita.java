@@ -1169,7 +1169,7 @@ public final class TestPartita
     {
         String nomeVittima = "Giulia";
         inizializzaPartita(new String[][] { { nomeVittima, "Becchino" }, { "Tania", "Capo gilda" } });
-        partita.riconosciNegromante();
+        riconosciNegromante();
         verificaFallimentoGildata(nomeVittima, "Impossibile criminalizzare " + nomeVittima + ".");
     }
 
@@ -4603,10 +4603,12 @@ public final class TestPartita
     {
         String nomeBecchino = "Simone";
         inizializzaPartita(new String[][] { { "Alessandro", "Negromante" }, { nomeBecchino, "Becchino" } });
-        partita.riconosciNegromante();
+        riconosciNegromante();
         verificaFazione(NEGROMANTE, nomeBecchino);
         verificaControlloVeggente(nomeBecchino, BIANCA);
     }
+
+    private void riconosciNegromante() { partita.riconosciNegromante(); }
 
     private void segnalazioneBoia(String nome) { partita.segnalazioneBoia(nome); }
 
