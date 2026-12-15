@@ -2279,6 +2279,15 @@ public final class TestGiocatoriVivi
         verificaAttaccoLupiAmato(tipoLupo, nomeTraditore, TRADITORE_BECCATO);
     }
 
+    @Test public void testRiconoscimentoNegromante()
+    {
+        String nomeBecchino = "Simone";
+        inizializzaGiocatori(new String[][] { { "Alessandro", "Negromante" }, { nomeBecchino, "Becchino" } });
+        giocatori.riconosciNegromante();
+        verificaFazione(nomeBecchino, NEGROMANTE);
+        verificaAuraBiancaVeggente(nomeBecchino);
+    }
+
     private void verificaAuraBiancaVeggente(String nome) { verificaAuraControlloVeggente(nome, BIANCA); }
 
     private void verificaAttaccoLupiAmato(String tipoLupo, String nomeVittima, EsitoAttacco esito)

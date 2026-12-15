@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo getFazione">
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo riconosciNegromante">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -316,22 +316,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00915" summary="VERDE DIRETTO: testControlloMago riuscito">
-      <option name="closed" value="true" />
-      <created>1797004400539</created>
-      <option name="number" value="00915" />
-      <option name="presentableId" value="LOCAL-00915" />
-      <option name="project" value="LOCAL" />
-      <updated>1797004400539</updated>
-    </task>
-    <task id="LOCAL-00916" summary="VERDE DIRETTO: testControlloMago riuscito">
-      <option name="closed" value="true" />
-      <created>1797004600062</created>
-      <option name="number" value="00916" />
-      <option name="presentableId" value="LOCAL-00916" />
-      <option name="project" value="LOCAL" />
-      <updated>1797004600064</updated>
     </task>
     <task id="LOCAL-00917" summary="VERDE DIRETTO: testControlloMago riuscito">
       <option name="closed" value="true" />
@@ -709,7 +693,23 @@
       <option name="project" value="LOCAL" />
       <updated>1797344616633</updated>
     </task>
-    <option name="localTasksCounter" value="964" />
+    <task id="LOCAL-00964" summary="REFACTORING: definizione del metodo verificaFazione">
+      <option name="closed" value="true" />
+      <created>1797345087521</created>
+      <option name="number" value="00964" />
+      <option name="presentableId" value="LOCAL-00964" />
+      <option name="project" value="LOCAL" />
+      <updated>1797345087521</updated>
+    </task>
+    <task id="LOCAL-00965" summary="REFACTORING: definizione del metodo riconosciNegromante">
+      <option name="closed" value="true" />
+      <created>1797345384216</created>
+      <option name="number" value="00965" />
+      <option name="presentableId" value="LOCAL-00965" />
+      <option name="project" value="LOCAL" />
+      <updated>1797345384216</updated>
+    </task>
+    <option name="localTasksCounter" value="966" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -727,7 +727,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="ROSSO: testUltimoCantoBardoVeggenteAuraChiara non riuscito" />
     <MESSAGE value="VERDE: testUltimoCantoBardoVeggenteAuraChiara riuscito" />
     <MESSAGE value="VERDE DIRETTO: testUltimoCantoBardoVeggenteAuraOscura riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPotereBardoNonVillaggioUltimoControlloSensitiva riuscito" />
@@ -748,11 +747,12 @@
     <MESSAGE value="VERDE DIRETTO: testRomeoSconfittoPerAssassinioGiulietta riuscito" />
     <MESSAGE value="ROSSO: testRiconoscimentoNegromante non riuscito" />
     <MESSAGE value="VERDE: testRiconoscimentoNegromante riuscito" />
-    <MESSAGE value="REFACTORING: definizione del metodo riconosciNegromante" />
     <MESSAGE value="REFACTORING: definizione del metodo verificaAuraMedium" />
     <MESSAGE value="VERDE DIRETTO: testRiconoscimentoNegromante riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo getFazione" />
-    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo getFazione" />
+    <MESSAGE value="REFACTORING: definizione del metodo verificaFazione" />
+    <MESSAGE value="REFACTORING: definizione del metodo riconosciNegromante" />
+    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo riconosciNegromante" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
