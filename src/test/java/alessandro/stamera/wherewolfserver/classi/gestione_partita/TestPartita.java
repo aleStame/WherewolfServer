@@ -4604,7 +4604,7 @@ public final class TestPartita
         String nomeBecchino = "Simone";
         inizializzaPartita(new String[][] { { "Alessandro", "Negromante" }, { nomeBecchino, "Becchino" } });
         partita.riconosciNegromante();
-        assertThat(getFazione(nomeBecchino)).isEqualTo(NEGROMANTE);
+        verificaFazione(NEGROMANTE, nomeBecchino);
         verificaControlloVeggente(nomeBecchino, BIANCA);
     }
 
@@ -4651,8 +4651,10 @@ public final class TestPartita
     {
         verificaVittimaSbagliata(tipoLupo, nomeContadino, messaggio);
         assertThat(partita.getAura(nomeContadino)).isEqualTo(NERA);
-        assertThat(getFazione(nomeContadino)).isEqualTo(fazione);
+        verificaFazione(fazione, nomeContadino);
     }
+
+    private void verificaFazione(Fazione fazione, String nome) { assertThat(getFazione(nome)).isEqualTo(fazione); }
 
     private static Stream<Arguments> getAbbinamentiLupoContadino()
     {
