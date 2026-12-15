@@ -4190,7 +4190,7 @@ public final class TestPartita
         verificaPartitePerseRomeoGiulietta(nomeRomeo, nomeGiulietta);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia", "Angelo custode" })
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Bardo", "Becchino" })
     public void testRomeoSconfittoPerAssassinioGiulietta(String nomeRuolo)
     {
         String nomeRomeo = "Giulia", nomeGiulietta = "Valentina";
