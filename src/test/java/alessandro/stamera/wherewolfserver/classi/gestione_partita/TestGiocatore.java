@@ -475,7 +475,7 @@ public final class TestGiocatore
     @Test public void testCriminalizzazioneBecchinoDopoRiconoscimentoNegromante()
     {
         cambiaRuolo("Becchino");
-        giocatore.riconosciNegromante();
+        riconosciNegromante();
         verificaEsitoGildata(FALLITO);
     }
 
@@ -1261,11 +1261,13 @@ public final class TestGiocatore
     @Test public void testRiconoscimentoNegromante()
     {
         cambiaRuolo("Becchino");
-        giocatore.riconosciNegromante();
+        riconosciNegromante();
         verificaFazione(NEGROMANTE);
         verificaAura(giocatore.controlloMedium(), BIANCA);
         verificaControlloVeggente(BIANCA);
     }
+
+    private void riconosciNegromante() { giocatore.riconosciNegromante(); }
 
     private void verificaAttaccoFallito(EsitoAttacco valore) { verificaAttacco(valore, FALLITO); }
 
