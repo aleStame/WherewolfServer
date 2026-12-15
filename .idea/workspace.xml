@@ -4,8 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE: testNonBecchino riuscito">
-      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatore.java" afterDir="false" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo isBecchino">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/GiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/GiocatoriVivi.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -315,22 +317,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00921" summary="VERDE DIRETTO: testPassaPossedutoCorretto riuscito">
-      <option name="closed" value="true" />
-      <created>1797011332844</created>
-      <option name="number" value="00921" />
-      <option name="presentableId" value="LOCAL-00921" />
-      <option name="project" value="LOCAL" />
-      <updated>1797011332844</updated>
-    </task>
-    <task id="LOCAL-00922" summary="VERDE DIRETTO: testPassaPossedutoCorretto riuscito">
-      <option name="closed" value="true" />
-      <created>1797011675096</created>
-      <option name="number" value="00922" />
-      <option name="presentableId" value="LOCAL-00922" />
-      <option name="project" value="LOCAL" />
-      <updated>1797011675096</updated>
     </task>
     <task id="LOCAL-00923" summary="VERDE DIRETTO: testPassaPossedutoFallitoRomeo riuscito">
       <option name="closed" value="true" />
@@ -708,7 +694,23 @@
       <option name="project" value="LOCAL" />
       <updated>1797349939839</updated>
     </task>
-    <option name="localTasksCounter" value="970" />
+    <task id="LOCAL-00970" summary="VERDE DIRETTO: testBecchino riuscito">
+      <option name="closed" value="true" />
+      <created>1797350187661</created>
+      <option name="number" value="00970" />
+      <option name="presentableId" value="LOCAL-00970" />
+      <option name="project" value="LOCAL" />
+      <updated>1797350187661</updated>
+    </task>
+    <task id="LOCAL-00971" summary="REFACTORING: definizione del metodo isBecchino">
+      <option name="closed" value="true" />
+      <created>1797350493740</created>
+      <option name="number" value="00971" />
+      <option name="presentableId" value="LOCAL-00971" />
+      <option name="project" value="LOCAL" />
+      <updated>1797350493740</updated>
+    </task>
+    <option name="localTasksCounter" value="972" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -726,8 +728,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE DIRETTO: testPotereBardoNonVillaggioUltimoControlloSensitiva riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testPotereBardoVillaggioUltimoControlloSensitiva riuscito" />
     <MESSAGE value="VERDE DIRETTO: testVampirizzazioneFallitaGiocatoreProtetto riuscito" />
     <MESSAGE value="Merge branch 'feature/finalizzazioneBardo' into develop" />
     <MESSAGE value="VERDE DIRETTO: testStrega riuscito" />
@@ -751,7 +751,9 @@
     <MESSAGE value="REFACTORING: definizione del metodo riconosciNegromante" />
     <MESSAGE value="ROSSO: testNonBecchino non riuscito" />
     <MESSAGE value="VERDE: testNonBecchino riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="VERDE: testNonBecchino riuscito" />
+    <MESSAGE value="VERDE DIRETTO: testBecchino riuscito" />
+    <MESSAGE value="REFACTORING: definizione del metodo isBecchino" />
+    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo isBecchino" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

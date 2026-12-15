@@ -2288,6 +2288,13 @@ public final class TestGiocatoriVivi
         verificaAuraBiancaVeggente(nomeBecchino);
     }
 
+    @Test public void testBecchinoPresente()
+    {
+        String nomeBecchino = "Stefano";
+        aggiungiGiocatore(nomeBecchino, "Becchino");
+        verificaVero(giocatori.isBecchino(nomeBecchino));
+    }
+
     private void riconosciNegromante() { giocatori.riconosciNegromante(); }
 
     private void verificaAuraBiancaVeggente(String nome) { verificaAuraControlloVeggente(nome, BIANCA); }
