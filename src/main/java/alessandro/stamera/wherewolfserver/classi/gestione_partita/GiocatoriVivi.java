@@ -412,7 +412,7 @@ public final class GiocatoriVivi extends Giocatori
         return trovato;
     }
 
-    public boolean isBecchino(String nome) { return false; }
+    public boolean isBecchino(String nome) { return getGiocatore(nome).isBecchino(); }
 
     private void annullaProtezioneAngeloCustode() { getGiocatoreAmato().annullaProtezioneAngeloCustode(); }
 
@@ -787,7 +787,7 @@ public final class GiocatoriVivi extends Giocatori
         return posizione;
     }
 
-    private boolean isBecchino(int posizione) { return getRuolo(posizione).isBecchino(); }
+    private boolean isBecchino(int posizione) { return isBecchino(getNomeGiocatore(posizione)); }
 
     private boolean isTemplare(String nome) { return getGiocatore(nome).getRuolo().isTemplare(); }
 
