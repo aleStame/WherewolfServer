@@ -4171,7 +4171,7 @@ public final class TestPartita
         verificaFalso(isNosferatuVincitore());
     }
 
-    @ParameterizedTest @CsvSource({ "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Giullare" })
+    @ParameterizedTest @CsvSource({ "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Giullare" })
     public void testPresenzaRomeoGiulietta(String nomeRuolo)
     {
         String nome = "Arturo";
