@@ -2759,7 +2759,7 @@ public final class TestPartita
         inizializzaPartita(new String[][] { { nomeRomeo, "Angelo custode" }, { "Alberto", "Giulietta" } });
         romeizzazione(nomeRomeo);
         verificaControlloVeggente(nomeRomeo, BIANCA);
-        //verificaVero(partita.isRomeo(nomeRomeo));
+        verificaVero(partita.isRomeo(nomeRomeo));
     }
 
     @ParameterizedTest @CsvSource
@@ -4051,7 +4051,8 @@ public final class TestPartita
         verificaPartitaPersa(nomeAssassino);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia", "Prete" }) public void testAttaccoPossedutoRomeo(String nomeRuolo)
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Bardo", "Becchino", "Prete" })
+    public void testAttaccoPossedutoRomeo(String nomeRuolo)
     {
         String nome = "Max", nomePosseduto = "Claudio";
         String[][] giocatori =
