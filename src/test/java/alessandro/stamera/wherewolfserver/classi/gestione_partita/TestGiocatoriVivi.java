@@ -2314,9 +2314,11 @@ public final class TestGiocatoriVivi
         String nome = "Andrea";
         aggiungiGiocatore(nome, nomeRuolo);
         verificaFalso(giocatori.isBecchinoPresente());
-        verificaFalso(isBecchino(nome));
-        verificaFalso(isBecchino("Gianmarco"));
+        verificaNonBecchino(nome);
+        verificaNonBecchino("Gianmarco");
     }
+
+    private void verificaNonBecchino(String nome) { verificaFalso(isBecchino(nome)); }
 
     private boolean isBecchino(String nome) { return giocatori.isBecchino(nome); }
 
