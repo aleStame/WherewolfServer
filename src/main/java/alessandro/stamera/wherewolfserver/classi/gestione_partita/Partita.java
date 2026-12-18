@@ -31,7 +31,7 @@ public final class Partita
 
     private final String[] maledettiNegromante;
 
-    private boolean pazzoUcciso, crociataAvviata, viaggioPartito, giullareEliminato, cantoBardo;
+    private boolean pazzoUcciso, crociataAvviata, viaggioPartito, giullareEliminato, cantoBardo, avvisoEliminazioneMaledetto;
 
     private int numeroNotte;
 
@@ -52,6 +52,7 @@ public final class Partita
         setViaggioPartito(false);
         controlloViaggio();
         giullareEliminato = false;
+        avvisoEliminazioneMaledetto = false;
     }
 
     public void incrementaVoti(String nome, int numeroVoti)
@@ -674,7 +675,12 @@ public final class Partita
 
     public boolean isRomeo(String nome) { return vivi.isRomeo(nome); }
 
-    public boolean avvisoEliminazioneMaledetto() { return false; }
+    public boolean getAvvisoEliminazioneMaledetto()
+    {
+        boolean risultato = avvisoEliminazioneMaledetto;
+        avvisoEliminazioneMaledetto = false;
+        return risultato;
+    }
 
     private void morteAngeloCustodeDopoProgenizzazione(String nome, String nomeRuoloProgenizzatore, String nomeProgenizzatore)
     {
@@ -836,7 +842,7 @@ public final class Partita
 
     private void confermaEliminazioneMortoNotte(String nome)
     {
-        eliminati.aggiungiGiocatore(nome, getGiocatore(nome));
+        eliminazioneDefinitivaGiocatore(nome);
         conseguenzeEliminazioni(nome);
         eliminaGiocatoreMortoNotte(nome);
     }
@@ -968,7 +974,7 @@ public final class Partita
     private void eliminaPerdente(String nome)
     {
         terminaBallottaggio(nome);
-        eliminati.aggiungiGiocatore(nome, getGiocatore(nome));
+        eliminazioneDefinitivaGiocatore(nome);
         sistemazioneEliminazioniRomeoGiulietta(nome);
         vivi.eliminaGiocatore(nome);
         perdiProtezioniCappuccettoRosso();
@@ -1040,6 +1046,12 @@ public final class Partita
         else if(mortiNotte.isPresente(nome)) giocatore = mortiNotte.getGiocatore(nome);
         else giocatore = eliminati.getGiocatore(nome);
         return giocatore;
+    }
+
+    private void eliminazioneDefinitivaGiocatore(String nome)
+    {
+        if(vivi.isBecchinoPresente()) avvisoEliminazioneMaledetto = getGiocatore(nome).isMaledetto();
+        eliminati.aggiungiGiocatore(nome, getGiocatore(nome));
     }
 
 }

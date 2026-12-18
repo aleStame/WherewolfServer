@@ -4,10 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo verificaNonBecchino">
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="ROSSO: testAvvisoEliminazioneMaledetto non riuscito">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Partita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Partita.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestGiocatoriVivi.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/TestPartita.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -318,14 +317,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00931" summary="VERDE DIRETTO: testPotereBardoAuraOscura riuscito">
-      <option name="closed" value="true" />
-      <created>1797197853703</created>
-      <option name="number" value="00931" />
-      <option name="presentableId" value="LOCAL-00931" />
-      <option name="project" value="LOCAL" />
-      <updated>1797197853703</updated>
     </task>
     <task id="LOCAL-00932" summary="VERDE DIRETTO: testPotereBardoNonVillaggio riuscito">
       <option name="closed" value="true" />
@@ -711,7 +702,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797355598612</updated>
     </task>
-    <option name="localTasksCounter" value="980" />
+    <task id="LOCAL-00980" summary="ROSSO: testAvvisoEliminazioneMaledetto non riuscito">
+      <option name="closed" value="true" />
+      <created>1797630511532</created>
+      <option name="number" value="00980" />
+      <option name="presentableId" value="LOCAL-00980" />
+      <option name="project" value="LOCAL" />
+      <updated>1797630511544</updated>
+    </task>
+    <option name="localTasksCounter" value="981" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -735,7 +734,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE DIRETTO: testAmatoPresente riuscito" />
     <MESSAGE value="VERDE DIRETTO: testAttaccoAssassinoVittimaAmata riuscito" />
     <MESSAGE value="VERDE DIRETTO: testSegnalazioneBoia riuscito" />
     <MESSAGE value="VERDE DIRETTO: testAttaccoCapoBranco riuscito" />
@@ -760,14 +758,15 @@
     <MESSAGE value="VERDE: testBecchinoAssente riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo isBecchino" />
     <MESSAGE value="REFACTORING: definizione del metodo verificaNonBecchino" />
-    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo verificaNonBecchino" />
+    <MESSAGE value="ROSSO: testAvvisoEliminazioneMaledetto non riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="ROSSO: testAvvisoEliminazioneMaledetto non riuscito" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/gestione_partita/Partita.java</url>
-          <line>961</line>
+          <line>967</line>
           <option name="timeStamp" value="2" />
         </line-breakpoint>
       </breakpoints>
