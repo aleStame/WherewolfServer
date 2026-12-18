@@ -4608,6 +4608,31 @@ public final class TestPartita
         verificaControlloVeggente(nomeBecchino, BIANCA);
     }
 
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Bardo", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere", "Cacciatore",
+            "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino eroe", "Contadino discendente dei lupi",
+            "Contadino mostro", "Contadino normale", "Eremita", "Ghoul", "Giovane lupo", "Giulietta", "Giullare", "Goblin", "Guardia",
+            "Guardia corrotta", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto", "Lupo solitario", "Mago",
+            "Medium", "Megera", "Mercante", "Monaco", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo", "Peccatore", "Posseduto", "Prete",
+            "Sidhe", "Spia", "Strega", "Sensitiva", "Templare", "Traditore", "Vampiro", "Veggente", "Viaggiatore"
+        }
+    )
+    public void testAvvisoEliminazioneMaledetto(String nomeRuolo)
+    {
+        String nomeBecchino = "Simone", nome = "Lucio";
+        String[][] giocatori =
+            new String[][] { { "Alessandro", "Negromante" }, { nomeBecchino, "Becchino" }, { nome, nomeRuolo }, { "Mario", "Assassino" } };
+        inizializzaPartita(giocatori);
+        attaccoNegromante(nome);
+        verificaFazione(Fazione.VILLAGGIO, nomeBecchino);
+        attaccoAssassino(nome);
+        terminaNotte();
+        verificaVero(partita.avvisoEliminazioneMaledetto());
+    }
+
+
     private void riconosciNegromante() { partita.riconosciNegromante(); }
 
     private void segnalazioneBoia(String nome) { partita.segnalazioneBoia(nome); }

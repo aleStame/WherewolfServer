@@ -674,6 +674,8 @@ public final class Partita
 
     public boolean isRomeo(String nome) { return vivi.isRomeo(nome); }
 
+    public boolean avvisoEliminazioneMaledetto() { return false; }
+
     private void morteAngeloCustodeDopoProgenizzazione(String nome, String nomeRuoloProgenizzatore, String nomeProgenizzatore)
     {
         String nomeAngeloCustode = getNomeAngeloCustodeVivo();

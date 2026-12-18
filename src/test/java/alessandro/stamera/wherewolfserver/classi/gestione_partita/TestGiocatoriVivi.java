@@ -2294,7 +2294,7 @@ public final class TestGiocatoriVivi
         aggiungiGiocatore(nomeBecchino, "Becchino");
         verificaVero(isBecchino(nomeBecchino));
         verificaStringa(giocatori.getNomeBecchino(), nomeBecchino);
-        verificaVero(giocatori.isBecchinoPresente());
+        verificaVero(isBecchinoPresente());
     }
 
     @ParameterizedTest @CsvSource
@@ -2313,10 +2313,12 @@ public final class TestGiocatoriVivi
     {
         String nome = "Andrea";
         aggiungiGiocatore(nome, nomeRuolo);
-        verificaFalso(giocatori.isBecchinoPresente());
+        verificaFalso(isBecchinoPresente());
         verificaNonBecchino(nome);
         verificaNonBecchino("Gianmarco");
     }
+
+    private boolean isBecchinoPresente() { return giocatori.isBecchinoPresente(); }
 
     private void verificaNonBecchino(String nome) { verificaFalso(isBecchino(nome)); }
 
