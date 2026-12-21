@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="VERDE: testAvvisoEliminazioneMaledetto riuscito">
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: correzione application.properties">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,9 +40,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Class" />
         <option value="Exception" />
         <option value="JUnit5 Test Class" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -79,6 +78,7 @@
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;Gradle.Build WherewolfServer.executor&quot;: &quot;Run&quot;,
     &quot;Gradle.Download Sources.executor&quot;: &quot;Run&quot;,
     &quot;Gradle.TestGiocatoriVivi.testSuicidioCapoBrancoAmato.executor&quot;: &quot;Run&quot;,
     &quot;Gradle.TestPartita.testAttaccoLupoAmatoContadinoStregato.executor&quot;: &quot;Run&quot;,
@@ -92,10 +92,11 @@
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.WherewolfServerApplication.executor&quot;: &quot;Run&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
     &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;feature/finalizzazioneBecchino&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;develop&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
   }
@@ -109,7 +110,7 @@
       <recent name="alessandro.stamera.wherewolfserver.classi.gestione_partita" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.Tests in 'wherewolfserver.test'">
+  <component name="RunManager" selected="Spring Boot.WherewolfServerApplication">
     <configuration default="true" type="AZURE_FUNCTION_SUPPORT" factoryName="Run Functions">
       <option name="appName" />
       <option name="appServicePlanName" />
@@ -181,33 +182,6 @@
             <option value=":test" />
             <option value="--tests" />
             <option value="&quot;alessandro.stamera.wherewolfserver.classi.gestione_partita.TestPartita.testRogoAnnullatoOratore&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <GradleProfilingDisabled>false</GradleProfilingDisabled>
-      <GradleCoverageDisabled>false</GradleCoverageDisabled>
-      <method v="2" />
-    </configuration>
-    <configuration name="TestPartita.testVampirizzazionePossedutoAmato" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;alessandro.stamera.wherewolfserver.classi.gestione_partita.TestPartita.testVampirizzazionePossedutoAmato&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -298,13 +272,27 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
+    <configuration name="WherewolfServerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UnknownPolicyInFreeMode" />
+      <module name="wherewolfserver.main" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="alessandro.stamera.wherewolfserver.WherewolfServerApplication" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="alessandro.stamera.wherewolfserver.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Spring Boot.WherewolfServerApplication" />
         <item itemvalue="Gradle.Tests in 'wherewolfserver.test'" />
         <item itemvalue="Gradle.TestPartita.testRogoAnnullatoOratore" />
         <item itemvalue="Gradle.TestPartita.testVittoriaAngeloCustodeEliminato" />
         <item itemvalue="Gradle.TestPartita.testAttaccoLupoAmatoContadinoStregato" />
-        <item itemvalue="Gradle.TestPartita.testVampirizzazionePossedutoAmato" />
       </list>
     </recent_temporary>
   </component>
@@ -316,54 +304,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00933" summary="ROSSO: testPotereBardoVillaggio riuscito">
-      <option name="closed" value="true" />
-      <created>1797240758279</created>
-      <option name="number" value="00933" />
-      <option name="presentableId" value="LOCAL-00933" />
-      <option name="project" value="LOCAL" />
-      <updated>1797240758280</updated>
-    </task>
-    <task id="LOCAL-00934" summary="VERDE: testPotereBardoVillaggio riuscito">
-      <option name="closed" value="true" />
-      <created>1797242925228</created>
-      <option name="number" value="00934" />
-      <option name="presentableId" value="LOCAL-00934" />
-      <option name="project" value="LOCAL" />
-      <updated>1797242925229</updated>
-    </task>
-    <task id="LOCAL-00935" summary="ROSSO: testUltimoCantoBardoVeggenteAuraChiara non riuscito">
-      <option name="closed" value="true" />
-      <created>1797243648312</created>
-      <option name="number" value="00935" />
-      <option name="presentableId" value="LOCAL-00935" />
-      <option name="project" value="LOCAL" />
-      <updated>1797243648312</updated>
-    </task>
-    <task id="LOCAL-00936" summary="VERDE: testUltimoCantoBardoVeggenteAuraChiara riuscito">
-      <option name="closed" value="true" />
-      <created>1797244082480</created>
-      <option name="number" value="00936" />
-      <option name="presentableId" value="LOCAL-00936" />
-      <option name="project" value="LOCAL" />
-      <updated>1797244082480</updated>
-    </task>
-    <task id="LOCAL-00937" summary="VERDE DIRETTO: testUltimoCantoBardoVeggenteAuraOscura riuscito">
-      <option name="closed" value="true" />
-      <created>1797244689984</created>
-      <option name="number" value="00937" />
-      <option name="presentableId" value="LOCAL-00937" />
-      <option name="project" value="LOCAL" />
-      <updated>1797244689984</updated>
-    </task>
-    <task id="LOCAL-00938" summary="VERDE DIRETTO: testPotereBardoNonVillaggioUltimoControlloSensitiva riuscito">
-      <option name="closed" value="true" />
-      <created>1797245944397</created>
-      <option name="number" value="00938" />
-      <option name="presentableId" value="LOCAL-00938" />
-      <option name="project" value="LOCAL" />
-      <updated>1797245944397</updated>
     </task>
     <task id="LOCAL-00939" summary="VERDE DIRETTO: testPotereBardoVillaggioUltimoControlloSensitiva riuscito">
       <option name="closed" value="true" />
@@ -709,7 +649,55 @@
       <option name="project" value="LOCAL" />
       <updated>1797633172115</updated>
     </task>
-    <option name="localTasksCounter" value="982" />
+    <task id="LOCAL-00982" summary="REFACTORING: connessione al database">
+      <option name="closed" value="true" />
+      <created>1797841719026</created>
+      <option name="number" value="00982" />
+      <option name="presentableId" value="LOCAL-00982" />
+      <option name="project" value="LOCAL" />
+      <updated>1797841719026</updated>
+    </task>
+    <task id="LOCAL-00983" summary="REFACTORING: definizione del metodo getRuoli nel controller">
+      <option name="closed" value="true" />
+      <created>1797842518145</created>
+      <option name="number" value="00983" />
+      <option name="presentableId" value="LOCAL-00983" />
+      <option name="project" value="LOCAL" />
+      <updated>1797842518145</updated>
+    </task>
+    <task id="LOCAL-00984" summary="REFACTORING: separazione dei controller">
+      <option name="closed" value="true" />
+      <created>1797844088725</created>
+      <option name="number" value="00984" />
+      <option name="presentableId" value="LOCAL-00984" />
+      <option name="project" value="LOCAL" />
+      <updated>1797844088725</updated>
+    </task>
+    <task id="LOCAL-00985" summary="REFACTORING: correzione application.properties">
+      <option name="closed" value="true" />
+      <created>1797845469408</created>
+      <option name="number" value="00985" />
+      <option name="presentableId" value="LOCAL-00985" />
+      <option name="project" value="LOCAL" />
+      <updated>1797845469408</updated>
+    </task>
+    <task id="LOCAL-00986" summary="REFACTORING: correzione application.properties">
+      <option name="closed" value="true" />
+      <created>1797846069150</created>
+      <option name="number" value="00986" />
+      <option name="presentableId" value="LOCAL-00986" />
+      <option name="project" value="LOCAL" />
+      <updated>1797846069150</updated>
+    </task>
+    <task id="LOCAL-00987" summary="REFACTORING: correzione application.properties">
+      <option name="closed" value="true" />
+      <created>1797846098416</created>
+      <option name="number" value="00987" />
+      <option name="presentableId" value="LOCAL-00987" />
+      <option name="project" value="LOCAL" />
+      <updated>1797846098416</updated>
+    </task>
+    <option name="localTasksCounter" value="988" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -733,10 +721,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE DIRETTO: testSegnalazioneBoia riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testAttaccoCapoBranco riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testPassaPossedutoFallitoRomeo riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testAttaccoPossedutoRomeo riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPresenzaRomeoGiulietta riuscito" />
     <MESSAGE value="VERDE DIRETTO: testRomeoSconfittoPerAssassinio riuscito" />
     <MESSAGE value="VERDE DIRETTO: testRomeoSconfittoPerAssassinioGiulietta riuscito" />
@@ -758,7 +742,11 @@
     <MESSAGE value="REFACTORING: definizione del metodo verificaNonBecchino" />
     <MESSAGE value="ROSSO: testAvvisoEliminazioneMaledetto non riuscito" />
     <MESSAGE value="VERDE: testAvvisoEliminazioneMaledetto riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="VERDE: testAvvisoEliminazioneMaledetto riuscito" />
+    <MESSAGE value="REFACTORING: connessione al database" />
+    <MESSAGE value="REFACTORING: definizione del metodo getRuoli nel controller" />
+    <MESSAGE value="REFACTORING: separazione dei controller" />
+    <MESSAGE value="REFACTORING: correzione application.properties" />
+    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: correzione application.properties" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
