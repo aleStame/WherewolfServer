@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo getRuolo">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="ROSSO: testAura non riuscito">
+      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/ruoli/classi_generiche/RuoliFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/ruoli/classi_generiche/RuoliFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/ruoli/classi_generiche/Ruolo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/ruoli/classi_generiche/Ruolo.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/controller/RuoliController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/controller/RuoliController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/controller/TestRuoliController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/controller/TestRuoliController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -307,14 +307,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00942" summary="Merge branch 'feature/finalizzazioneBardo' into develop">
-      <option name="closed" value="true" />
-      <created>1797289800081</created>
-      <option name="number" value="00942" />
-      <option name="presentableId" value="LOCAL-00942" />
-      <option name="project" value="LOCAL" />
-      <updated>1797289800082</updated>
     </task>
     <task id="LOCAL-00943" summary="Merge branch 'feature/finalizzazioneBardo' into develop">
       <option name="closed" value="true" />
@@ -700,7 +692,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797869308744</updated>
     </task>
-    <option name="localTasksCounter" value="991" />
+    <task id="LOCAL-00991" summary="ROSSO: testAura non riuscito">
+      <option name="closed" value="true" />
+      <created>1797870039840</created>
+      <option name="number" value="00991" />
+      <option name="presentableId" value="LOCAL-00991" />
+      <option name="project" value="LOCAL" />
+      <updated>1797870039840</updated>
+    </task>
+    <option name="localTasksCounter" value="992" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -724,7 +724,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="ROSSO: testRiconoscimentoNegromante non riuscito" />
     <MESSAGE value="VERDE: testRiconoscimentoNegromante riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo verificaAuraMedium" />
     <MESSAGE value="REFACTORING: definizione del metodo getFazione" />
@@ -749,7 +748,8 @@
     <MESSAGE value="ROSSO: testStringaFazione non riuscito" />
     <MESSAGE value="VERDE: testStringaFazione riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo getRuolo" />
-    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo getRuolo" />
+    <MESSAGE value="ROSSO: testAura non riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="ROSSO: testAura non riuscito" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

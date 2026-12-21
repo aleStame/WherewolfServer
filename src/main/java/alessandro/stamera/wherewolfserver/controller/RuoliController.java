@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
     public String getFazione(@RequestParam String nomeRuolo) { return getRuolo(nomeRuolo).getFazione().toString(); }
 
     @GetMapping("/aura")
-    public String getAura(@RequestParam String nomeRuolo) { return null; }
+    public String getAura(@RequestParam String nomeRuolo) { return getRuolo(nomeRuolo).getAura().toString(); }
 
     private Ruolo getRuolo(String nomeRuolo) { return Partita.FACTORY.getRuolo(nomeRuolo); }
 
