@@ -1,11 +1,16 @@
 package alessandro.stamera.wherewolfserver.controller;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class TestRuoliController
 {
+
+    private RuoliController controller;
+
+    @BeforeEach public void setUp() { controller = new RuoliController(); }
 
     @ParameterizedTest @CsvSource
     (
@@ -25,7 +30,7 @@ public class TestRuoliController
     )
     public void testStringaFazione(String nomeRuolo, String stringaFazione)
     {
-        assertThat(new RuoliController().getFazione(nomeRuolo)).isEqualTo(stringaFazione);
+        assertThat(controller.getFazione(nomeRuolo)).isEqualTo(stringaFazione);
     }
 
     @ParameterizedTest @CsvSource
@@ -43,9 +48,6 @@ public class TestRuoliController
             "Vampiro, Nera", "Veggente, Bianca", "Viaggiatore, Bianca"
         }
     )
-    public void testAura(String nomeRuolo, String aura)
-    {
-        assertThat(new RuoliController().getAura(nomeRuolo)).isEqualTo(aura);
-    }
+    public void testAura(String nomeRuolo, String aura) { assertThat(controller.getAura(nomeRuolo)).isEqualTo(aura); }
 
 }
