@@ -28,4 +28,24 @@ public class TestRuoliController
         assertThat(new RuoliController().getFazione(nomeRuolo)).isEqualTo(stringaFazione);
     }
 
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia, Bianca", "Angelo custode, Bianca", "Assassino, Nera", "Azzeccagarbugli, Bianca", "Bardo, Bianca", "Becchino, Bianca",
+            "Bocca di rosa, Nera", "Boia, Nera", "Borgomastro, Bianca", "Bracconiere, Bianca", "Cacciatore, Bianca", "Cacciatore di vampiri, Bianca",
+            "Capo branco, Nera", "Capo gilda, Bianca", "Cappuccetto rosso, Bianca", "Contadino eroe, Bianca",
+            "Contadino discendente dei lupi, Bianca", "Contadino mostro, Nera", "Contadino normale, Bianca", "Eremita, Bianca", "Ghoul, Bianca",
+            "Giovane lupo, Nera", "Giulietta, Bianca", "Giullare, Bianca", "Goblin, Bianca", "Guardia, Bianca", "Guardia corrotta, Nera",
+            "Guaritore, Bianca", "Inquisitore, Bianca", "Ladra, Bianca", "Leprecauno, Bianca", "Lupo del branco, Nera", "Lupo reietto, Nera",
+            "Lupo solitario, Nera", "Mago, Bianca", "Medium, Bianca", "Megera, Nera", "Mercante, Bianca", "Monaco, Bianca", "Negromante, Nera",
+            "Nonna, Bianca", "Nosferatu, Nera", "Oratore, Bianca", "Oste, Bianca", "Pazzo, Bianca", "Peccatore, Nera", "Posseduto, Nera",
+            "Prete, Bianca", "Sidhe, Bianca", "Spia, Bianca", "Strega, Bianca", "Sensitiva, Bianca", "Templare, Bianca", "Traditore, Bianca",
+            "Vampiro, Nera", "Veggente, Bianca", "Viaggiatore, Bianca"
+        }
+    )
+    public void testAura(String nomeRuolo, String aura)
+    {
+        assertThat(new RuoliController().getAura(nomeRuolo)).isEqualTo(aura);
+    }
+
 }
