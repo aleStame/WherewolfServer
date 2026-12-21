@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: correzione application.properties">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo getDescrizione" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -304,22 +302,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00939" summary="VERDE DIRETTO: testPotereBardoVillaggioUltimoControlloSensitiva riuscito">
-      <option name="closed" value="true" />
-      <created>1797255095792</created>
-      <option name="number" value="00939" />
-      <option name="presentableId" value="LOCAL-00939" />
-      <option name="project" value="LOCAL" />
-      <updated>1797255095792</updated>
-    </task>
-    <task id="LOCAL-00940" summary="VERDE DIRETTO: testVampirizzazioneFallitaGiocatoreProtetto riuscito">
-      <option name="closed" value="true" />
-      <created>1797289247766</created>
-      <option name="number" value="00940" />
-      <option name="presentableId" value="LOCAL-00940" />
-      <option name="project" value="LOCAL" />
-      <updated>1797289247771</updated>
     </task>
     <task id="LOCAL-00941" summary="VERDE DIRETTO: testVampirizzazioneFallitaGiocatoreProtetto riuscito">
       <option name="closed" value="true" />
@@ -697,7 +679,23 @@
       <option name="project" value="LOCAL" />
       <updated>1797846098416</updated>
     </task>
-    <option name="localTasksCounter" value="988" />
+    <task id="LOCAL-00988" summary="REFACTORING: correzione application.properties">
+      <option name="closed" value="true" />
+      <created>1797846483680</created>
+      <option name="number" value="00988" />
+      <option name="presentableId" value="LOCAL-00988" />
+      <option name="project" value="LOCAL" />
+      <updated>1797846483680</updated>
+    </task>
+    <task id="LOCAL-00989" summary="REFACTORING: definizione del metodo getDescrizione">
+      <option name="closed" value="true" />
+      <created>1797864657389</created>
+      <option name="number" value="00989" />
+      <option name="presentableId" value="LOCAL-00989" />
+      <option name="project" value="LOCAL" />
+      <updated>1797864657389</updated>
+    </task>
+    <option name="localTasksCounter" value="990" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -721,7 +719,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE DIRETTO: testPresenzaRomeoGiulietta riuscito" />
     <MESSAGE value="VERDE DIRETTO: testRomeoSconfittoPerAssassinio riuscito" />
     <MESSAGE value="VERDE DIRETTO: testRomeoSconfittoPerAssassinioGiulietta riuscito" />
     <MESSAGE value="ROSSO: testRiconoscimentoNegromante non riuscito" />
@@ -746,7 +743,8 @@
     <MESSAGE value="REFACTORING: definizione del metodo getRuoli nel controller" />
     <MESSAGE value="REFACTORING: separazione dei controller" />
     <MESSAGE value="REFACTORING: correzione application.properties" />
-    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: correzione application.properties" />
+    <MESSAGE value="REFACTORING: definizione del metodo getDescrizione" />
+    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo getDescrizione" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
