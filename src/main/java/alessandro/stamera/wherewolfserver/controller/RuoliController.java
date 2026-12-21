@@ -1,6 +1,7 @@
 package alessandro.stamera.wherewolfserver.controller;
 
 import alessandro.stamera.wherewolfserver.classi.gestione_partita.Partita;
+import alessandro.stamera.wherewolfserver.classi.ruoli.classi_generiche.Ruolo;
 import org.springframework.web.bind.annotation.*;
 
 @CrossOrigin(origins = "*") @RestController @RequestMapping("/ruoli") public final class RuoliController
@@ -14,9 +15,11 @@ import org.springframework.web.bind.annotation.*;
     }
 
     @GetMapping("/getDescrizione")
-    public String getDescrizione(@RequestParam String nomeRuolo) { return Partita.FACTORY.getRuolo(nomeRuolo).getDescrizione(); }
+    public String getDescrizione(@RequestParam String nomeRuolo) { return getRuolo(nomeRuolo).getDescrizione(); }
 
     @GetMapping("/fazione")
-    public String getFazione(@RequestParam String nomeRuolo) { return Partita.FACTORY.getRuolo(nomeRuolo).getFazione().toString(); }
+    public String getFazione(@RequestParam String nomeRuolo) { return getRuolo(nomeRuolo).getFazione().toString(); }
+
+    private Ruolo getRuolo(String nomeRuolo) { return Partita.FACTORY.getRuolo(nomeRuolo); }
 
 }
