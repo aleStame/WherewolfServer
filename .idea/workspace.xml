@@ -4,7 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: connessione al database">
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione del metodo getRuoli nel controller">
+      <change afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/controller/RuoliController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/controller/UtenteController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/controller/UtenteController.java" afterDir="false" />
     </list>
@@ -79,6 +80,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Gradle.Build WherewolfServer.executor": "Run",
     "Gradle.Download Sources.executor": "Run",
     "Gradle.TestGiocatoriVivi.testSuicidioCapoBrancoAmato.executor": "Run",
     "Gradle.TestPartita.testAttaccoLupoAmatoContadinoStregato.executor": "Run",
@@ -92,6 +94,7 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.WherewolfServerApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
@@ -109,7 +112,7 @@
       <recent name="alessandro.stamera.wherewolfserver.classi.gestione_partita" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.Tests in 'wherewolfserver.test'">
+  <component name="RunManager" selected="Spring Boot.WherewolfServerApplication">
     <configuration default="true" type="AZURE_FUNCTION_SUPPORT" factoryName="Run Functions">
       <option name="appName" />
       <option name="appServicePlanName" />
@@ -181,33 +184,6 @@
             <option value=":test" />
             <option value="--tests" />
             <option value="&quot;alessandro.stamera.wherewolfserver.classi.gestione_partita.TestPartita.testRogoAnnullatoOratore&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <GradleProfilingDisabled>false</GradleProfilingDisabled>
-      <GradleCoverageDisabled>false</GradleCoverageDisabled>
-      <method v="2" />
-    </configuration>
-    <configuration name="TestPartita.testVampirizzazionePossedutoAmato" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;alessandro.stamera.wherewolfserver.classi.gestione_partita.TestPartita.testVampirizzazionePossedutoAmato&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -298,13 +274,27 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
+    <configuration name="WherewolfServerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UnknownPolicyInFreeMode" />
+      <module name="wherewolfserver.main" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="alessandro.stamera.wherewolfserver.WherewolfServerApplication" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="alessandro.stamera.wherewolfserver.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Spring Boot.WherewolfServerApplication" />
         <item itemvalue="Gradle.Tests in 'wherewolfserver.test'" />
         <item itemvalue="Gradle.TestPartita.testRogoAnnullatoOratore" />
         <item itemvalue="Gradle.TestPartita.testVittoriaAngeloCustodeEliminato" />
         <item itemvalue="Gradle.TestPartita.testAttaccoLupoAmatoContadinoStregato" />
-        <item itemvalue="Gradle.TestPartita.testVampirizzazionePossedutoAmato" />
       </list>
     </recent_temporary>
   </component>
@@ -316,14 +306,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00934" summary="VERDE: testPotereBardoVillaggio riuscito">
-      <option name="closed" value="true" />
-      <created>1797242925228</created>
-      <option name="number" value="00934" />
-      <option name="presentableId" value="LOCAL-00934" />
-      <option name="project" value="LOCAL" />
-      <updated>1797242925229</updated>
     </task>
     <task id="LOCAL-00935" summary="ROSSO: testUltimoCantoBardoVeggenteAuraChiara non riuscito">
       <option name="closed" value="true" />
@@ -709,7 +691,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797841719026</updated>
     </task>
-    <option name="localTasksCounter" value="983" />
+    <task id="LOCAL-00983" summary="REFACTORING: definizione del metodo getRuoli nel controller">
+      <option name="closed" value="true" />
+      <created>1797842518145</created>
+      <option name="number" value="00983" />
+      <option name="presentableId" value="LOCAL-00983" />
+      <option name="project" value="LOCAL" />
+      <updated>1797842518145</updated>
+    </task>
+    <option name="localTasksCounter" value="984" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -733,7 +723,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE DIRETTO: testAttaccoCapoBranco riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPassaPossedutoFallitoRomeo riuscito" />
     <MESSAGE value="VERDE DIRETTO: testAttaccoPossedutoRomeo riuscito" />
     <MESSAGE value="VERDE DIRETTO: testPresenzaRomeoGiulietta riuscito" />
@@ -758,7 +747,8 @@
     <MESSAGE value="ROSSO: testAvvisoEliminazioneMaledetto non riuscito" />
     <MESSAGE value="VERDE: testAvvisoEliminazioneMaledetto riuscito" />
     <MESSAGE value="REFACTORING: connessione al database" />
-    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: connessione al database" />
+    <MESSAGE value="REFACTORING: definizione del metodo getRuoli nel controller" />
+    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione del metodo getRuoli nel controller" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

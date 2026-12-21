@@ -62,11 +62,4 @@ import org.springframework.web.bind.annotation.CrossOrigin;
         return risultato;
     }
 
-    @GetMapping("/getRuoli") public String[] getRuoli()
-    {
-        String[] risultato = new String[Partita.FACTORY.getNumeroRuoli()];
-        for(int i = 0; i < risultato.length; i++) risultato[i] = Partita.FACTORY.getNome(i);
-        return risultato;
-    }
-
 }
