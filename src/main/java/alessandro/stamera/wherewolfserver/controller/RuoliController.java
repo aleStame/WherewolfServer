@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
     @GetMapping("/getDescrizione")
     public String getDescrizione(@RequestParam String nomeRuolo) { return Partita.FACTORY.getRuolo(nomeRuolo).getDescrizione(); }
 
-    @GetMapping("/fazione") public String getFazione(@RequestParam String nomeRuolo) { return null; }
+    @GetMapping("/fazione")
+    public String getFazione(@RequestParam String nomeRuolo) { return Partita.FACTORY.getRuolo(nomeRuolo).getFazione().toString(); }
 
 }

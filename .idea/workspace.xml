@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: correzione application.properties">
-      <change afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/controller/TestRuoliController.java" afterDir="false" />
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="ROSSO: testStringaFazione non riuscito">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/controller/RuoliController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/controller/RuoliController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/controller/TestRuoliController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/controller/TestRuoliController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -307,14 +307,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00939" summary="VERDE DIRETTO: testPotereBardoVillaggioUltimoControlloSensitiva riuscito">
-      <option name="closed" value="true" />
-      <created>1797255095792</created>
-      <option name="number" value="00939" />
-      <option name="presentableId" value="LOCAL-00939" />
-      <option name="project" value="LOCAL" />
-      <updated>1797255095792</updated>
     </task>
     <task id="LOCAL-00940" summary="VERDE DIRETTO: testVampirizzazioneFallitaGiocatoreProtetto riuscito">
       <option name="closed" value="true" />
@@ -700,7 +692,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797846098416</updated>
     </task>
-    <option name="localTasksCounter" value="988" />
+    <task id="LOCAL-00988" summary="ROSSO: testStringaFazione non riuscito">
+      <option name="closed" value="true" />
+      <created>1797868273743</created>
+      <option name="number" value="00988" />
+      <option name="presentableId" value="LOCAL-00988" />
+      <option name="project" value="LOCAL" />
+      <updated>1797868273743</updated>
+    </task>
+    <option name="localTasksCounter" value="989" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -724,7 +724,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE DIRETTO: testPresenzaRomeoGiulietta riuscito" />
     <MESSAGE value="VERDE DIRETTO: testRomeoSconfittoPerAssassinio riuscito" />
     <MESSAGE value="VERDE DIRETTO: testRomeoSconfittoPerAssassinioGiulietta riuscito" />
     <MESSAGE value="ROSSO: testRiconoscimentoNegromante non riuscito" />
@@ -749,7 +748,8 @@
     <MESSAGE value="REFACTORING: definizione del metodo getRuoli nel controller" />
     <MESSAGE value="REFACTORING: separazione dei controller" />
     <MESSAGE value="REFACTORING: correzione application.properties" />
-    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: correzione application.properties" />
+    <MESSAGE value="ROSSO: testStringaFazione non riuscito" />
+    <option name="LAST_COMMIT_MESSAGE" value="ROSSO: testStringaFazione non riuscito" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
