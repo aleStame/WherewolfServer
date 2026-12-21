@@ -12,7 +12,7 @@ public final class Traditore extends Ruolo
     {
         super
         (
-    "Traditore", BIANCA, null, 0, false,
+    "Traditore", BIANCA, null, 1, false,
     "Il vostro obiettivo è quello di far vincere i Lupi, ma è ostacolato dal fatto che non li conoscerete. Per prima cosa dovrete " +
             "quindi cercare di capire chi siano per aiutarli nel loro compito. Ricordatevi che loro conoscono la vostra identità quindi " +
             "potrebbero darvi segnali durante la partita per farsi a loro volta riconoscere. Dal momento che possedete aura bianca, il vostro " +
