@@ -50,4 +50,19 @@ public class TestRuoliController
     )
     public void testAura(String nomeRuolo, String aura) { assertThat(controller.getAura(nomeRuolo)).isEqualTo(aura); }
 
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia, 2", "Angelo custode, 2", "Assassino, 2", "Azzeccagarbugli, 2", "Bardo, 1", "Becchino, 3", "Bocca di rosa, 2", "Boia, 3",
+            "Borgomastro, 2", "Bracconiere, 3", "Cacciatore, 1", "Cacciatore di vampiri, 2", "Capo branco, 1", "Capo gilda, 2",
+            "Cappuccetto rosso, 1", "Contadino eroe, 1", "Contadino discendente dei lupi, 1", "Contadino mostro, 1", "Contadino normale, 1",
+            "Eremita, 1", "Ghoul, 2", "Giovane lupo, 3", "Giulietta, 2", "Giullare, 1", "Goblin, 1", "Guardia, 2", "Guardia corrotta, 2",
+            "Guaritore, 1", "Inquisitore, 3", "Ladra, 2", "Leprecauno, 1", "Lupo del branco, 1", "Lupo reietto, 3", "Lupo solitario, 3", "Mago, 1",
+            "Medium, 1", "Megera, 3", "Mercante, 2", "Monaco, 1", "Negromante, 3", "Nonna, 1", "Nosferatu, 3", "Oratore, 2", "Oste, 1", "Pazzo, 1",
+            "Peccatore, 1", "Posseduto, 3", "Prete, 1", "Sidhe, 1", "Spia, 2", "Strega, 1", "Sensitiva, 1", "Templare, 3", "Traditore, 1",
+            "Vampiro, 2", "Veggente, 1", "Viaggiatore, 3"
+        }
+    )
+    public void testLune(String nomeRuolo, String aura) { assertThat(controller.getLune(nomeRuolo)).isEqualTo(aura); }
+
 }
