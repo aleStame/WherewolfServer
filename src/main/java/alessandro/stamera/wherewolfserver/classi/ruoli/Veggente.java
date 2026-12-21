@@ -11,7 +11,7 @@ public final class Veggente extends Villaggio
     {
         super
         (
-    "Veggente", BIANCA, null, 0, true,
+    "Veggente", BIANCA, null, 1, true,
     "La Veggente è il ruolo principale della fazione degli Uomini. Il suo compito è il più delicato e, ovviamente, è in cima alla lista " +
             "dei bersagli per le Creature dell'Ombra. Scegliete bene quando rivelarvi: troppo presto e farete il gioco dei Lupi, troppo tardi e " +
             "avrete celato troppo a lungo informazioni preziose per il villaggio. Ricordatevi che è molto probabile che sarete uccisi prima che " +
