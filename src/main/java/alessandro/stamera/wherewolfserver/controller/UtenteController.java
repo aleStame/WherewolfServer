@@ -1,6 +1,7 @@
 package alessandro.stamera.wherewolfserver.controller;
 
 import alessandro.stamera.wherewolfserver.classi.Utenti;
+import alessandro.stamera.wherewolfserver.classi.gestione_partita.Partita;
 import alessandro.stamera.wherewolfserver.repository.UtenteRepository;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -58,6 +59,13 @@ import org.springframework.web.bind.annotation.CrossOrigin;
             risultato = "Disiscrizione avvenuta correttamente";
         }
         catch(IllegalArgumentException ex) { risultato = ex.getMessage(); }
+        return risultato;
+    }
+
+    @GetMapping("/getRuoli") public String[] getRuoli()
+    {
+        String[] risultato = new String[Partita.FACTORY.getNumeroRuoli()];
+        for(int i = 0; i < risultato.length; i++) risultato[i] = Partita.FACTORY.getNome(i);
         return risultato;
     }
 
