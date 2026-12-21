@@ -14,6 +14,7 @@ import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.NER
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoControlloSensitiva.NON_VILLAGGIO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoControlloSensitiva.VILLAGGIO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.*;
+import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Fazione.NEGROMANTE;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Fazione.POSSEDUTO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Misticismo.MISTICO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Misticismo.NON_MISTICO;
@@ -767,17 +768,6 @@ public final class TestPartita
         verificaNienteCantoBardo();
     }
 
-    @Test public void testPotereBardoAuraOscuraBecchinoConNegromante()
-    {
-        String nomeBecchino = "Elizabeth";
-        String[][] giocatori =
-            new String[][] { { "Paul", "Negromante" }, { nomeBecchino, "Becchino" }, { "Tommy", "Bardo" }, { "Elio", "Veggente" } };
-        inizializzaPartita(giocatori);
-        partita.riconosciNegromante();
-        verificaControlloVeggente(nomeBecchino, NERA);
-        verificaNienteCantoBardo();
-    }
-
     @Test public void testPerdenteBallottaggio()
     {
         String[][] giocatori = new String[][] { { "Davide", "Prete" }, { "Margherita", "Guardia" } };
@@ -1179,7 +1169,7 @@ public final class TestPartita
     {
         String nomeVittima = "Giulia";
         inizializzaPartita(new String[][] { { nomeVittima, "Becchino" }, { "Tania", "Capo gilda" } });
-        partita.riconosciNegromante();
+        riconosciNegromante();
         verificaFallimentoGildata(nomeVittima, "Impossibile criminalizzare " + nomeVittima + ".");
     }
 
@@ -1576,7 +1566,7 @@ public final class TestPartita
         verificaAmatoNonVivo();
     }
 
-    @ParameterizedTest @CsvSource({ "Assassino", "Azzeccagarbugli", "Bardo", "Prete" })
+    @ParameterizedTest @CsvSource({ "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Prete" })
     public void testGuarigioneAmatoMorto(String nomeRuolo)
     {
         String nome = "Maria", tipoLupo = "Capo branco";
@@ -1592,7 +1582,7 @@ public final class TestPartita
         verificaNonEliminati(nome);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Peccatore" })
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Peccatore" })
     public void testAmatoPresente(String nomeRuolo)
     {
         String nome = "Pina";
@@ -2759,7 +2749,7 @@ public final class TestPartita
         inizializzaPartita(new String[][] { { nomeRomeo, "Angelo custode" }, { "Alberto", "Giulietta" } });
         romeizzazione(nomeRomeo);
         verificaControlloVeggente(nomeRomeo, BIANCA);
-        //verificaVero(partita.isRomeo(nomeRomeo));
+        verificaVero(partita.isRomeo(nomeRomeo));
     }
 
     @ParameterizedTest @CsvSource
@@ -3062,7 +3052,7 @@ public final class TestPartita
     }
 
     @ParameterizedTest
-    @CsvSource({ "Altra guardia", "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Cacciatore", "Lupo del branco" })
+    @CsvSource({ "Altra guardia", "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Cacciatore", "Lupo del branco" })
     public void testAttaccoCapoBranco(String nomeRuolo)
     {
         String tipoLupo = "Capo branco", nomeVittima = "Damiano";
@@ -4051,7 +4041,8 @@ public final class TestPartita
         verificaPartitaPersa(nomeAssassino);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia", "Prete" }) public void testAttaccoPossedutoRomeo(String nomeRuolo)
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Bardo", "Becchino", "Prete" })
+    public void testAttaccoPossedutoRomeo(String nomeRuolo)
     {
         String nome = "Max", nomePosseduto = "Claudio";
         String[][] giocatori =
@@ -4170,7 +4161,7 @@ public final class TestPartita
         verificaFalso(isNosferatuVincitore());
     }
 
-    @ParameterizedTest @CsvSource({ "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Giullare" })
+    @ParameterizedTest @CsvSource({ "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Giullare" })
     public void testPresenzaRomeoGiulietta(String nomeRuolo)
     {
         String nome = "Arturo";
@@ -4179,7 +4170,7 @@ public final class TestPartita
         verificaVero(partita.isRomeoGiuliettaPresenti());
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia", "Angelo custode" })
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Bardo", "Becchino" })
     public void testRomeoSconfittoPerAssassinio(String nomeRuolo)
     {
         String nomeRomeo = "Giulia", nomeGiulietta = "Valentina";
@@ -4189,7 +4180,7 @@ public final class TestPartita
         verificaPartitePerseRomeoGiulietta(nomeRomeo, nomeGiulietta);
     }
 
-    @ParameterizedTest @CsvSource({ "Altra guardia", "Angelo custode" })
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Bardo", "Becchino" })
     public void testRomeoSconfittoPerAssassinioGiulietta(String nomeRuolo)
     {
         String nomeRomeo = "Giulia", nomeGiulietta = "Valentina";
@@ -4608,6 +4599,42 @@ public final class TestPartita
         verificaNonAccusato(nome);
     }
 
+    @Test public void testRiconoscimentoNegromante()
+    {
+        String nomeBecchino = "Simone";
+        inizializzaPartita(new String[][] { { "Alessandro", "Negromante" }, { nomeBecchino, "Becchino" } });
+        riconosciNegromante();
+        verificaFazione(NEGROMANTE, nomeBecchino);
+        verificaControlloVeggente(nomeBecchino, BIANCA);
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Angelo custode", "Azzeccagarbugli", "Bardo", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere", "Cacciatore",
+            "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino eroe", "Contadino discendente dei lupi",
+            "Contadino normale", "Ghoul", "Giovane lupo", "Giullare", "Goblin", "Guardia", "Guardia corrotta", "Guaritore", "Inquisitore",
+            "Leprecauno", "Lupo del branco", "Lupo reietto", "Lupo solitario", "Mago", "Medium", "Megera", "Mercante", "Monaco", "Nonna",
+            "Nosferatu", "Oratore", "Oste", "Pazzo", "Peccatore", "Posseduto", "Prete", "Sidhe", "Spia", "Strega", "Sensitiva", "Templare",
+            "Traditore", "Vampiro", "Veggente", "Viaggiatore"
+        }
+    )
+    public void testAvvisoEliminazioneMaledetto(String nomeRuolo)
+    {
+        String nomeBecchino = "Simone", nome = "Lucio";
+        String[][] giocatori =
+            new String[][] { { "Alessandro", "Negromante" }, { nomeBecchino, "Becchino" }, { nome, nomeRuolo }, { "Mario", "Assassino" } };
+        inizializzaPartita(giocatori);
+        attaccoNegromante(nome);
+        verificaFazione(Fazione.VILLAGGIO, nomeBecchino);
+        attaccoAssassino(nome);
+        terminaNotte();
+        verificaVero(partita.getAvvisoEliminazioneMaledetto());
+    }
+
+
+    private void riconosciNegromante() { partita.riconosciNegromante(); }
+
     private void segnalazioneBoia(String nome) { partita.segnalazioneBoia(nome); }
 
     private void segnalazioneAzzeccagarbugli(String nome) { partita.segnalazioneAzzeccagarbugli(nome); }
@@ -4651,8 +4678,10 @@ public final class TestPartita
     {
         verificaVittimaSbagliata(tipoLupo, nomeContadino, messaggio);
         assertThat(partita.getAura(nomeContadino)).isEqualTo(NERA);
-        assertThat(partita.getFazione(nomeContadino)).isEqualTo(fazione);
+        verificaFazione(fazione, nomeContadino);
     }
+
+    private void verificaFazione(Fazione fazione, String nome) { assertThat(getFazione(nome)).isEqualTo(fazione); }
 
     private static Stream<Arguments> getAbbinamentiLupoContadino()
     {
@@ -5190,7 +5219,9 @@ public final class TestPartita
     private void verificaFallimentoPassaggioPosseduto(String nomePosseduto, String nomeNuovoPosseduto)
     {
         attaccoAssassino(nomePosseduto);
-        assertThat(partita.getFazione(nomeNuovoPosseduto)).isNotEqualTo(POSSEDUTO);
+        assertThat(getFazione(nomeNuovoPosseduto)).isNotEqualTo(POSSEDUTO);
     }
+
+    private Fazione getFazione(String nome) { return partita.getFazione(nome); }
 
 }

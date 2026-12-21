@@ -11,6 +11,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import java.util.stream.Stream;
+
+import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.BIANCA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.NERA;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoAttacco.*;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.*;
@@ -154,7 +156,7 @@ public final class TestGiocatore
         verificaAttaccoAssassino(esito);
     }
 
-    @ParameterizedTest @CsvSource({ "Azzeccagarbugli", "Giullare" })
+    @ParameterizedTest @CsvSource({ "Altra guardia", "Azzeccagarbugli", "Bardo", "Becchino", "Giullare" })
     public void testAttaccoAssassinoVittimaAmata(String nomeRuolo)
     {
         cambiaRuolo(nomeRuolo);
@@ -473,7 +475,7 @@ public final class TestGiocatore
     @Test public void testCriminalizzazioneBecchinoDopoRiconoscimentoNegromante()
     {
         cambiaRuolo("Becchino");
-        giocatore.riconosciNegromante();
+        riconosciNegromante();
         verificaEsitoGildata(FALLITO);
     }
 
@@ -1154,7 +1156,7 @@ public final class TestGiocatore
     (
         {
             "Altra guardia, RIUSCITO", "Assassino, RIUSCITO", "Angelo custode, RIUSCITO", "Azzeccagarbugli, RIUSCITO", "Bardo, RIUSCITO",
-            "Giulietta, GIULIETTA_BECCATA"
+            "Becchino, RIUSCITO", "Giulietta, GIULIETTA_BECCATA"
         }
     )
     public void testAttaccoCapoBranco(String nomeRuolo, EsitoAttacco esito)
@@ -1256,6 +1258,43 @@ public final class TestGiocatore
         verificaAttaccoVampiro(FALLITO);
     }
 
+    @Test public void testRiconoscimentoNegromante()
+    {
+        cambiaRuolo("Becchino");
+        riconosciNegromante();
+        verificaFazione(NEGROMANTE);
+        verificaAuraMedium(BIANCA);
+        verificaControlloVeggente(BIANCA);
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere",
+            "Cacciatore", "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino eroe",
+            "Contadino discendente dei lupi", "Contadino mostro", "Contadino normale", "Eremita", "Ghoul", "Giovane lupo", "Giulietta", "Giullare",
+            "Goblin", "Guardia", "Guardia corrotta", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto",
+            "Lupo solitario", "Mago", "Medium", "Megera", "Mercante", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo",
+            "Peccatore", "Posseduto", "Prete", "Sidhe", "Spia", "Strega", "Sensitiva", "Templare", "Traditore", "Vampiro", "Veggente",
+            "Viaggiatore"
+        }
+    )
+    public void testNonBecchino(String nomeRuolo)
+    {
+        cambiaRuolo(nomeRuolo);
+        verificaFalso(isBecchino());
+    }
+
+    @Test public void testBecchino()
+    {
+        cambiaRuolo("Becchino");
+        verificaVero(isBecchino());
+    }
+
+    private boolean isBecchino() { return giocatore.isBecchino(); }
+
+    private void riconosciNegromante() { giocatore.riconosciNegromante(); }
+
     private void verificaAttaccoFallito(EsitoAttacco valore) { verificaAttacco(valore, FALLITO); }
 
     private boolean isSegnalatoOratore() { return giocatore.isSegnalatoOratore(); }
@@ -1299,7 +1338,9 @@ public final class TestGiocatore
         );
     }
 
-    private void controlloMediumAuraNera() { verificaAura(giocatore.controlloMedium(), NERA); }
+    private void controlloMediumAuraNera() { verificaAuraMedium(NERA); }
+
+    private void verificaAuraMedium(Aura aura) { verificaAura(giocatore.controlloMedium(), aura); }
 
     private boolean isPosseduto() { return giocatore.isPosseduto(); }
 

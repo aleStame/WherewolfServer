@@ -412,6 +412,17 @@ public final class GiocatoriVivi extends Giocatori
         return trovato;
     }
 
+    public boolean isBecchino(String nome)
+    {
+        boolean esito = this.isPresente(nome);
+        if(esito) esito = getGiocatore(nome).isBecchino();
+        return esito;
+    }
+
+    public String getNomeBecchino() { return getNomeGiocatore(getPosizioneBecchino()); }
+
+    public boolean isBecchinoPresente() { return getPosizioneBecchino() != NON_TROVATO; }
+
     private void annullaProtezioneAngeloCustode() { getGiocatoreAmato().annullaProtezioneAngeloCustode(); }
 
     private EsitoAttacco gestioneFallimentoAttacco(Ruolo attaccante, String nome)
@@ -785,7 +796,7 @@ public final class GiocatoriVivi extends Giocatori
         return posizione;
     }
 
-    private boolean isBecchino(int posizione) { return getRuolo(posizione).isBecchino(); }
+    private boolean isBecchino(int posizione) { return isBecchino(getNomeGiocatore(posizione)); }
 
     private boolean isTemplare(String nome) { return getGiocatore(nome).getRuolo().isTemplare(); }
 

@@ -8,8 +8,6 @@ import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura.NER
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoAttacco.*;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.EsitoPartita.*;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Fazione.*;
-import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Misticismo.MISTICO;
-import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Misticismo.NON_MISTICO;
 import static alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Tratto.*;
 import static alessandro.stamera.wherewolfserver.classi.gestione_partita.Partita.FACTORY;
 
@@ -245,7 +243,7 @@ public final class Giocatore
 
     public void protezioneStrega() { stregato = true; }
 
-    public boolean isCreaturaOmbra() { System.out.println(this.getNomeRuolo() + " " + isTrattoPresente(CREATURA_OMBRA)); return ruolo.isCreaturaOmbra() || isTrattoPresente(CREATURA_OMBRA); }
+    public boolean isCreaturaOmbra() { return ruolo.isCreaturaOmbra() || isTrattoPresente(CREATURA_OMBRA); }
 
     public boolean isVampiro() { return ruolo.isVampiro(); }
 
@@ -306,6 +304,8 @@ public final class Giocatore
     public void annullaSegnalazioneOratore() { setSegnalatoOratore(false); }
 
     public Misticismo controlloMago() { return ruolo.controlloMago(); }
+
+    public boolean isBecchino() { return ruolo.isBecchino(); }
 
     private EsitoPartita getEsitoPartitaFazioniRimaste(Partita partita)
     {
@@ -427,7 +427,7 @@ public final class Giocatore
         tratti.perdiProtezioni();
     }
 
-    private boolean isGiocatoreAuraNera() { return isMaledetto() || isGiocatoreLupizzato() || isFazione(NEGROMANTE); }
+    private boolean isGiocatoreAuraNera() { return isMaledetto() || isGiocatoreLupizzato(); }
 
     private void setRomeo(boolean romeo) { this.romeo = romeo; }
 
