@@ -303,6 +303,8 @@ public class Ruolo
         return esito;
     }
 
+    public Aura getAura() { return aura; }
+
     private boolean controlloTrattiOscuri()
     {
         return isTrattoPresente(CREATURA_OMBRA) || isTrattoPresente(LUPO_MANNARO) || isTrattoPresente(NON_MORTO) || isMaledetto();

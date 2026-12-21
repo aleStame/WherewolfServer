@@ -1,5 +1,6 @@
 package alessandro.stamera.wherewolfserver.classi.ruoli.classi_generiche;
 
+import alessandro.stamera.wherewolfserver.classi.attributi_ruolo.Aura;
 import alessandro.stamera.wherewolfserver.classi.attributi_ruolo.IstanzaRuolo;
 import java.util.Map;
 import java.util.LinkedHashMap;
@@ -52,6 +53,10 @@ public final class RuoliFactory
     {
         return filtraRuoli(ruolo -> ruolo.isTrattoPresente(CREATURA_OMBRA) || ruolo.getCategoria() == CREATURE_OMBRA);
     }
+
+    public Aura getAura(String nome) { return getRuolo(nome).getAura(); }
+
+    public int getLune(String nome) { return getRuolo(nome).getLune(); }
 
     private Set<String> getChiavi() { return ruoli.keySet(); }
 
