@@ -1581,7 +1581,7 @@ public final class TestGiocatoriVivi
     {
         String nomeVittima = "Giulia";
         inizializzaGiocatori(new String[][] { { nomeVittima, "Becchino" }, { "Tania", "Capo gilda" } });
-        giocatori.riconosciNegromante();
+        riconosciNegromante();
         verificaEsitoGildata(nomeVittima, FALLITO);
     }
 
@@ -1728,8 +1728,9 @@ public final class TestGiocatoriVivi
     (
         {
             "Altra guardia, RIUSCITO", "Angelo custode, RIUSCITO", "Assassino, RIUSCITO", "Azzeccagarbugli, RIUSCITO", "Bardo, RIUSCITO",
-            "Cacciatore, RIUSCITO", "Cappuccetto rosso, ULTIMO_LUPO_UCCIDE_CAPPUCCETTO_ROSSO", "Giulietta, GIULIETTA_BECCATA",
-            "Lupo del branco, RIUSCITO", "Lupo reietto, FALLITO", "Lupo solitario, FALLITO", "Traditore, TRADITORE_BECCATO"
+            "Becchino, RIUSCITO", "Cacciatore, RIUSCITO", "Cappuccetto rosso, ULTIMO_LUPO_UCCIDE_CAPPUCCETTO_ROSSO",
+            "Giulietta, GIULIETTA_BECCATA", "Lupo del branco, RIUSCITO", "Lupo reietto, FALLITO", "Lupo solitario, FALLITO",
+            "Traditore, TRADITORE_BECCATO"
         }
     )
     public void testAttaccoCapoBranco(String nomeRuolo, EsitoAttacco esito)
@@ -2047,8 +2048,13 @@ public final class TestGiocatoriVivi
         verificaCorrettoPassaggioPosseduto(nome);
     }
 
-    @ParameterizedTest
-    @CsvSource({ "Assassino", "Azzeccagarbugli", "Bardo", "Cacciatore", "Capo branco", "Cappuccetto rosso", "Contadino discendente dei lupi" })
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Assassino", "Azzeccagarbugli", "Bardo", "Becchino", "Cacciatore", "Capo branco", "Cappuccetto rosso",
+            "Contadino discendente dei lupi"
+        }
+    )
     public void testPassaPossedutoFallitoRomeo(String nomeRuolo)
     {
         String nome = "Grazia", nomeGiulietta = "Maria Grazia", nomePosseduto = "Giancarlo";
@@ -2272,6 +2278,53 @@ public final class TestGiocatoriVivi
         inizializzaGiocatori(new String[][] { { "Lucio", tipoLupo }, { nomeTraditore, "Traditore" }, { "Gabriele", "Angelo custode" } });
         verificaAttaccoLupiAmato(tipoLupo, nomeTraditore, TRADITORE_BECCATO);
     }
+
+    @Test public void testRiconoscimentoNegromante()
+    {
+        String nomeBecchino = "Simone";
+        inizializzaGiocatori(new String[][] { { "Alessandro", "Negromante" }, { nomeBecchino, "Becchino" } });
+        riconosciNegromante();
+        verificaFazione(nomeBecchino, NEGROMANTE);
+        verificaAuraBiancaVeggente(nomeBecchino);
+    }
+
+    @Test public void testBecchinoPresente()
+    {
+        String nomeBecchino = "Stefano";
+        aggiungiGiocatore(nomeBecchino, "Becchino");
+        verificaVero(isBecchino(nomeBecchino));
+        verificaStringa(giocatori.getNomeBecchino(), nomeBecchino);
+        verificaVero(isBecchinoPresente());
+    }
+
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia", "Angelo custode", "Assassino", "Azzeccagarbugli", "Bardo", "Bocca di rosa", "Boia", "Borgomastro", "Bracconiere",
+            "Cacciatore", "Cacciatore di vampiri", "Capo branco", "Capo gilda", "Cappuccetto rosso", "Contadino eroe",
+            "Contadino discendente dei lupi", "Contadino mostro", "Contadino normale", "Eremita", "Ghoul", "Giovane lupo", "Giulietta", "Giullare",
+            "Goblin", "Guardia", "Guardia corrotta", "Guaritore", "Inquisitore", "Ladra", "Leprecauno", "Lupo del branco", "Lupo reietto",
+            "Lupo solitario", "Mago", "Medium", "Megera", "Mercante", "Monaco", "Negromante", "Nonna", "Nosferatu", "Oratore", "Oste", "Pazzo",
+            "Peccatore", "Posseduto", "Prete", "Sidhe", "Spia", "Strega", "Sensitiva", "Templare", "Traditore", "Vampiro", "Veggente",
+            "Viaggiatore"
+        }
+    )
+    public void testBecchinoAssente(String nomeRuolo)
+    {
+        String nome = "Andrea";
+        aggiungiGiocatore(nome, nomeRuolo);
+        verificaFalso(isBecchinoPresente());
+        verificaNonBecchino(nome);
+        verificaNonBecchino("Gianmarco");
+    }
+
+    private boolean isBecchinoPresente() { return giocatori.isBecchinoPresente(); }
+
+    private void verificaNonBecchino(String nome) { verificaFalso(isBecchino(nome)); }
+
+    private boolean isBecchino(String nome) { return giocatori.isBecchino(nome); }
+
+    private void riconosciNegromante() { giocatori.riconosciNegromante(); }
 
     private void verificaAuraBiancaVeggente(String nome) { verificaAuraControlloVeggente(nome, BIANCA); }
 

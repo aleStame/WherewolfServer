@@ -31,7 +31,7 @@ public final class Partita
 
     private final String[] maledettiNegromante;
 
-    private boolean pazzoUcciso, crociataAvviata, viaggioPartito, giullareEliminato, cantoBardo;
+    private boolean pazzoUcciso, crociataAvviata, viaggioPartito, giullareEliminato, cantoBardo, avvisoEliminazioneMaledetto;
 
     private int numeroNotte;
 
@@ -52,6 +52,7 @@ public final class Partita
         setViaggioPartito(false);
         controlloViaggio();
         giullareEliminato = false;
+        avvisoEliminazioneMaledetto = false;
     }
 
     public void incrementaVoti(String nome, int numeroVoti)
@@ -271,7 +272,7 @@ public final class Partita
     private void eliminazioneGiocatoriContrattaccoContadinoMostro(String nome)
     {
         if(vivi.isGiulietta(nome)) eliminaGiocatori(nome, getNomeRomeo());
-        else if(vivi.isRomeo(nome)) eliminaGiocatori(nome, vivi.getNomeGiulietta());
+        else if(isRomeo(nome)) eliminaGiocatori(nome, vivi.getNomeGiulietta());
         else eliminazioneSingoloGiocatoreContrattaccoContadinoMostro(nome);
     }
 
@@ -473,7 +474,7 @@ public final class Partita
     {
         if(vivi.isLupoExNonna(nomeLupo)) throw new EccezioneCacciatore(nome);
         else if(isRimastoUltimoLupoBranco()) throw new EccezioneCacciatore(nomeLupo, nome);
-        else throw new EccezioneAttaccoGiocatoreProtetto(vivi.isRomeo(nome), nome);
+        else throw new EccezioneAttaccoGiocatoreProtetto(isRomeo(nome), nome);
     }
 
     private void gestisciInterazioniMago(String nome)
@@ -500,7 +501,7 @@ public final class Partita
     public void romeizzazione(String nome)
     {
         vivi.romeizzazione(nome);
-        if(vivi.isRomeo(nome)) vivi.aggiungiProtezioneCreatureOmbra(nome);
+        if(isRomeo(nome)) vivi.aggiungiProtezioneCreatureOmbra(nome);
     }
 
     public EsitoControlloSensitiva controlloSensitiva(String nome)
@@ -672,6 +673,15 @@ public final class Partita
 
     public boolean isAmantiPresenti() { return isGiuliettaPresente() || isAngeloCustodePresente() || isAmatoVivo(); }
 
+    public boolean isRomeo(String nome) { return vivi.isRomeo(nome); }
+
+    public boolean getAvvisoEliminazioneMaledetto()
+    {
+        boolean risultato = avvisoEliminazioneMaledetto;
+        avvisoEliminazioneMaledetto = false;
+        return risultato;
+    }
+
     private void morteAngeloCustodeDopoProgenizzazione(String nome, String nomeRuoloProgenizzatore, String nomeProgenizzatore)
     {
         String nomeAngeloCustode = getNomeAngeloCustodeVivo();
@@ -705,7 +715,7 @@ public final class Partita
 
     private void gestioneVampirizzazioneFallita(String nome, String nomeVampiro)
     {
-        if(vivi.isRomeo(nome)) throw new EccezioneVampirizzazioneFallita(nome, nomeVampiro, "Giulietta");
+        if(isRomeo(nome)) throw new EccezioneVampirizzazioneFallita(nome, nomeVampiro, "Giulietta");
         else if(vivi.isStregato(nome)) throw new EccezioneVampirizzazioneFallita(nome, nomeVampiro, "Strega");
         else throw new EccezioneVampirizzazioneFallita(nome, nomeVampiro);
     }
@@ -832,7 +842,7 @@ public final class Partita
 
     private void confermaEliminazioneMortoNotte(String nome)
     {
-        eliminati.aggiungiGiocatore(nome, getGiocatore(nome));
+        eliminazioneDefinitivaGiocatore(nome);
         conseguenzeEliminazioni(nome);
         eliminaGiocatoreMortoNotte(nome);
     }
@@ -964,7 +974,7 @@ public final class Partita
     private void eliminaPerdente(String nome)
     {
         terminaBallottaggio(nome);
-        eliminati.aggiungiGiocatore(nome, getGiocatore(nome));
+        eliminazioneDefinitivaGiocatore(nome);
         sistemazioneEliminazioniRomeoGiulietta(nome);
         vivi.eliminaGiocatore(nome);
         perdiProtezioniCappuccettoRosso();
@@ -978,7 +988,7 @@ public final class Partita
 
     private boolean isGiuliettaConRomeo(String nome) { return vivi.isGiulietta(nome) && vivi.isRomeoPresente(); }
 
-    private boolean isRomeoProtettoDaGiulietta(String nome) { return vivi.isRomeo(nome) && isGiuliettaPresente(); }
+    private boolean isRomeoProtettoDaGiulietta(String nome) { return isRomeo(nome) && isGiuliettaPresente(); }
 
     private void eliminaRomeo() { eliminaGiocatore(getNomeRomeo()); }
 
@@ -1036,6 +1046,12 @@ public final class Partita
         else if(mortiNotte.isPresente(nome)) giocatore = mortiNotte.getGiocatore(nome);
         else giocatore = eliminati.getGiocatore(nome);
         return giocatore;
+    }
+
+    private void eliminazioneDefinitivaGiocatore(String nome)
+    {
+        if(vivi.isBecchinoPresente()) avvisoEliminazioneMaledetto = getGiocatore(nome).isMaledetto();
+        eliminati.aggiungiGiocatore(nome, getGiocatore(nome));
     }
 
 }
