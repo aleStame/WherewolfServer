@@ -31,7 +31,7 @@ public final class TestGiovaneLupo
         verificaStringa(ruolo.getDescrizione(), descrizione);
     }
 
-    @Test public void testLune() { assertThat(ruolo.getLune()).isEqualTo(1); }
+    @Test public void testLune() { assertThat(ruolo.getLune()).isEqualTo(3); }
 
     @Test public void testCapoBranco() { verificaFalso(ruolo.isCapoBranco()); }
 

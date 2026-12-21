@@ -25,11 +25,9 @@ import org.springframework.web.bind.annotation.*;
     @GetMapping("/fazione")
     public String getFazione(@RequestParam String nomeRuolo) { return getRuolo(nomeRuolo).getFazione().toString(); }
 
-    @GetMapping("/aura")
-    public String getAura(@RequestParam String nomeRuolo) { return getRuolo(nomeRuolo).getAura().toString(); }
+    @GetMapping("/aura") public String getAura(@RequestParam String nomeRuolo) { return factory.getAura(nomeRuolo).toString(); }
 
-    @GetMapping("/lune")
-    public String getLune(@RequestParam String nomeRuolo) { return null; }
+    @GetMapping("/lune") public int getLune(@RequestParam String nomeRuolo) { return factory.getLune(nomeRuolo); }
 
     private Ruolo getRuolo(String nomeRuolo) { return factory.getRuolo(nomeRuolo); }
 

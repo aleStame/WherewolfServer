@@ -63,6 +63,6 @@ public class TestRuoliController
             "Vampiro, 2", "Veggente, 1", "Viaggiatore, 3"
         }
     )
-    public void testLune(String nomeRuolo, String aura) { assertThat(controller.getLune(nomeRuolo)).isEqualTo(aura); }
+    public void testLune(String nomeRuolo, int lune) { assertThat(controller.getLune(nomeRuolo)).isEqualTo(lune); }
 
 }

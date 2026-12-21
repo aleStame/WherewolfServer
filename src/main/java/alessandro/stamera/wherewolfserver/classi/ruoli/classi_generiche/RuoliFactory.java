@@ -56,6 +56,8 @@ public final class RuoliFactory
 
     public Aura getAura(String nome) { return getRuolo(nome).getAura(); }
 
+    public int getLune(String nome) { return getRuolo(nome).getLune(); }
+
     private Set<String> getChiavi() { return ruoli.keySet(); }
 
     private Ruolo getGoblin() { return getPiccoloPopolo("Goblin"); }
