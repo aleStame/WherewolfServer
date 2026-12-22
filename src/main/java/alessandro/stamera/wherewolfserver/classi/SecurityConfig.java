@@ -13,7 +13,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import static java.util.List.of;
 
-@Configuration @EnableWebSecurity public final class SecurityConfig
+@Configuration @EnableWebSecurity public class SecurityConfig
 {
 
     @Bean public PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
