@@ -7,6 +7,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
 import java.util.Optional;
 import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -21,7 +23,7 @@ public final class TestUtenti
 
     private Utenti utenti;
 
-    @BeforeEach public void setUp() { utenti = new Utenti(getRepositoryEsempio()); }
+    @BeforeEach public void setUp() { utenti = new Utenti(getRepositoryEsempio(), new BCryptPasswordEncoder()); }
 
     @ParameterizedTest @CsvSource({ "andrea, pwdsbagliata", "gino, batmanbeyond", "utentefinto, pwdfinta" })
     public void loginNonRiuscito(String username, String password) { assertThat(login(username, password)).isFalse(); }
@@ -39,7 +41,7 @@ public final class TestUtenti
         verificaEccezione(() -> registrazione("marco", "passworddimarco"), "ERRORE!!! Nome utente già inserito");
     }
 
-    @Test public void cambioPasswordRiuscito()
+    @Test public void testCambioPasswordRiuscito()
     {
         verificaNoEccezione(() -> cambioPassword("marco", "passwordsecret", "newpwd"));
     }

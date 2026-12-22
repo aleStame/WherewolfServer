@@ -1,8 +1,8 @@
 package alessandro.stamera.wherewolfserver.controller;
 
 import alessandro.stamera.wherewolfserver.classi.Utenti;
-import alessandro.stamera.wherewolfserver.classi.gestione_partita.Partita;
 import alessandro.stamera.wherewolfserver.repository.UtenteRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 
     private final Utenti utenti;
 
-    public UtenteController(UtenteRepository repo) {  utenti = new Utenti(repo); }
+    public UtenteController(UtenteRepository repo, PasswordEncoder encoder) { utenti = new Utenti(repo, encoder); }
 
     @GetMapping("/login") public String login(@RequestParam String username, @RequestParam String password)
     {

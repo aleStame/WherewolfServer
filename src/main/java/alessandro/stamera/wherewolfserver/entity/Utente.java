@@ -6,7 +6,7 @@ import jakarta.persistence.Id;
 @Entity public class Utente
 {
 
-    @Id private String username;
+    @Id private final String username;
     private String password;
 
     public Utente(String username, String password)
@@ -15,11 +15,14 @@ import jakarta.persistence.Id;
         setPassword(password);
     }
 
-    public Utente() { }
-
-    public boolean login(String username, String password) { return username.equals(getUsername()) && controlloPassword(password); }
+    public boolean login(String username, String password)
+    {
+        return username.equals(getUsername()) && controlloPassword(password);
+    }
 
     public String getUsername() { return username; }
+
+    public String getPassword() { return null; }
 
     public void cambiaPassword(String password)
     {
