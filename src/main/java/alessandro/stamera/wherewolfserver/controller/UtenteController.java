@@ -1,28 +1,29 @@
 package alessandro.stamera.wherewolfserver.controller;
 
 import alessandro.stamera.wherewolfserver.classi.Utenti;
-import alessandro.stamera.wherewolfserver.classi.gestione_partita.Partita;
 import alessandro.stamera.wherewolfserver.repository.UtenteRepository;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.CrossOrigin;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import static org.springframework.http.ResponseEntity.ok;
+import static org.springframework.http.ResponseEntity.status;
 
-@CrossOrigin(origins = "*") @RestController @RequestMapping("/utenti")  public final class UtenteController
+@CrossOrigin(origins = "https://wherewolfserver.onrender.com/", allowCredentials = "true") @RestController @RequestMapping("/utenti")
+public final class UtenteController
 {
 
     private final Utenti utenti;
 
-    public UtenteController(UtenteRepository repo) {  utenti = new Utenti(repo); }
+    public UtenteController(UtenteRepository repo) { utenti = new Utenti(repo); }
 
-    @GetMapping("/login") public String login(@RequestParam String username, @RequestParam String password)
+    @PostMapping("/login")
+    public String login(@RequestParam String username, @RequestParam String password, HttpServletRequest request)
     {
-        String risultato;
-        if(utenti.login(username, password)) risultato = "Login eseguito correttamente";
-        else risultato = "ERRORE!!! Username o password errate";
-        return risultato;
+        if(!utenti.login(username, password)) return "ERRORE!!! Username o password errate";
+        HttpSession session = request.getSession(true);
+        session.setAttribute("username", username);
+        return "Login eseguito correttamente";
     }
 
     @PostMapping("/registrazione") public String registrazione(@RequestParam String username, @RequestParam String password)
@@ -60,6 +61,20 @@ import org.springframework.web.bind.annotation.CrossOrigin;
         }
         catch(IllegalArgumentException ex) { risultato = ex.getMessage(); }
         return risultato;
+    }
+
+    @GetMapping("/sessione") public ResponseEntity<String> verificaSessione(HttpServletRequest request)
+    {
+        HttpSession session = request.getSession(false);
+        if(session == null || session.getAttribute("username") == null) return status(401).body("Utente non autenticato");
+        return ok("Utente autenticato");
+    }
+
+    @PostMapping("/logout") public String logout(HttpServletRequest request)
+    {
+        HttpSession session = request.getSession(false);
+        if(session != null) session.invalidate();
+        return "Logout eseguito correttamente";
     }
 
 }

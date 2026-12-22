@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="ROSSO: testMistico non riuscito">
-      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/ruoli/classi_generiche/RuoliFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/ruoli/classi_generiche/RuoliFactory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/controller/RuoliController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/controller/RuoliController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/controller/TestRuoliController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/alessandro/stamera/wherewolfserver/controller/TestRuoliController.java" afterDir="false" />
-    </list>
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: gestione della criptazione dei dati salvati sul database" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -43,8 +39,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Exception" />
-        <option value="Class" />
         <option value="JUnit5 Test Class" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -78,31 +74,31 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Gradle.Build WherewolfServer.executor": "Run",
-    "Gradle.Download Sources.executor": "Run",
-    "Gradle.TestGiocatoriVivi.testSuicidioCapoBrancoAmato.executor": "Run",
-    "Gradle.TestPartita.testAttaccoLupoAmatoContadinoStregato.executor": "Run",
-    "Gradle.TestPartita.testPoterePossedutoAmatoPrete.executor": "Debug",
-    "Gradle.TestPartita.testRogoAnnullatoOratore.executor": "Debug",
-    "Gradle.TestPartita.testVampirizzazionePossedutoAmato.executor": "Debug",
-    "Gradle.TestPartita.testVittoriaAngeloCustodeEliminato.executor": "Debug",
-    "Gradle.Tests in 'wherewolfserver.test'.executor": "Run",
-    "Gradle.wherewolf.server.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.WherewolfServerApplication.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
-    "git-widget-placeholder": "feature/ruoliMistici",
-    "kotlin-language-version-configured": "true",
-    "settings.editor.selected.configurable": "preferences.pluginManager"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Gradle.Build WherewolfServer.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Download Sources.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.TestGiocatoriVivi.testSuicidioCapoBrancoAmato.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.TestPartita.testAttaccoLupoAmatoContadinoStregato.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.TestPartita.testPoterePossedutoAmatoPrete.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.TestPartita.testRogoAnnullatoOratore.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.TestPartita.testVampirizzazionePossedutoAmato.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.TestPartita.testVittoriaAngeloCustodeEliminato.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.Tests in 'wherewolfserver.test'.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.wherewolf.server.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.WherewolfServerApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feature/criptazioneCredenziali&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />
@@ -307,38 +303,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00951" summary="VERDE DIRETTO: testAttaccoCapoBranco riuscito">
-      <option name="closed" value="true" />
-      <created>1797328499009</created>
-      <option name="number" value="00951" />
-      <option name="presentableId" value="LOCAL-00951" />
-      <option name="project" value="LOCAL" />
-      <updated>1797328499009</updated>
-    </task>
-    <task id="LOCAL-00952" summary="VERDE DIRETTO: testAttaccoCapoBranco riuscito">
-      <option name="closed" value="true" />
-      <created>1797328878761</created>
-      <option name="number" value="00952" />
-      <option name="presentableId" value="LOCAL-00952" />
-      <option name="project" value="LOCAL" />
-      <updated>1797328878762</updated>
-    </task>
-    <task id="LOCAL-00953" summary="VERDE DIRETTO: testPassaPossedutoFallitoRomeo riuscito">
-      <option name="closed" value="true" />
-      <created>1797329914078</created>
-      <option name="number" value="00953" />
-      <option name="presentableId" value="LOCAL-00953" />
-      <option name="project" value="LOCAL" />
-      <updated>1797329914078</updated>
-    </task>
-    <task id="LOCAL-00954" summary="VERDE DIRETTO: testAttaccoPossedutoRomeo riuscito">
-      <option name="closed" value="true" />
-      <created>1797330863880</created>
-      <option name="number" value="00954" />
-      <option name="presentableId" value="LOCAL-00954" />
-      <option name="project" value="LOCAL" />
-      <updated>1797330863880</updated>
     </task>
     <task id="LOCAL-00955" summary="VERDE DIRETTO: testPresenzaRomeoGiulietta riuscito">
       <option name="closed" value="true" />
@@ -700,7 +664,39 @@
       <option name="project" value="LOCAL" />
       <updated>1797935391621</updated>
     </task>
-    <option name="localTasksCounter" value="1000" />
+    <task id="LOCAL-01000" summary="VERDE: testMistico riuscito">
+      <option name="closed" value="true" />
+      <created>1797935755388</created>
+      <option name="number" value="01000" />
+      <option name="presentableId" value="LOCAL-01000" />
+      <option name="project" value="LOCAL" />
+      <updated>1797935755388</updated>
+    </task>
+    <task id="LOCAL-01001" summary="ROSSO: testCambioPasswordRiuscito non riuscito">
+      <option name="closed" value="true" />
+      <created>1797948585173</created>
+      <option name="number" value="01001" />
+      <option name="presentableId" value="LOCAL-01001" />
+      <option name="project" value="LOCAL" />
+      <updated>1797948585175</updated>
+    </task>
+    <task id="LOCAL-01002" summary="VERDE: testCambioPasswordRiuscito riuscito">
+      <option name="closed" value="true" />
+      <created>1797950838243</created>
+      <option name="number" value="01002" />
+      <option name="presentableId" value="LOCAL-01002" />
+      <option name="project" value="LOCAL" />
+      <updated>1797950838243</updated>
+    </task>
+    <task id="LOCAL-01003" summary="REFACTORING: gestione della criptazione dei dati salvati sul database">
+      <option name="closed" value="true" />
+      <created>1797975351472</created>
+      <option name="number" value="01003" />
+      <option name="presentableId" value="LOCAL-01003" />
+      <option name="project" value="LOCAL" />
+      <updated>1797975351474</updated>
+    </task>
+    <option name="localTasksCounter" value="1004" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -724,10 +720,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE: testNonBecchino riuscito" />
-    <MESSAGE value="VERDE DIRETTO: testBecchino riuscito" />
-    <MESSAGE value="ROSSO: testBecchinoPresente non riuscito" />
-    <MESSAGE value="VERDE: testBecchinoPresente riuscito" />
     <MESSAGE value="ROSSO: testBecchinoAssente non riuscito" />
     <MESSAGE value="VERDE: testBecchinoAssente riuscito" />
     <MESSAGE value="REFACTORING: definizione del metodo isBecchino" />
@@ -749,7 +741,11 @@
     <MESSAGE value="Merge branch 'feature/caratteristicheRuoli' into develop" />
     <MESSAGE value="Commit finale" />
     <MESSAGE value="ROSSO: testMistico non riuscito" />
-    <option name="LAST_COMMIT_MESSAGE" value="ROSSO: testMistico non riuscito" />
+    <MESSAGE value="VERDE: testMistico riuscito" />
+    <MESSAGE value="ROSSO: testCambioPasswordRiuscito non riuscito" />
+    <MESSAGE value="VERDE: testCambioPasswordRiuscito riuscito" />
+    <MESSAGE value="REFACTORING: gestione della criptazione dei dati salvati sul database" />
+    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: gestione della criptazione dei dati salvati sul database" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
