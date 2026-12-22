@@ -58,6 +58,8 @@ public final class RuoliFactory
 
     public int getLune(String nome) { return getRuolo(nome).getLune(); }
 
+    public boolean isMistico(String nome) { return getRuolo(nome).isMistico(); }
+
     private Set<String> getChiavi() { return ruoli.keySet(); }
 
     private Ruolo getGoblin() { return getPiccoloPopolo("Goblin"); }

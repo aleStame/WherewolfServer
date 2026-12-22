@@ -72,7 +72,7 @@ public class TestRuoliController
             "Bocca di rosa, false", "Boia, false", "Borgomastro, false", "Bracconiere, false", "Cacciatore, false", "Cacciatore di vampiri, false",
             "Capo branco, false", "Capo gilda, false", "Cappuccetto rosso, false", "Contadino eroe, false", "Contadino discendente dei lupi, false",
             "Contadino mostro, false", "Contadino normale, false", "Eremita, false", "Ghoul, false", "Giovane lupo, false", "Giulietta, false",
-            "Giullare, false", "Goblin, true", "Guardia, false", "Guardia corrotta, false", "Guaritore, 1", "Inquisitore, false", "Ladra, false",
+            "Giullare, false", "Goblin, true", "Guardia, false", "Guardia corrotta, false", "Guaritore, true", "Inquisitore, false", "Ladra, false",
             "Leprecauno, true", "Lupo del branco, false", "Lupo reietto, false", "Lupo solitario, false", "Mago, true", "Medium, true",
             "Megera, true", "Mercante, false", "Monaco, false", "Negromante, true", "Nonna, false", "Nosferatu, false", "Oratore, false",
             "Oste, false", "Pazzo, false", "Peccatore, false", "Posseduto, false", "Prete, false", "Sidhe, true", "Spia, false", "Strega, true",
