@@ -2,41 +2,31 @@ package alessandro.stamera.wherewolfserver.classi;
 
 import alessandro.stamera.wherewolfserver.entity.Utente;
 import alessandro.stamera.wherewolfserver.repository.UtenteRepository;
-import org.springframework.security.crypto.password.PasswordEncoder;
-
 import java.util.Optional;
 
 public final class Utenti
 {
 
     private final UtenteRepository repo;
-    private final PasswordEncoder encoder;
 
-    public Utenti(UtenteRepository repo, PasswordEncoder encoder)
-    {
-        this.repo = repo;
-        this.encoder = encoder;
-    }
+    public Utenti(UtenteRepository repo) { this.repo = repo; }
 
     public boolean login(String username, String password)
     {
-        Optional<Utente> utente = repo.findById(username);
-        return utente.isPresent() && encoder.matches(password, utente.get().getPassword());
+        return repo.findAll().stream().anyMatch(utente -> utente.login(username, password));
     }
 
     public void registrazione(String username, String password)
     {
         if(isUtentePresente(username)) throw new IllegalArgumentException("ERRORE!!! Nome utente già inserito");
-        salvaDatiUtente(username, encoder.encode(password));
+        salvaDatiUtente(username, password);
     }
 
     public void cambioPassword(String username, String vecchiaPassword, String nuovaPassword)
     {
-        Utente utente = cercaUtente(username);
-        if(!encoder.matches(vecchiaPassword, utente.getPassword()))
-            throw new IllegalArgumentException("ERRORE!!! Inserire la password attuale corretta");
-        utente.cambiaPassword(encoder.encode(nuovaPassword));
-        repo.save(utente);
+        if(controlloPasswordErrata(username, vecchiaPassword)) throw new IllegalArgumentException("ERRORE!!! Inserire la password attuale corretta");
+        eseguiCambioPassword(username, nuovaPassword);
+        salvaDatiUtente(username, nuovaPassword);
     }
 
     public void disiscrizione(String username, String password)

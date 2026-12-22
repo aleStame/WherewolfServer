@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 
     private final Utenti utenti;
 
-    public UtenteController(UtenteRepository repo, PasswordEncoder encoder) { utenti = new Utenti(repo, encoder); }
+    public UtenteController(UtenteRepository repo) { utenti = new Utenti(repo); }
 
     @GetMapping("/login") public String login(@RequestParam String username, @RequestParam String password)
     {

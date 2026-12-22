@@ -23,7 +23,7 @@ public final class TestUtenti
 
     private Utenti utenti;
 
-    @BeforeEach public void setUp() { utenti = new Utenti(getRepositoryEsempio(), new BCryptPasswordEncoder()); }
+    @BeforeEach public void setUp() { utenti = new Utenti(getRepositoryEsempio()); }
 
     @ParameterizedTest @CsvSource({ "andrea, pwdsbagliata", "gino, batmanbeyond", "utentefinto, pwdfinta" })
     public void loginNonRiuscito(String username, String password) { assertThat(login(username, password)).isFalse(); }
