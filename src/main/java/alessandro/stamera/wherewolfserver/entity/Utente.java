@@ -2,20 +2,23 @@ package alessandro.stamera.wherewolfserver.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Entity public class Utente
 {
 
-    @Id private String username;
+    @Id private final String username;
     private String password;
+
+    private final PasswordEncoder encoder;
 
     public Utente(String username, String password)
     {
         this.username = username;
+        encoder = new BCryptPasswordEncoder();
         setPassword(password);
     }
-
-    public Utente() { }
 
     public boolean login(String username, String password) { return username.equals(getUsername()) && controlloPassword(password); }
 
@@ -27,8 +30,8 @@ import jakarta.persistence.Id;
         setPassword(password);
     }
 
-    public boolean controlloPassword(String password) { return this.password.equals(password); }
+    public boolean controlloPassword(String password) { return encoder.matches(password, this.password); }
 
-    private void setPassword(String password) { this.password = password; }
+    private void setPassword(String password) { this.password = encoder.encode(password); }
 
 }
