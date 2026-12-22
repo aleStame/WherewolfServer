@@ -65,4 +65,20 @@ public class TestRuoliController
     )
     public void testLune(String nomeRuolo, int lune) { assertThat(controller.getLune(nomeRuolo)).isEqualTo(lune); }
 
+    @ParameterizedTest @CsvSource
+    (
+        {
+            "Altra guardia, false", "Angelo custode, false", "Assassino, false", "Azzeccagarbugli, false", "Bardo, false", "Becchino, false",
+            "Bocca di rosa, false", "Boia, false", "Borgomastro, false", "Bracconiere, false", "Cacciatore, false", "Cacciatore di vampiri, false",
+            "Capo branco, false", "Capo gilda, false", "Cappuccetto rosso, false", "Contadino eroe, false", "Contadino discendente dei lupi, false",
+            "Contadino mostro, false", "Contadino normale, false", "Eremita, false", "Ghoul, false", "Giovane lupo, false", "Giulietta, false",
+            "Giullare, false", "Goblin, true", "Guardia, false", "Guardia corrotta, false", "Guaritore, true", "Inquisitore, false", "Ladra, false",
+            "Leprecauno, true", "Lupo del branco, false", "Lupo reietto, false", "Lupo solitario, false", "Mago, true", "Medium, true",
+            "Megera, true", "Mercante, false", "Monaco, false", "Negromante, true", "Nonna, false", "Nosferatu, false", "Oratore, false",
+            "Oste, false", "Pazzo, false", "Peccatore, false", "Posseduto, false", "Prete, false", "Sidhe, true", "Spia, false", "Strega, true",
+            "Sensitiva, true", "Templare, false", "Traditore, false", "Vampiro, false", "Veggente, true", "Viaggiatore, false"
+        }
+    )
+    public void testMistico(String nomeRuolo, boolean mistico) { assertThat(controller.isMistico(nomeRuolo)).isEqualTo(mistico); }
+
 }
