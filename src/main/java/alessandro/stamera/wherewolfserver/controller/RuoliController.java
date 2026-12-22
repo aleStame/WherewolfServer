@@ -29,6 +29,8 @@ import org.springframework.web.bind.annotation.*;
 
     @GetMapping("/lune") public int getLune(@RequestParam String nomeRuolo) { return factory.getLune(nomeRuolo); }
 
+    @GetMapping("/mistico") public boolean isMistico(@RequestParam String nomeRuolo) { return false; }
+
     private Ruolo getRuolo(String nomeRuolo) { return factory.getRuolo(nomeRuolo); }
 
 }
