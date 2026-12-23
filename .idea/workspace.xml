@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: cambiamento del valore di origins (inserimento dell'indirizzo del sito)">
-      <change afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/CorsConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/SecurityConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/controller/UtenteController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/controller/UtenteController.java" afterDir="false" />
-    </list>
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: definizione della configurazione CORS" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -310,14 +306,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00961" summary="REFACTORING: definizione del metodo verificaAuraMedium">
-      <option name="closed" value="true" />
-      <created>1797343586347</created>
-      <option name="number" value="00961" />
-      <option name="presentableId" value="LOCAL-00961" />
-      <option name="project" value="LOCAL" />
-      <updated>1797343586347</updated>
     </task>
     <task id="LOCAL-00962" summary="VERDE DIRETTO: testRiconoscimentoNegromante riuscito">
       <option name="closed" value="true" />
@@ -703,7 +691,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798043340462</updated>
     </task>
-    <option name="localTasksCounter" value="1010" />
+    <task id="LOCAL-01010" summary="REFACTORING: definizione della configurazione CORS">
+      <option name="closed" value="true" />
+      <created>1798044803129</created>
+      <option name="number" value="01010" />
+      <option name="presentableId" value="LOCAL-01010" />
+      <option name="project" value="LOCAL" />
+      <updated>1798044803129</updated>
+    </task>
+    <option name="localTasksCounter" value="1011" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -727,7 +723,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VERDE: testAvvisoEliminazioneMaledetto riuscito" />
     <MESSAGE value="REFACTORING: connessione al database" />
     <MESSAGE value="REFACTORING: definizione del metodo getRuoli nel controller" />
     <MESSAGE value="REFACTORING: separazione dei controller" />
@@ -752,7 +747,8 @@
     <MESSAGE value="REFACTORING: miglioramento della cifratura delle credenziali" />
     <MESSAGE value="REFACTORING: cambiamento del valore di origins" />
     <MESSAGE value="REFACTORING: cambiamento del valore di origins (inserimento dell'indirizzo del sito)" />
-    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: cambiamento del valore di origins (inserimento dell'indirizzo del sito)" />
+    <MESSAGE value="REFACTORING: definizione della configurazione CORS" />
+    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: definizione della configurazione CORS" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
