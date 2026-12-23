@@ -3,6 +3,7 @@ package alessandro.stamera.wherewolfserver.controller;
 import alessandro.stamera.wherewolfserver.classi.Utenti;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import static org.springframework.http.ResponseEntity.ok;
@@ -17,12 +18,14 @@ public final class UtenteController
     public UtenteController(Utenti utenti) { this.utenti = utenti; }
 
     @PostMapping("/login")
-    public String login(@RequestParam String username, @RequestParam String password, HttpServletRequest request)
+    public ResponseEntity<String> login(@RequestParam String username, @RequestParam String password, HttpSession session)
     {
-        if(!utenti.login(username, password)) return "ERRORE!!! Username o password errate";
-        HttpSession session = request.getSession(true);
-        session.setAttribute("username", username);
-        return "Login eseguito correttamente";
+        if(utenti.login(username, password))
+        {
+            session.setAttribute("username", username);
+            return ResponseEntity.ok("Login eseguito correttamente");
+        }
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("ERRORE!!! Username o password errate");
     }
 
     @PostMapping("/registrazione") public String registrazione(@RequestParam String username, @RequestParam String password)

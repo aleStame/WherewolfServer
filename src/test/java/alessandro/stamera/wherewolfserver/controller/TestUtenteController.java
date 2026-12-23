@@ -8,6 +8,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.mock.web.MockHttpSession;
+
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -22,12 +24,12 @@ import static org.assertj.core.api.Assertions.assertThat;
     public void loginCorretto(String username, String password)
     {
         assertThat(controller.registrazione(username, password)).isEqualTo("Registrazione avvenuta correttamente");
-        assertThat(controller.login(username, password, new MockHttpServletRequest())).isEqualTo("Login eseguito correttamente");
+        assertThat(controller.login(username, password, new MockHttpSession()).getBody()).isEqualTo("Login eseguito correttamente");
     }
 
     @Test public void loginNonRiuscito()
     {
-        assertThat(controller.login("andrea", "pwdsbagliata", new MockHttpServletRequest()))
+        assertThat(controller.login("andrea", "pwdsbagliata", new MockHttpSession()).getBody())
             .isEqualTo("ERRORE!!! Username o password errate");
     }
 
