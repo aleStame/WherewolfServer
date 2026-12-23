@@ -25,6 +25,8 @@ public final class UtenteController
             session.setAttribute("username", username);
             return ResponseEntity.ok("Login eseguito correttamente");
         }
+        System.out.println("Sessione creata: " + session.getId());
+        System.out.println("Sessione nuova: " + session.isNew());
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("ERRORE!!! Username o password errate");
     }
 
