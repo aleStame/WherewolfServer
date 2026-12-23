@@ -2,6 +2,7 @@ package alessandro.stamera.wherewolfserver.classi;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -12,6 +13,7 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import static java.util.List.of;
+import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration @EnableWebSecurity public class SecurityConfig
 {
@@ -20,15 +22,19 @@ import static java.util.List.of;
 
     @Bean public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception
     {
-        http.cors(cors -> {}).csrf(AbstractHttpConfigurer::disable)
-            .authorizeHttpRequests(auth -> auth.requestMatchers("/utenti/login").permitAll().anyRequest().authenticated());
+        http.cors(withDefaults()).csrf(AbstractHttpConfigurer::disable).authorizeHttpRequests
+        (
+auth ->
+            auth.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll().requestMatchers("/utenti/login", "/utenti/registrazione")
+                .permitAll().anyRequest().authenticated()
+        );
         return http.build();
     }
 
     @Bean public CorsConfigurationSource corsConfigurationSource()
     {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(of("https://wherewolfserver.onrender.com/"));
+        configuration.setAllowedOrigins(of("https://wherewolfclient.onrender.com"));
         configuration.setAllowedMethods(of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(of("*"));
         configuration.setAllowCredentials(true);
@@ -36,4 +42,5 @@ import static java.util.List.of;
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }
+
 }

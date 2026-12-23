@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: miglioramento della cifratura delle credenziali">
+    <list default="true" id="2f5fad0f-0ab7-4cd0-a3df-691dc6b3ec4c" name="Changes" comment="REFACTORING: cambiamento del valore di origins (inserimento dell'indirizzo del sito)">
+      <change afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/CorsConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/classi/SecurityConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/controller/UtenteController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/alessandro/stamera/wherewolfserver/controller/UtenteController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -308,22 +310,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784068342511</updated>
-    </task>
-    <task id="LOCAL-00959" summary="VERDE: testRiconoscimentoNegromante riuscito">
-      <option name="closed" value="true" />
-      <created>1797343057719</created>
-      <option name="number" value="00959" />
-      <option name="presentableId" value="LOCAL-00959" />
-      <option name="project" value="LOCAL" />
-      <updated>1797343057719</updated>
-    </task>
-    <task id="LOCAL-00960" summary="REFACTORING: definizione del metodo riconosciNegromante">
-      <option name="closed" value="true" />
-      <created>1797343224741</created>
-      <option name="number" value="00960" />
-      <option name="presentableId" value="LOCAL-00960" />
-      <option name="project" value="LOCAL" />
-      <updated>1797343224741</updated>
     </task>
     <task id="LOCAL-00961" summary="REFACTORING: definizione del metodo verificaAuraMedium">
       <option name="closed" value="true" />
@@ -701,7 +687,23 @@
       <option name="project" value="LOCAL" />
       <updated>1798039511320</updated>
     </task>
-    <option name="localTasksCounter" value="1008" />
+    <task id="LOCAL-01008" summary="REFACTORING: cambiamento del valore di origins">
+      <option name="closed" value="true" />
+      <created>1798040707769</created>
+      <option name="number" value="01008" />
+      <option name="presentableId" value="LOCAL-01008" />
+      <option name="project" value="LOCAL" />
+      <updated>1798040707769</updated>
+    </task>
+    <task id="LOCAL-01009" summary="REFACTORING: cambiamento del valore di origins (inserimento dell'indirizzo del sito)">
+      <option name="closed" value="true" />
+      <created>1798043340462</created>
+      <option name="number" value="01009" />
+      <option name="presentableId" value="LOCAL-01009" />
+      <option name="project" value="LOCAL" />
+      <updated>1798043340462</updated>
+    </task>
+    <option name="localTasksCounter" value="1010" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -725,8 +727,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="REFACTORING: definizione del metodo verificaNonBecchino" />
-    <MESSAGE value="ROSSO: testAvvisoEliminazioneMaledetto non riuscito" />
     <MESSAGE value="VERDE: testAvvisoEliminazioneMaledetto riuscito" />
     <MESSAGE value="REFACTORING: connessione al database" />
     <MESSAGE value="REFACTORING: definizione del metodo getRuoli nel controller" />
@@ -750,7 +750,9 @@
     <MESSAGE value="REFACTORING: definizione di un'espressione lambda" />
     <MESSAGE value="REFACTORING: correzione SecurityConfig" />
     <MESSAGE value="REFACTORING: miglioramento della cifratura delle credenziali" />
-    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: miglioramento della cifratura delle credenziali" />
+    <MESSAGE value="REFACTORING: cambiamento del valore di origins" />
+    <MESSAGE value="REFACTORING: cambiamento del valore di origins (inserimento dell'indirizzo del sito)" />
+    <option name="LAST_COMMIT_MESSAGE" value="REFACTORING: cambiamento del valore di origins (inserimento dell'indirizzo del sito)" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
