@@ -1,7 +1,6 @@
 package alessandro.stamera.wherewolfserver.controller;
 
 import alessandro.stamera.wherewolfserver.classi.Utenti;
-import alessandro.stamera.wherewolfserver.repository.UtenteRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.http.ResponseEntity;
@@ -15,7 +14,7 @@ public final class UtenteController
 
     private final Utenti utenti;
 
-    public UtenteController(UtenteRepository repo) { utenti = new Utenti(repo); }
+    public UtenteController(Utenti utenti) { this.utenti = utenti; }
 
     @PostMapping("/login")
     public String login(@RequestParam String username, @RequestParam String password, HttpServletRequest request)

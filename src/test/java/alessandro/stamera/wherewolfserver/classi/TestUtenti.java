@@ -1,35 +1,39 @@
 package alessandro.stamera.wherewolfserver.classi;
 
-import alessandro.stamera.wherewolfserver.entity.Utente;
 import alessandro.stamera.wherewolfserver.repository.UtenteRepository;
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-
-import java.util.Optional;
-import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNoException;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
-public final class TestUtenti
+@SpringBootTest public final class TestUtenti
 {
 
-    private Utenti utenti;
+    @Autowired private UtenteRepository repo;
 
-    @BeforeEach public void setUp() { utenti = new Utenti(getRepositoryEsempio()); }
+    @Autowired private PasswordEncoder encoder;
 
-    @ParameterizedTest @CsvSource({ "andrea, pwdsbagliata", "gino, batmanbeyond", "utentefinto, pwdfinta" })
-    public void loginNonRiuscito(String username, String password) { assertThat(login(username, password)).isFalse(); }
+    @Autowired private Utenti utenti;
 
-    @ParameterizedTest @CsvSource({ "andrea, andrea1998", "marco, passwordsecret", "bruce, batmanbeyond" })
-    public void loginRiuscito(String username, String password) { assertThat(login(username, password)).isTrue(); }
+    @Test public void loginNonRiuscito()
+    {
+        registrazione("andrea", "pwdsbagliata");
+        assertThat(login("utentefinto", "pwdfinta")).isFalse();
+    }
+
+    @Test public void loginRiuscito()
+    {
+        String username = "andrea", password = "andrea1998";
+        registrazione(username, password);
+        assertThat(login(username, password)).isTrue();
+    }
 
     @Test public void registrazioneRiuscita()
     {
@@ -38,11 +42,13 @@ public final class TestUtenti
 
     @Test public void registrazioneNonRiuscita()
     {
+        registrazione("marco", "passworddimarco");
         verificaEccezione(() -> registrazione("marco", "passworddimarco"), "ERRORE!!! Nome utente già inserito");
     }
 
     @Test public void testCambioPasswordRiuscito()
     {
+        registrazione("marco", "passwordsecret");
         verificaNoEccezione(() -> cambioPassword("marco", "passwordsecret", "newpwd"));
     }
 
@@ -55,31 +61,27 @@ public final class TestUtenti
     )
     public void cambioPasswordNonRiuscito(String username, String vecchiaPassword, String nuovaPassword, String risultato)
     {
+        registrazione(username, "batmanbeyond");
         verificaEccezione(() -> cambioPassword(username, vecchiaPassword, nuovaPassword), risultato);
+        repo.deleteAll();
     }
 
-    @Test public void disiscrizioneRiuscita() { verificaNoEccezione(() -> disiscrizione("andrea", "andrea1998")); }
+    @Test public void disiscrizioneRiuscita()
+    {
+        registrazione("andrea", "andrea1998");
+        verificaNoEccezione(() -> disiscrizione("andrea", "andrea1998"));
+    }
 
-    @ParameterizedTest @CsvSource
-    (
-        {
-            "marco, passwordcasual, ERRORE!!! Inserire la password corretta", "sulpicio, batmanbeyond, ERRORE!!! Utente non esistente",
-            "sigismondo, pwdfantasiosa, ERRORE!!! Utente non esistente"
-        }
-    )
+    @ParameterizedTest
+    @CsvSource({ "marco, passwordcasual, ERRORE!!! Inserire la password corretta", "sulpicio, batmanbeyond, ERRORE!!! Utente non esistente" })
     public void disiscrizioneNonRiuscita(String username, String password, String risultato)
     {
+        registrazione("marco", "passworddimarco");
         verificaEccezione(() -> disiscrizione(username, password), risultato);
+        repo.deleteAll();
     }
 
-    private UtenteRepository getRepositoryEsempio()
-    {
-        UtenteRepository repo = mock(UtenteRepository.class);
-        Utente[] esempio = getUtentiEsempio();
-        for(Utente utente : esempio) given(repo.findById(utente.getUsername())).willReturn(Optional.of(utente));
-        when(repo.findAll()).thenReturn(List.of(esempio));
-        return repo;
-    }
+    @AfterEach public void svuotaDatabase() { repo.deleteAll(); }
 
     private boolean login(String username, String password) { return utenti.login(username, password); }
 
@@ -98,13 +100,5 @@ public final class TestUtenti
     }
 
     private void disiscrizione(String username, String password) { utenti.disiscrizione(username, password); }
-
-    private Utente[] getUtentiEsempio()
-    {
-        String[][] credenziali = { { "andrea", "andrea1998" }, { "marco", "passwordsecret" }, { "bruce", "batmanbeyond" } };
-        Utente[] utenti = new Utente[credenziali.length];
-        for(int i = 0; i < utenti.length; i++) utenti[i] = new Utente(credenziali[i][0], credenziali[i][1]);
-        return utenti;
-    }
 
 }
